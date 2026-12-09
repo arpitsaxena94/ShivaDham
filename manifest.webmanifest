@@ -1,0 +1,72 @@
+{
+  "id": "/",
+  "name": "SHIV DHAM 3D — One Screen Dashboard",
+  "short_name": "SHIV DHAM",
+  "description": "SHIV DHAM 3D: दर्शन, पूजा और साधना एक ही स्क्रीन पर।",
+  "lang": "hi-IN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "theme_color": "#ffffff",
+  "background_color": "#f4f8fc",
+  "categories": [
+    "lifestyle",
+    "education"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "पूजा शुरू करें",
+      "short_name": "पूजा",
+      "url": "/#puja",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "ज्योतिर्लिंग दर्शन",
+      "short_name": "ज्योतिर्लिंग",
+      "url": "/#jyotirlingas",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

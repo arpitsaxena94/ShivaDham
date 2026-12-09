@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: shiv-dham-3d
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true

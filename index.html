@@ -1106,25 +1106,57 @@ add(new THREE.SphereGeometry(.68,48,24),dark,0,2.57,0).scale.set(1,.45,1);
 const stripe=material(0xf0e6d1,.15,.3);for(let y of [1.98,2.16,2.34]){const s=add(new THREE.TorusGeometry(.47,.035,8,48),stripe,0,y,.52);s.rotation.x=Math.PI/2}
 add(new THREE.SphereGeometry(.075,20,16),material(0xb91f19,.2,.25),0,2.16,.99);
 
-// Traditional Shiva-lingam shringar: bilva leaves on the crown and a flower mala draped over the front.
+// Traditional, clearly visible Shiva-lingam shringar inspired by temple photographs:
+// bold front-facing tripund, red bindu, crown bilva leaves and a substantial flower mala.
 const shringarGroup=new THREE.Group();templeWorld.add(shringarGroup);
-const shringarGreen=material(0x397b35,.02,.72),shringarGreenLight=material(0x639b48,.02,.68);
-const shringarOrange=material(0xe87925,.02,.55),shringarWhite=material(0xfff2dc,.02,.48),shringarRed=material(0xb83243,.02,.52),shringarGold=material(0xcaa34f,.62,.3);
-const bilvaStem=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,.24,8),shringarGreen);bilvaStem.position.set(0,2.79,.08);bilvaStem.rotation.x=.22;shringarGroup.add(bilvaStem);
-for(let i=0;i<3;i++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),i===1?shringarGreenLight:shringarGreen);leaf.scale.set(.105,.025,.24);leaf.position.set((i-1)*.16,2.82,.19+Math.abs(i-1)*.025);leaf.rotation.y=(i-1)*.38;leaf.rotation.x=-.12;shringarGroup.add(leaf)}
+const shringarGreen=material(0x286b2d,.02,.72),shringarGreenLight=material(0x5c9b42,.02,.68),shringarVein=material(0x9dbd62,.02,.65);
+const shringarOrange=material(0xf08a24,.02,.58),shringarYellow=material(0xffc52f,.02,.58),shringarWhite=material(0xfff3df,.02,.5),shringarRed=material(0xb51f32,.02,.5),shringarGold=material(0xcaa34f,.62,.3),shringarVibhuti=material(0xf7f0dc,.02,.62);
+function shringarStroke(y,w){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,.065,.025),shringarVibhuti);
+ mesh.position.set(0,y,.758);shringarGroup.add(mesh);
+ const capL=new THREE.Mesh(new THREE.SphereGeometry(.033,12,8),shringarVibhuti);capL.scale.set(1,.98,.4);capL.position.set(-w/2,y,.758);shringarGroup.add(capL);
+ const capR=capL.clone();capR.position.x=w/2;shringarGroup.add(capR);
+}
+shringarStroke(2.18,.72);shringarStroke(2.31,.78);shringarStroke(2.44,.68);
+const bindu=new THREE.Mesh(new THREE.SphereGeometry(.085,20,14),shringarRed);bindu.scale.set(1,.82,.35);bindu.position.set(0,2.31,.79);shringarGroup.add(bindu);
+const binduDot=new THREE.Mesh(new THREE.SphereGeometry(.025,12,8),shringarGold);binduDot.position.set(0,2.31,.823);shringarGroup.add(binduDot);
+const bilvaStem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,.34,8),shringarGreen);bilvaStem.position.set(0,2.91,.03);bilvaStem.rotation.x=.28;shringarGroup.add(bilvaStem);
+for(let i=0;i<3;i++){
+ const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),i===1?shringarGreenLight:shringarGreen);
+ leaf.scale.set(.14,.035,.34);leaf.position.set((i-1)*.19,2.94,.13+Math.abs(i-1)*.045);
+ leaf.rotation.y=(i-1)*.42;leaf.rotation.x=-.12;shringarGroup.add(leaf);
+ const vein=new THREE.Mesh(new THREE.CylinderGeometry(.006,.008,.27,6),shringarVein);
+ vein.position.copy(leaf.position);vein.rotation.x=Math.PI/2-.12;vein.rotation.z=(i-1)*.18;shringarGroup.add(vein);
+}
 const malaCurve=new THREE.CatmullRomCurve3([
- new THREE.Vector3(-.48,2.43,.46),new THREE.Vector3(-.51,2.12,.45),
- new THREE.Vector3(-.39,1.82,.55),new THREE.Vector3(-.2,1.62,.65),
- new THREE.Vector3(0,1.56,.68),new THREE.Vector3(.2,1.62,.65),
- new THREE.Vector3(.39,1.82,.55),new THREE.Vector3(.51,2.12,.45),
- new THREE.Vector3(.48,2.43,.46)
+ new THREE.Vector3(-.57,2.53,.48),new THREE.Vector3(-.62,2.22,.48),
+ new THREE.Vector3(-.57,1.94,.53),new THREE.Vector3(-.43,1.69,.61),
+ new THREE.Vector3(-.22,1.52,.70),new THREE.Vector3(0,1.47,.735),
+ new THREE.Vector3(.22,1.52,.70),new THREE.Vector3(.43,1.69,.61),
+ new THREE.Vector3(.57,1.94,.53),new THREE.Vector3(.62,2.22,.48),
+ new THREE.Vector3(.57,2.53,.48)
 ]);
-const malaCord=new THREE.Mesh(new THREE.TubeGeometry(malaCurve,72,.022,8,false),shringarGold);shringarGroup.add(malaCord);
-for(let i=0;i<33;i++){
- const p=malaCurve.getPoint(i/32),flowerMat=i%4===0?shringarRed:(i%2===0?shringarWhite:shringarOrange);
- const flower=new THREE.Group();flower.position.copy(p);flower.position.z+=.025;shringarGroup.add(flower);
- for(let j=0;j<5;j++){const a=j*Math.PI*2/5,petal=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),flowerMat);petal.scale.set(.035,.052,.025);petal.position.set(Math.cos(a)*.045,Math.sin(a)*.045,0);flower.add(petal)}
- const heart=new THREE.Mesh(new THREE.SphereGeometry(.025,10,8),shringarGold);heart.position.z=.018;flower.add(heart);
+const malaCord=new THREE.Mesh(new THREE.TubeGeometry(malaCurve,96,.032,10,false),shringarGold);shringarGroup.add(malaCord);
+for(let i=0;i<=48;i++){
+ const p=malaCurve.getPoint(i/48),flower=new THREE.Group();flower.position.copy(p);flower.position.z+=.035;shringarGroup.add(flower);
+ const type=i%6,petalMat=type===0?shringarRed:(type===1||type===2?shringarYellow:(type===3?shringarOrange:shringarWhite));
+ const count=type===4?8:6,petalSize=type===4?.052:.064;
+ for(let j=0;j<count;j++){
+  const a=j*Math.PI*2/count,petal=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),petalMat);
+  petal.scale.set(petalSize,petalSize*1.35,.026);petal.position.set(Math.cos(a)*.055,Math.sin(a)*.055,0);flower.add(petal);
+ }
+ const heart=new THREE.Mesh(new THREE.SphereGeometry(.032,12,8),shringarGold);heart.position.z=.025;flower.add(heart);
+}
+for(const side of [-1,1]){
+ const strand=new THREE.CatmullRomCurve3([
+  new THREE.Vector3(side*.57,2.5,.49),new THREE.Vector3(side*.68,2.18,.39),
+  new THREE.Vector3(side*.69,1.88,.37),new THREE.Vector3(side*.58,1.62,.49)
+ ]);
+ shringarGroup.add(new THREE.Mesh(new THREE.TubeGeometry(strand,40,.018,8,false),shringarGold));
+ for(let j=0;j<11;j++){
+  const p=strand.getPoint(j/10),blossom=new THREE.Mesh(new THREE.SphereGeometry(.068,12,10),j%2?shringarWhite:shringarOrange);
+  blossom.position.copy(p);blossom.position.z+=.035;blossom.scale.set(.85,1.2,.55);shringarGroup.add(blossom);
+ }
 }
 const pot=add(new THREE.SphereGeometry(.34,32,24),gold,0,4.03,0);pot.scale.y=.85;add(new THREE.ConeGeometry(.13,.28,24),gold,0,4.31,0);
 // Water stream and offering effects

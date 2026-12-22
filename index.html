@@ -1430,8 +1430,10 @@ const shivaAvatars=[
  {name:'ब्रह्मचारी',glyph:'📿',kind:'brahmin',source:'शिवपुराण: ब्रह्मचारी अवतार-कथा',about:'ब्रह्मचारी रूप में शिव पार्वती की तपस्या और निष्ठा की परीक्षा लेने आते हैं।'},
  {name:'किरात',glyph:'🏹',kind:'kirata',source:'महाभारत, वनपर्व: किरात रूप में शिव और अर्जुन का प्रसंग',about:'शिव किरात-शिकारी के वेश में अर्जुन की परीक्षा लेते हैं और अंततः पाशुपतास्त्र प्रदान करते हैं।'}
 ];
+let activeAvatarIndex=0;
 const avatarNameEl=document.getElementById('avatarInfo');
 function renderAvatar(index){
+ activeAvatarIndex=index;
  clearGroup(avatarModel);const d=shivaAvatars[index],stoneBody=material(0x87958a,.24,.58),skin=material(d.kind==='bhairava'?0x293541:0x9aaea0,.18,.55),cloth=material(d.kind==='bhairava'?0x27232a:0x6a4930,.12,.72),goldA=material(0xc9a45e,.68,.3),wood=material(0x66452d,.08,.8),red=material(0x8c2b24,.22,.55);
  addModelMesh(avatarModel,new THREE.CylinderGeometry(2.7,3,.28,64),material(0x273d2e,.25,.7),0,.14,0);
  addModelMesh(avatarModel,new THREE.TorusGeometry(2.2,.045,8,80),goldA,0,.32,0).rotation.x=Math.PI/2;
@@ -1716,6 +1718,9 @@ function pujaDarshanName(){
  if(worldMode==='pancha')return panchaData[selectedPanchaIndex]?.name+' तत्त्व शिव-दर्शन';
  if(worldMode==='amarnath')return 'अमरनाथ हिम-शिवलिंग';
  if(worldMode==='ganga')return 'गंगा तट का शिवलिंग';
+ if(worldMode==='kailash')return 'कैलाश धाम का शिवलिंग';
+ if(worldMode==='avatars')return (shivaAvatars[activeAvatarIndex]?.name||'शिव अवतार')+' स्वरूप';
+ if(worldMode==='rudras')return (rudras[selectedRudra]?.name||'एकादश रुद्र')+' रुद्र';
  return 'मुख्य मंदिर का शिवलिंग';
 }
 function updatePujaDarshanLabel(){
@@ -1746,7 +1751,7 @@ const universalAarti=new THREE.Group();universalPujaFx.add(universalAarti);unive
 const universalPlate=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,.1,24),material(0xb98b43,.72,.28));universalAarti.add(universalPlate);
 const universalFlames=[];for(let i=0;i<5;i++){const a=i*Math.PI*2/5;const f=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),new THREE.MeshBasicMaterial({color:0xffb33d}));f.position.set(.24*Math.cos(a),.14,.24*Math.sin(a));f.scale.y=1.65;universalAarti.add(f);universalFlames.push(f)}
 function syncUniversalPujaOverlay(){
- const cfg={jyotirlinga:{z:1.25,stream:2.35,drop:1.48,aarti:.95},pancha:{z:.4,stream:2.75,drop:2.08,aarti:.93},amarnath:{z:-1,stream:3.7,drop:3.02,aarti:.9},ganga:{z:4.15,stream:2.78,drop:2.12,aarti:.92}};
+ const cfg={jyotirlinga:{z:1.25,stream:2.35,drop:1.48,aarti:.95},pancha:{z:.4,stream:2.75,drop:2.08,aarti:.93},amarnath:{z:-1,stream:3.7,drop:3.02,aarti:.9},ganga:{z:4.15,stream:2.78,drop:2.12,aarti:.92},kailash:{z:-2.65,stream:2.35,drop:1.48,aarti:.95},avatars:{z:1.35,stream:4.15,drop:3.15,aarti:.92},rudras:{z:1.25,stream:2.35,drop:1.48,aarti:.95}};
  const c=cfg[worldMode];const allowed=!!c&&!(worldMode==='pancha'&&selectedPanchaIndex===4);
  universalPujaFx.visible=!!(pujaStageActive&&allowed);
  if(!c)return;
@@ -1932,7 +1937,10 @@ function setPujaCamera(){
   jyotirlinga:{pos:[0,4.05,9.0],target:[0,1.65,1.25],fov:36},
   pancha:{pos:[0,3.85,7.3],target:[0,1.55,.4],fov:36},
   amarnath:{pos:[0,4.25,6.4],target:[0,2.05,-1],fov:36},
-  ganga:{pos:[0,4.0,10.0],target:[0,1.65,4.15],fov:36}
+  ganga:{pos:[0,4.0,10.0],target:[0,1.65,4.15],fov:36},
+  kailash:{pos:[0,3.75,4.7],target:[0,1.05,-4],fov:36},
+  avatars:{pos:[0,4.35,9.4],target:[0,1.9,0],fov:36},
+  rudras:{pos:[0,4.05,9.2],target:[0,1.55,0],fov:36}
  };
  const v=views[worldMode]||views.temple;
  camera.position.set(...v.pos);controls.target.set(...v.target);camera.fov=window.innerWidth<520?39:v.fov;camera.updateProjectionMatrix();
@@ -1941,8 +1949,10 @@ function setPujaCamera(){
 }
 function activatePujaDarshan(){
  pujaStageDismissed=false;
- const lingaWorlds=['temple','jyotirlinga','pancha','amarnath','ganga'];
- if(!lingaWorlds.includes(worldMode)||(worldMode==='pancha'&&selectedPanchaIndex===4))setWorld('temple',false);
+ const pujaWorlds=['temple','jyotirlinga','pancha','amarnath','ganga','kailash','avatars','rudras'];
+ // Keep the currently selected Darshan world when entering Pooja.
+ // Only the unsupported fifth Pancha view falls back to the main temple.
+ if(!pujaWorlds.includes(worldMode)||(worldMode==='pancha'&&selectedPanchaIndex===4))setWorld('temple',false);
  walkMode=false;setWalkUI();controls.enabled=true;controls.enableRotate=false;controls.enablePan=false;controls.enableZoom=true;pujaStageActive=true;
  host.classList.remove('pujaFloating','pujaFloatingLarge');
  document.getElementById('modeTag').textContent='🙏 पूजा दर्शन';
@@ -2411,6 +2421,61 @@ button:active,.welcomeBtn:active,.v18Quick a:active{transform:scale(.97)!importa
 }
 @media(pointer:coarse){
  #puja button,#puja select,.mobileDock a,.shivdarshanTabs button{min-height:46px}
+}
+</style>
+
+
+<style id="v28-mobile-puja-and-worlds">
+/* V28: mobile worship layout — larger live Darshan plus a separately scrollable
+   Pooja tray; keep the selected Avatar/Rudra/Kailash world when opening Pooja. */
+@media screen and (max-width:760px) and (orientation:portrait){
+ main#appMain[data-view="puja"]{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(210px,43svh) minmax(0,1fr)!important;
+  gap:8px!important;padding:8px!important;overflow:hidden!important;
+ }
+ main#appMain[data-view="puja"]>#stage{
+  display:block!important;grid-column:1!important;grid-row:1!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  max-height:none!important;border-radius:15px!important;
+ }
+ main#appMain[data-view="puja"]>#puja{
+  display:block!important;grid-column:1!important;grid-row:2!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+  padding:12px 10px calc(18px + env(safe-area-inset-bottom))!important;
+ }
+ main#appMain[data-view="puja"]>.side{display:none!important}
+ main#appMain[data-view="puja"] .pujaPanel .items{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important
+ }
+ main#appMain[data-view="puja"] .pujaPanel .item{
+  min-height:66px!important;padding:8px 4px!important;border-radius:12px!important
+ }
+ main#appMain[data-view="puja"] .pujaPanel .item i{font-size:22px!important}
+ main#appMain[data-view="puja"] .pujaPanel .item span{font-size:11px!important;line-height:1.25!important}
+ main#appMain[data-view="puja"] .pujaPanel .actions{
+  position:sticky!important;bottom:0!important;z-index:5!important;
+  padding:8px 0 calc(5px + env(safe-area-inset-bottom))!important;
+  background:linear-gradient(180deg,#10201600,#102016f5 25%)!important
+ }
+}
+@media screen and (max-width:430px) and (orientation:portrait){
+ main#appMain[data-view="puja"]{grid-template-rows:minmax(190px,40svh) minmax(0,1fr)!important}
+ main#appMain[data-view="puja"]>#puja{padding-inline:8px!important}
+}
+@media screen and (max-height:650px) and (max-width:760px) and (orientation:portrait){
+ main#appMain[data-view="puja"]{grid-template-rows:minmax(175px,38svh) minmax(0,1fr)!important}
+}
+@media screen and (max-width:900px) and (orientation:landscape){
+ main#appMain[data-view="puja"]{
+  grid-template-columns:minmax(0,1.05fr) minmax(260px,.95fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;gap:8px!important
+ }
+ main#appMain[data-view="puja"]>#stage{grid-column:1!important;grid-row:1!important;min-height:0!important;height:100%!important}
+ main#appMain[data-view="puja"]>#puja{display:block!important;grid-column:2!important;grid-row:1!important;min-height:0!important;height:100%!important;overflow:auto!important}
 }
 </style>
 

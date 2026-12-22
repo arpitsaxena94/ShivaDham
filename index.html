@@ -1783,7 +1783,8 @@ function syncUniversalPujaOverlay(){
   else if(id==='दीया'||id==='आरती'){cyl(.3,.22,.12,om.gold,.06);const f=offerMesh(new THREE.ConeGeometry(.09,.3,12),new THREE.MeshBasicMaterial({color:0xffb638}),g,0,.26,0);f.userData.flame=true}
   else if(id==='धूप'||id==='अगरबत्ती'){cyl(.18,.13,.1,om.gold,.05);const stick=cyl(.018,.012,.62,om.brown,.38);stick.rotation.z=-.12}
   else if(id==='रुद्राक्ष माला'){const ring=offerMesh(new THREE.TorusGeometry(.3,.025,8,48),om.brown,g,0,.12,0);for(let i=0;i<27;i++){const a=i*6.283/27;sp(om.brown,Math.cos(a)*.3,.12+Math.sin(a)*.3,.025,.045,.055,.035)}}
-  else if(id==='मौली / कलावा'){const thread=offerMesh(new THREE.TorusGeometry(.7,.022,6,72),om.red,g,0,.12,0);thread.rotation.x=1.57}\n  else if(id==='जनेऊ'){const path=new THREE.CatmullRomCurve3([new THREE.Vector3(-.48,.55,.12),new THREE.Vector3(-.34,.25,.28),new THREE.Vector3(0,-.05,.68),new THREE.Vector3(.32,-.38,.36),new THREE.Vector3(.48,-.58,.12)]);offerMesh(new THREE.TubeGeometry(path,40,.018,8,false),om.white,g,0,.12,0)}
+  else if(id==='मौली / कलावा'){const thread=offerMesh(new THREE.TorusGeometry(.7,.022,6,72),om.red,g,0,.12,0);thread.rotation.x=1.57}
+  else if(id==='जनेऊ'){const path=new THREE.CatmullRomCurve3([new THREE.Vector3(-.48,.55,.12),new THREE.Vector3(-.34,.25,.28),new THREE.Vector3(0,-.05,.68),new THREE.Vector3(.32,-.38,.36),new THREE.Vector3(.48,-.58,.12)]);offerMesh(new THREE.TubeGeometry(path,40,.018,8,false),om.white,g,0,.12,0)}
   else if(['चावल','रोली','हल्दी','गुलाल','चंदन','सफेद चंदन','भस्म'].includes(id)){
     const m=id==='रोली'?om.red:id==='हल्दी'?om.yellow:id==='गुलाल'?om.pink:om.white;
     if(id==='भस्म'){for(let j=0;j<3;j++){const line=offerMesh(new THREE.BoxGeometry(.48,.055,.025),om.white,g,0,.18-j*.13,.025);line.rotation.z=-.035}}

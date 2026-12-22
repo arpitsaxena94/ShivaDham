@@ -1721,6 +1721,7 @@ function pujaDarshanName(){
  if(worldMode==='kailash')return 'कैलाश धाम का शिवलिंग';
  if(worldMode==='avatars')return (shivaAvatars[activeAvatarIndex]?.name||'शिव अवतार')+' स्वरूप';
  if(worldMode==='rudras')return (rudras[selectedRudra]?.name||'एकादश रुद्र')+' रुद्र';
+  if(worldMode==='shivfamily')return 'शिव परिवार · सामूहिक पूजा';
  return 'मुख्य मंदिर का शिवलिंग';
 }
 function updatePujaDarshanLabel(){
@@ -1751,7 +1752,7 @@ const universalAarti=new THREE.Group();universalPujaFx.add(universalAarti);unive
 const universalPlate=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,.1,24),material(0xb98b43,.72,.28));universalAarti.add(universalPlate);
 const universalFlames=[];for(let i=0;i<5;i++){const a=i*Math.PI*2/5;const f=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),new THREE.MeshBasicMaterial({color:0xffb33d}));f.position.set(.24*Math.cos(a),.14,.24*Math.sin(a));f.scale.y=1.65;universalAarti.add(f);universalFlames.push(f)}
 function syncUniversalPujaOverlay(){
- const cfg={jyotirlinga:{z:1.25,stream:2.35,drop:1.48,aarti:.95},pancha:{z:.4,stream:2.75,drop:2.08,aarti:.93},amarnath:{z:-1,stream:3.7,drop:3.02,aarti:.9},ganga:{z:4.15,stream:2.78,drop:2.12,aarti:.92},kailash:{z:-2.65,stream:2.35,drop:1.48,aarti:.95},avatars:{z:1.35,stream:4.15,drop:3.15,aarti:.92},rudras:{z:1.25,stream:2.35,drop:1.48,aarti:.95}};
+ const cfg={jyotirlinga:{z:1.25,stream:2.35,drop:1.48,aarti:.95},pancha:{z:.4,stream:2.75,drop:2.08,aarti:.93},amarnath:{z:-1,stream:3.7,drop:3.02,aarti:.9},ganga:{z:4.15,stream:2.78,drop:2.12,aarti:.92},kailash:{z:-2.65,stream:2.35,drop:1.48,aarti:.95},avatars:{z:1.35,stream:4.15,drop:3.15,aarti:.92},rudras:{z:1.25,stream:2.35,drop:1.48,aarti:.95},shivfamily:{z:1.12,stream:3.0,drop:2.12,aarti:.92}};
  const c=cfg[worldMode];const allowed=!!c&&!(worldMode==='pancha'&&selectedPanchaIndex===4);
  universalPujaFx.visible=!!(pujaStageActive&&allowed);
  if(!c)return;
@@ -1940,7 +1941,8 @@ function setPujaCamera(){
   ganga:{pos:[0,4.0,10.0],target:[0,1.65,4.15],fov:36},
   kailash:{pos:[0,3.75,4.7],target:[0,1.05,-4],fov:36},
   avatars:{pos:[0,4.35,9.4],target:[0,1.9,0],fov:36},
-  rudras:{pos:[0,4.05,9.2],target:[0,1.55,0],fov:36}
+  rudras:{pos:[0,4.05,9.2],target:[0,1.55,0],fov:36},
+  shivfamily:{pos:[0,4.65,9.8],target:[0,1.55,1.12],fov:35}
  };
  const v=views[worldMode]||views.temple;
  camera.position.set(...v.pos);controls.target.set(...v.target);camera.fov=window.innerWidth<520?39:v.fov;camera.updateProjectionMatrix();
@@ -1949,7 +1951,7 @@ function setPujaCamera(){
 }
 function activatePujaDarshan(){
  pujaStageDismissed=false;
- const pujaWorlds=['temple','jyotirlinga','pancha','amarnath','ganga','kailash','avatars','rudras'];
+ const pujaWorlds=['temple','jyotirlinga','pancha','amarnath','ganga','kailash','avatars','rudras','shivfamily'];
  // Keep the currently selected Darshan world when entering Pooja.
  // Only the unsupported fifth Pancha view falls back to the main temple.
  if(!pujaWorlds.includes(worldMode)||(worldMode==='pancha'&&selectedPanchaIndex===4))setWorld('temple',false);
@@ -2478,5 +2480,57 @@ button:active,.welcomeBtn:active,.v18Quick a:active{transform:scale(.97)!importa
  main#appMain[data-view="puja"]>#puja{display:block!important;grid-column:2!important;grid-row:1!important;min-height:0!important;height:100%!important;overflow:auto!important}
 }
 </style>
+
+
+<style id="v29-mobile-family-single-materials">
+.pujaMaterialsHub{margin:10px 0 14px;padding:12px;border:1px solid #c8dce8;border-radius:15px;background:linear-gradient(145deg,#f7fbff,#f1f8f2);color:#244b5a;box-shadow:0 7px 22px rgba(32,77,112,.07)}
+.pujaMaterialsHub>.materialsTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;color:#1e5b87;font-size:16px;font-weight:800}
+.pujaMaterialsHub .v23Special,.pujaMaterialsHub .v23Havan,.pujaMaterialsHub .v23Bhog{margin:9px 0 0!important;padding:9px 0 0!important;border:0!important;border-top:1px solid #d9e7e9!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.pujaMaterialsHub .v23Special>strong,.pujaMaterialsHub .v23Havan>strong,.pujaMaterialsHub .v23Bhog>strong{font-size:13px;color:#315e73!important}
+.pujaMaterialsHub>.items{margin-top:8px;padding-top:9px;border-top:1px solid #d9e7e9;grid-template-columns:repeat(auto-fit,minmax(82px,1fr))!important;gap:7px!important}
+.pujaMaterialsHub .v23SpecialGrid,.pujaMaterialsHub .v23BhogGrid{grid-template-columns:repeat(auto-fit,minmax(82px,1fr))!important}
+.pujaMaterialsHub .item{min-height:66px!important;background:linear-gradient(145deg,#fff,#edf6f4)!important;border:1px solid #c7d9dc!important;color:#31586a!important;box-shadow:0 2px 7px rgba(34,82,108,.06)}
+.pujaMaterialsHub .item.selected{background:#dff1e7!important;border-color:#448c72!important;box-shadow:0 0 0 2px #448c7222!important}
+.pujaMaterialsHub .item span{color:#31586a!important}
+@media(max-width:760px){
+ main#appMain[data-view="shivdarshan"]{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(180px,40svh) minmax(0,1fr)!important;gap:7px!important;padding:7px!important}
+ main#appMain[data-view="shivdarshan"]>#stage{grid-column:1!important;grid-row:1!important;height:100%!important;min-height:0!important}
+ main#appMain[data-view="shivdarshan"]>#shivdarshan{grid-column:1!important;grid-row:2!important;width:100%!important;height:100%!important;max-height:100%!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;padding:10px!important}
+ #shivdarshan[data-main-tab="sadhna"] .v25DarshanGroup{display:none!important}
+ #shivdarshan[data-main-tab="sadhna"] .v25SadhnaGroup{display:block!important}
+ #shivdarshan[data-main-tab="sadhna"] .v25SadhnaGroup>.panel{display:block!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;margin:0 0 10px!important}
+ #shivdarshan .pujaPanel{padding:11px!important}
+ #shivdarshan .pujaMaterialsHub>.items,#shivdarshan .pujaMaterialsHub .v23SpecialGrid,#shivdarshan .pujaMaterialsHub .v23BhogGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:390px){
+ main#appMain[data-view="shivdarshan"]{grid-template-rows:minmax(165px,36svh) minmax(0,1fr)!important}
+ #shivdarshan .pujaMaterialsHub>.items,#shivdarshan .pujaMaterialsHub .v23SpecialGrid,#shivdarshan .pujaMaterialsHub .v23BhogGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(orientation:landscape) and (max-width:900px){
+ main#appMain[data-view="shivdarshan"]{grid-template-columns:minmax(0,1.05fr) minmax(260px,.95fr)!important;grid-template-rows:minmax(0,1fr)!important}
+ main#appMain[data-view="shivdarshan"]>#stage{grid-column:1!important;grid-row:1!important}
+ main#appMain[data-view="shivdarshan"]>#shivdarshan{grid-column:2!important;grid-row:1!important}
+}
+</style>
+<script id="v29-mobile-family-single-materials-controller">
+(()=>{
+ const puja=document.getElementById('puja');
+ if(puja&&!puja.querySelector('.pujaMaterialsHub')){
+  const hub=document.createElement('div');hub.className='pujaMaterialsHub';hub.id='pujaMaterialsHub';
+  const title=document.createElement('div');title.className='materialsTitle';title.textContent='🪔 एकीकृत पूजा सामग्री';hub.appendChild(title);
+  [puja.querySelector('.items'),puja.querySelector('.v23Special'),puja.querySelector('.v23Havan'),puja.querySelector('.v23Bhog')].filter(Boolean).forEach(node=>hub.appendChild(node));
+  const current=puja.querySelector('.pujaCurrentDarshan');if(current)current.after(hub);else puja.appendChild(hub);
+ }
+ const root=document.getElementById('shivdarshan');
+ document.querySelectorAll('#shivdarshan .shivdarshanTabs [data-main-tab="sadhna"]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(()=>{if(root)root.dataset.mainTab='sadhna';document.getElementById('appMain').dataset.view='shivdarshan';window.__showPujaDarshan?.()})));
+ const addAction=(panelId,world)=>{
+  const panel=document.getElementById(panelId);if(!panel||panel.querySelector('[data-v29-puja]'))return;
+  const b=document.createElement('button');b.type='button';b.className='controlBtn primary';b.dataset.v29Puja=world;b.textContent='🙏 इस स्वरूप की पूजा करें';
+  b.addEventListener('click',()=>{const main=document.getElementById('appMain');if(main)main.dataset.view='shivdarshan';const tab=document.querySelector('#shivdarshan .shivdarshanTabs [data-main-tab="sadhna"]');tab?.click();requestAnimationFrame(()=>{window.__showPujaDarshan?.();document.getElementById('puja')?.scrollIntoView({block:'start',behavior:'smooth'})})});
+  (panel.querySelector('.galleryInfo,.shrineInfo,.familyInfo')||panel.lastElementChild)?.after(b);
+ };
+ addAction('avatars','avatars');addAction('rudras','rudras');addAction('family','shivfamily');addAction('experience','kailash');
+})();
+</script>
 
 </body></html>

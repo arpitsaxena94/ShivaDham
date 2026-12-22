@@ -1105,6 +1105,27 @@ add(new THREE.CylinderGeometry(.68,.78,1.85,64),dark,0,1.64,0);
 add(new THREE.SphereGeometry(.68,48,24),dark,0,2.57,0).scale.set(1,.45,1);
 const stripe=material(0xf0e6d1,.15,.3);for(let y of [1.98,2.16,2.34]){const s=add(new THREE.TorusGeometry(.47,.035,8,48),stripe,0,y,.52);s.rotation.x=Math.PI/2}
 add(new THREE.SphereGeometry(.075,20,16),material(0xb91f19,.2,.25),0,2.16,.99);
+
+// Traditional Shiva-lingam shringar: bilva leaves on the crown and a flower mala draped over the front.
+const shringarGroup=new THREE.Group();templeWorld.add(shringarGroup);
+const shringarGreen=material(0x397b35,.02,.72),shringarGreenLight=material(0x639b48,.02,.68);
+const shringarOrange=material(0xe87925,.02,.55),shringarWhite=material(0xfff2dc,.02,.48),shringarRed=material(0xb83243,.02,.52),shringarGold=material(0xcaa34f,.62,.3);
+const bilvaStem=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,.24,8),shringarGreen);bilvaStem.position.set(0,2.79,.08);bilvaStem.rotation.x=.22;shringarGroup.add(bilvaStem);
+for(let i=0;i<3;i++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),i===1?shringarGreenLight:shringarGreen);leaf.scale.set(.105,.025,.24);leaf.position.set((i-1)*.16,2.82,.19+Math.abs(i-1)*.025);leaf.rotation.y=(i-1)*.38;leaf.rotation.x=-.12;shringarGroup.add(leaf)}
+const malaCurve=new THREE.CatmullRomCurve3([
+ new THREE.Vector3(-.48,2.43,.46),new THREE.Vector3(-.51,2.12,.45),
+ new THREE.Vector3(-.39,1.82,.55),new THREE.Vector3(-.2,1.62,.65),
+ new THREE.Vector3(0,1.56,.68),new THREE.Vector3(.2,1.62,.65),
+ new THREE.Vector3(.39,1.82,.55),new THREE.Vector3(.51,2.12,.45),
+ new THREE.Vector3(.48,2.43,.46)
+]);
+const malaCord=new THREE.Mesh(new THREE.TubeGeometry(malaCurve,72,.022,8,false),shringarGold);shringarGroup.add(malaCord);
+for(let i=0;i<33;i++){
+ const p=malaCurve.getPoint(i/32),flowerMat=i%4===0?shringarRed:(i%2===0?shringarWhite:shringarOrange);
+ const flower=new THREE.Group();flower.position.copy(p);flower.position.z+=.025;shringarGroup.add(flower);
+ for(let j=0;j<5;j++){const a=j*Math.PI*2/5,petal=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),flowerMat);petal.scale.set(.035,.052,.025);petal.position.set(Math.cos(a)*.045,Math.sin(a)*.045,0);flower.add(petal)}
+ const heart=new THREE.Mesh(new THREE.SphereGeometry(.025,10,8),shringarGold);heart.position.z=.018;flower.add(heart);
+}
 const pot=add(new THREE.SphereGeometry(.34,32,24),gold,0,4.03,0);pot.scale.y=.85;add(new THREE.ConeGeometry(.13,.28,24),gold,0,4.31,0);
 // Water stream and offering effects
 const streamMat=new THREE.MeshStandardMaterial({color:0x9edfff,transparent:true,opacity:.68,metalness:.3,roughness:.1});

@@ -1925,12 +1925,14 @@ function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
 // In the one-screen layout, the live 3D stage remains fixed in the left pane.
 // Selecting Puja only changes the camera to the currently selected lingam.
 function setPujaCamera(){
+ // V26: centred frontal darshan. X=0 keeps the lingam directly in front,
+ // rather than showing it from the previous diagonal camera angle.
  const views={
-  temple:{pos:[4.2,4.25,7.35],target:[0,2.02,0],fov:36},
-  jyotirlinga:{pos:[3.85,3.35,7.65],target:[0,1.55,1.25],fov:37},
-  pancha:{pos:[3.55,3.2,6.0],target:[0,1.55,.4],fov:37},
-  amarnath:{pos:[3.6,3.85,4.7],target:[0,2.05,-1],fov:37},
-  ganga:{pos:[3.65,3.25,8.9],target:[0,1.55,4.15],fov:37}
+  temple:{pos:[0,4.55,9.2],target:[0,1.95,0],fov:35},
+  jyotirlinga:{pos:[0,4.05,9.0],target:[0,1.65,1.25],fov:36},
+  pancha:{pos:[0,3.85,7.3],target:[0,1.55,.4],fov:36},
+  amarnath:{pos:[0,4.25,6.4],target:[0,2.05,-1],fov:36},
+  ganga:{pos:[0,4.0,10.0],target:[0,1.65,4.15],fov:36}
  };
  const v=views[worldMode]||views.temple;
  camera.position.set(...v.pos);controls.target.set(...v.target);camera.fov=window.innerWidth<520?39:v.fov;camera.updateProjectionMatrix();
@@ -1941,14 +1943,14 @@ function activatePujaDarshan(){
  pujaStageDismissed=false;
  const lingaWorlds=['temple','jyotirlinga','pancha','amarnath','ganga'];
  if(!lingaWorlds.includes(worldMode)||(worldMode==='pancha'&&selectedPanchaIndex===4))setWorld('temple',false);
- walkMode=false;setWalkUI();controls.enabled=true;pujaStageActive=true;
+ walkMode=false;setWalkUI();controls.enabled=true;controls.enableRotate=false;controls.enablePan=false;controls.enableZoom=true;pujaStageActive=true;
  host.classList.remove('pujaFloating','pujaFloatingLarge');
  document.getElementById('modeTag').textContent='🙏 पूजा दर्शन';
  setPujaCamera();resize();syncUniversalPujaOverlay();
 }
 function deactivatePujaDarshan(){
  if(!pujaStageActive)return;
- pujaStageActive=false;host.classList.remove('pujaFloating','pujaFloatingLarge');
+ pujaStageActive=false;controls.enableRotate=true;controls.enablePan=true;controls.enableZoom=true;host.classList.remove('pujaFloating','pujaFloatingLarge');
  const modeNames={temple:'🏛️ मंदिर दर्शन',kailash:'🏔️ कैलाश दर्शन',ganga:'🪔 गंगा आरती',jyotirlinga:'✨ द्वादश ज्योतिर्लिंग',pancha:'🌍 पंचतत्त्व शिव-दर्शन',amarnath:'❄️ अमरनाथ हिम-गुफा',avatars:'🕉️ शिव अवतार',rudras:'⚡ एकादश रुद्र',shivfamily:'👨‍👩‍👧‍👦 शिव परिवार'};
  document.getElementById('modeTag').textContent=modeNames[worldMode]||'🏛️ मंदिर दर्शन';
  setStandardWorldCamera(worldMode);controls.minDistance=4;controls.maxDistance=24;camera.fov=window.innerWidth<520?47:43;camera.updateProjectionMatrix();controls.update();syncUniversalPujaOverlay();resize();
@@ -2379,4 +2381,37 @@ button:active,.welcomeBtn:active,.v18Quick a:active{transform:scale(.97)!importa
  activate('darshan');
 })();
 </script>
+
+<style id="v26-responsive-puja">
+/* V26 responsive refinement: spacious desktop stage, single-column mobile flow,
+   safe-area-aware navigation and comfortably sized touch controls. */
+#appMain{grid-template-columns:minmax(0,1fr) minmax(265px,305px);align-items:stretch}
+#appMain>#stage{min-width:0;width:100%;overflow:hidden}
+#appMain>.side{min-width:0}
+#stage canvas{display:block;width:100%!important;height:100%!important}
+#shivdarshan .v25Group,#shivdarshan .v25Group>.panel{min-width:0}
+#puja .items{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
+#puja button,#puja select{touch-action:manipulation}
+@media(max-width:760px){
+ #appMain{grid-template-columns:minmax(0,1fr)!important;gap:11px;padding:9px}
+ #appMain>#stage{height:clamp(340px,55svh,560px)!important;min-height:340px;grid-row:1}
+ #appMain>.side{grid-row:2}
+ #appMain>.side,#shivdarshan .panel,#puja{width:100%;max-width:100%;min-width:0}
+ #puja .items{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #puja .v23JyotiBtns{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #puja button,#puja select,.controlBtn,.item,.tab{min-height:46px}
+ .mobileDock{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){
+ #appMain{padding-inline:7px}
+ #appMain>#stage{height:52svh!important;min-height:320px}
+ #puja .items{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #puja .v23JyotiBtns{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #puja .item{min-width:0;overflow-wrap:anywhere}
+}
+@media(pointer:coarse){
+ #puja button,#puja select,.mobileDock a,.shivdarshanTabs button{min-height:46px}
+}
+</style>
+
 </body></html>

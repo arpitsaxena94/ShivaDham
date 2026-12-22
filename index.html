@@ -1793,7 +1793,7 @@ function syncUniversalPujaOverlay(){
   const zMap={temple:0,jyotirlinga:1.25,pancha:.4,amarnath:-1,ganga:4.15,kailash:-2.65,avatars:1.35,rudras:1.25,shivfamily:1.12};
   if(worldMode!=='temple'&&!Object.prototype.hasOwnProperty.call(zMap,worldMode))return;
   const g=buildOffering(id),n=physicalOfferings.length,a=n*2.399;physicalOfferingGroup.add(g);
-  const lane=n%15,row=Math.floor(lane/5),col=lane%5;const centerZ=(zMap[worldMode]??0);g.position.set((col-2)*.43,5.8,centerZ+.88+row*.36);g.userData={falling:true,landY:.9,spin:(col%2?1:-1)*.012};
+  const lane=n%15,row=Math.floor(lane/5),col=lane%5;const centerZ=(zMap[worldMode]??0);g.position.set((col-2)*.43,5.8,centerZ+.72+row*.32);g.userData={falling:true,landY:1.05,spin:(col%2?1:-1)*.012};
   physicalOfferings.push(g);while(physicalOfferings.length>24){const old=physicalOfferings.shift();physicalOfferingGroup.remove(old)}
  }
 

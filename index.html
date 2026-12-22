@@ -1321,6 +1321,7 @@ const amarnathSnow=[];for(let i=0;i<100;i++){const p=new THREE.Mesh(new THREE.Sp
 // Dwadasha Jyotirlinga: one selectable artistic miniature shrine per traditional name.
 const jyotirWorld=new THREE.Group();scene.add(jyotirWorld);jyotirWorld.visible=false;const jyotirModel=new THREE.Group();jyotirWorld.add(jyotirModel);
 let selectedJyotirlingaIndex=0;
+let selectedLingamStyle='stone';
 const jyotirlingas=[
  {name:'सोमनाथ',sanskrit:'सोमनाथ ज्योतिर्लिंग',place:'प्रभास पाटन, गिर सोमनाथ, गुजरात',note:'अरब सागर के तट पर स्थित प्रथम ज्योतिर्लिंग के रूप में प्रसिद्ध। चंद्रदेव की तपस्या से जुड़ी सोम-परंपरा इसका प्रमुख सांस्कृतिक संकेत है।',tone:0xc9a86a,style:'coast',form:'somnath',formLabel:'समुद्र-तट और ऊँचा शिखर; पारंपरिक अंडाकार लिंग-रूप'},
  {name:'मल्लिकार्जुन',sanskrit:'श्री मल्लिकार्जुन स्वामी',place:'श्रीशैलम, आंध्र प्रदेश',note:'नल्लमाला पहाड़ियों के श्रीशैल क्षेत्र में शिव और देवी भ्रमराम्बा की संयुक्त उपासना का महत्त्व है।',tone:0xc5ad73,style:'hill',form:'mallikarjuna',formLabel:'श्रीशैल पहाड़ी और द्रविड़-प्रेरित विमान; पुष्पमाला सहित सामान्य लिंग-रूप'},
@@ -1339,7 +1340,7 @@ function renderJyotirlinga(index){
  selectedJyotirlingaIndex=index;
  clearGroup(jyotirModel);
  const d=jyotirlingas[index],form=d.form||'somnath';
- const stoneMat=material(d.tone,.32,.66),darkStone=material(0x171b19,.58,.24),trim=material(0xc7a66b,.62,.32),silver=material(0xb8c6c2,.72,.22),warmRed=material(0x9b4938,.25,.82),waterMat=material(0x318d91,.28,.3,{transparent:true,opacity:.62});
+ const stoneMat=material(d.tone,.32,.66),darkStone=selectedLingamStyle==='crystal'?material(0xc8edf2,.08,.12,{transparent:true,opacity:.92,emissive:0x28515b,emissiveIntensity:.12}):selectedLingamStyle==='black'?material(0x080d0c,.62,.18):material(0x171b19,.58,.24),trim=material(0xc7a66b,.62,.32),silver=material(0xb8c6c2,.72,.22),warmRed=material(0x9b4938,.25,.82),waterMat=material(0x318d91,.28,.3,{transparent:true,opacity:.62});
  addModelMesh(jyotirModel,new THREE.CylinderGeometry(5.7,5.95,.34,72),material(0x203b2b,.22,.78),0,.02,0);
  addModelMesh(jyotirModel,new THREE.CylinderGeometry(4.6,4.8,.2,64),stoneMat,0,.28,0);
  // Every shrine gets a different silhouette rather than the same generic four-pillar temple.
@@ -1424,7 +1425,8 @@ function renderJyotirlinga(index){
    [-.43,0,.43].forEach((x,i)=>{const m=addModelMesh(jyotirModel,new THREE.SphereGeometry(.25,22,16),i===1?material(0x8b8f83,.25,.3):material(0xa9a99a,.18,.4),x,.91,1.25);m.scale.set(.78,1.2,.78)});
    const crown=addModelMesh(jyotirModel,new THREE.ConeGeometry(.52,.38,8),trim,0,1.42,1.25);crown.rotation.y=Math.PI/8;
  }else if(form==='rameshwaram'){
-   addClassicLinga(-.72,1.25,.78,material(0x9a815c,.08,.84),trim);addClassicLinga(.72,1.25,.78,darkStone,silver);
+   // Keep one central lingam in the interactive selector; the shrine corridor carries the site identity.
+   addClassicLinga(0,1.25,1,darkStone,silver);
    addModelMesh(jyotirModel,new THREE.TorusGeometry(1.3,.035,8,48),trim,0,.62,1.25).rotation.x=Math.PI/2;
  }else{
    const lingaStone=form==='grishneshwar'?warmRed:(form==='bhimashankar'?material(0x59635c,.08,.95):darkStone);
@@ -1451,6 +1453,7 @@ function renderJyotirlinga(index){
  document.querySelectorAll('.shrineCard').forEach((b,i)=>b.classList.toggle('active',i===index));
  updatePujaDarshanLabel();
 }
+window.renderJyotirlinga=(index)=>{renderJyotirlinga(index);setWorld('jyotirlinga',false);if(pujaStageActive)setPujaCamera();};
 
 // Shiva Avatara gallery: narrative forms from different Shiva-Purana chapters and wider Shaiva traditions.
 // The gallery intentionally avoids claiming one universally fixed count of Shiva's avatars.
@@ -2489,7 +2492,7 @@ button:active,.welcomeBtn:active,.v18Quick a:active{transform:scale(.97)!importa
  const names=['सोमनाथ','मल्लिकार्जुन','महाकालेश्वर','ओंकारेश्वर','केदारनाथ','भीमाशंकर','काशी विश्वनाथ','त्र्यंबकेश्वर','वैद्यनाथ','नागेश्वर','रामेश्वरम्','घृष्णेश्वर'];
  const wrap=document.getElementById('v23JyotiBtns');
  if(wrap){names.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.addEventListener('click',()=>{if(typeof window.renderJyotirlinga==='function')window.renderJyotirlinga(i);else{const card=document.querySelectorAll('#jyotirlingaGrid button')[i];if(card)card.click()}wrap.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const label=document.getElementById('pujaLingamName');if(label)label.textContent=n+' ज्योतिर्लिंग';const info=document.getElementById('jyotirlingaInfo');if(info)info.scrollIntoView({behavior:'smooth',block:'nearest'});});wrap.appendChild(b)});}
- const styleNote=document.getElementById('v23LingamNote');document.querySelectorAll('.v23LingamStyles button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.v23LingamStyles button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(styleNote)styleNote.textContent=b.dataset.style==='सोमनाथ की लोककथा'?'सोमनाथ के चुंबकीय/हवा में तैरते शिवलिंग की कथा लोकविश्वास में मिलती है; इसे ऐतिहासिक रूप से प्रमाणित घटना न मानें।':b.dataset.style+' का प्रतीकात्मक दर्शन चुना गया।'}));
+ const styleNote=document.getElementById('v23LingamNote');document.querySelectorAll('.v23LingamStyles button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.v23LingamStyles button').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedLingamStyle=b.dataset.style==='स्फटिक शिवलिंग'?'crystal':'black';renderJyotirlinga(selectedJyotirlingaIndex);setWorld('jyotirlinga',false);if(pujaStageActive)setPujaCamera();if(styleNote)styleNote.textContent=b.dataset.style+' का एकल 3D शिवलिंग दर्शन चुना गया।'}));
  // Newly-added ritual cards are bound separately because the original listeners were registered earlier.
  document.querySelectorAll('.v23Special .item,.v23Bhog .item').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.v23Special .item,.v23Bhog .item').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');const t=document.getElementById('toast');if(t)t.textContent=b.dataset.text+' हर हर महादेव!';}));
 })();

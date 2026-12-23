@@ -653,7 +653,15 @@ body.stageImmersiveOpen{overflow:hidden!important}
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <style id="prayer-library-style">.prayerTab.active{box-shadow:0 0 0 2px #c9e79c55}.prayerPane[hidden]{display:none!important}.prayerPane{margin-top:8px}.prayerPane .stotraText{max-height:62vh}@media(max-width:760px){#stuti .stotraTools .controlBtn{flex:1 1 30%;min-width:0}.prayerPane .stotraText{max-height:65vh;font-size:14px;line-height:2}}</style>
 <style></style>
-</head>
+<style>
+/* Mobile-first Darshan Hub — navigation layer only; existing 3D scene engine untouched */
+.darshanHub{max-width:1220px;margin:12px auto 0;padding:15px;border:1px solid #557d49;border-radius:17px;background:linear-gradient(145deg,#193522,#0e1d13);color:#edf8df}
+.hubHeading{display:flex;align-items:center;justify-content:space-between;gap:10px}.hubEyebrow{font-size:10px;letter-spacing:2px;color:#c8e69a}.hubHeading h2{margin:3px 0;font-size:19px;color:#f3e2ac}.hubHeading p{margin:0;color:#c1d3ad;font-size:12px}.hubTrishul{font-size:32px}
+.hubSelectLabel{display:block;margin:14px 0 6px;color:#d7efb2;font-size:12px}.hubSelect{width:100%;min-height:48px;border:1px solid #8cab6d;border-radius:11px;background:#102016;color:#f4f7e9;padding:10px 12px;font:inherit;font-size:14px}
+.hubQuickTitle{margin:15px 0 8px;color:#f3e2ac;font-size:13px;font-weight:700}.hubQuickGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.hubQuickGrid button{min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #527447;border-radius:11px;background:#14291b;color:#eaf5dc;font:inherit;font-size:20px;cursor:pointer}.hubQuickGrid button span{font-size:10px;text-align:center;line-height:1.25}.hubQuickGrid button:active,.hubQuickGrid button:focus-visible{background:#477b3b;outline:2px solid #c8e69a;outline-offset:2px}
+@media(max-width:760px){.darshanHub{margin:9px;padding:13px;border-radius:14px}.hubQuickGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.hubQuickGrid button{min-height:64px;padding:5px 2px}.hubQuickGrid button span{font-size:9px}.hubHeading h2{font-size:17px}}
+@media(max-width:390px){.hubQuickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hubQuickGrid button{min-height:54px;flex-direction:row;justify-content:flex-start;padding:8px 10px}.hubQuickGrid button span{font-size:11px}}
+</style>\n</head>
 <body>
 <header><div class="brand"><div class="om">ॐ</div><div><b>SHIV DHAM 3D · Blue & Green Edition</b><small>दर्शन • पूजा • साधना • शिव धाम</small></div></div><button class="installAppBtn" id="installPwa" type="button" hidden>⬇ ऐप इंस्टॉल करें</button><div class="pill">🔱 हर हर महादेव</div></header>
 <nav aria-label="मुख्य सेक्शन" class="quickNav" id="quickNav">
@@ -663,6 +671,18 @@ body.stageImmersiveOpen{overflow:hidden!important}
 <section class="welcomeStrip" aria-label="शुरुआत">
  <div class="welcomeCopy"><strong>आपका स्वागत है, शिव भक्त 🙏</strong><span>आसान शुरुआत: पहले 3D दर्शन करें, फिर पूजा चुनें और अंत में मंत्र / स्तुति सुनें।</span></div>
  <div class="welcomeActions"><a class="welcomeBtn primary" href="#stage">दर्शन शुरू करें</a><a class="welcomeBtn" href="#puja">पूजा शुरू करें</a><button class="welcomeBtn" type="button" id="quickGuideWelcome">कैसे उपयोग करें?</button></div>
+</section>
+
+<section class="darshanHub" aria-label="दर्शन नेविगेशन">
+ <div class="hubHeading"><div><span class="hubEyebrow">ॐ नमः शिवाय</span><h2>अपना दर्शन चुनें</h2><p>सभी दर्शन एक ही 3D अनुभव में</p></div><span class="hubTrishul" aria-hidden="true">🔱</span></div>
+ <label class="hubSelectLabel" for="darshanHubSelect">दर्शन स्थल</label>
+ <select id="darshanHubSelect" class="hubSelect">
+  <option value="">दर्शन स्थल चुनें…</option><option value="templeMode">🏛️ शिव मंदिर</option><option value="kailashMode">🏔️ कैलाश</option><option value="gangaMode">🪔 गंगा आरती</option><option value="jyotirMode">✨ 12 ज्योतिर्लिंग</option><option value="panchaMode">🌍 पंचतत्त्व शिवलिंग</option><option value="amarnathMode">❄️ अमरनाथ</option><option value="avatarMode">🕉️ शिव अवतार</option><option value="rudraMode">⚡ 11 रुद्र</option><option value="familyMode">👨‍👩‍👧‍👦 शिव परिवार</option>
+ </select>
+ <div class="hubQuickTitle">त्वरित दर्शन</div>
+ <div class="hubQuickGrid">
+  <button type="button" data-hub-target="jyotirMode">✨<span>12 ज्योतिर्लिंग</span></button><button type="button" data-hub-target="panchaMode">🌍<span>पंचतत्त्व</span></button><button type="button" data-hub-target="avatarMode">🕉️<span>शिव अवतार</span></button><button type="button" data-hub-target="rudraMode">⚡<span>11 रुद्र</span></button><button type="button" data-hub-target="amarnathMode">❄️<span>अमरनाथ</span></button><button type="button" data-hub-target="familyMode">👨‍👩‍👧‍👦<span>शिव परिवार</span></button><button type="button" data-hub-target="kailashMode">🏔️<span>कैलाश</span></button><button type="button" data-hub-target="gangaMode">🪔<span>गंगा आरती</span></button>
+ </div>
 </section>
 <main id="appMain" data-view="home">
 <section id="stage" aria-label="3D मंदिर दर्शन"><button type="button" id="stageExpandMobile" class="stageExpandMobile" aria-label="3D दर्शन बड़ा करें">⛶ बड़ा दर्शन</button><div class="hint">🌿 3D मंदिर परिसर · drag से घुमाएँ · scroll / pinch से zoom करें</div><div class="modeTag" id="modeTag">🏛️ मंदिर दर्शन</div><div class="pujaStageBar" id="pujaStageBar"><strong id="pujaStageTitle">🙏 पूजा के साथ शिवलिंग दर्शन</strong><button type="button" id="pujaStageExpand" aria-label="दर्शन विंडो बड़ा करें">⤢</button><button type="button" id="pujaStageClose" aria-label="दर्शन विंडो बंद करें">×</button></div><div class="walkHelp" id="walkHelp">W A S D / तीर कुंजियाँ · drag करके देखें</div><div id="walkPad" aria-label="मोबाइल वॉक कंट्रोल"><span></span><button data-walk="forward">▲</button><span></span><button data-walk="left">◀</button><button data-walk="back">▼</button><button data-walk="right">▶</button></div><div class="toast" id="toast">शिवलिंग के दर्शन करें और अपनी पूजा आरंभ करें। हर हर महादेव!</div></section>
@@ -2506,4 +2526,13 @@ button.addEventListener('click',()=>{const open=button.getAttribute('aria-expand
 })();
 </script>
 
-</body></html>
+
+<script id="darshan-hub-navigation">
+(()=>{
+ const select=document.getElementById('darshanHubSelect');
+ const activate=(id)=>{const target=document.getElementById(id);if(!target)return;target.click();document.getElementById('stage')?.scrollIntoView({behavior:'smooth',block:'start'});if(select)select.value=id;};
+ select?.addEventListener('change',()=>{if(select.value)activate(select.value);});
+ document.querySelectorAll('[data-hub-target]').forEach(btn=>btn.addEventListener('click',()=>activate(btn.dataset.hubTarget)));
+})();
+</script>
+\n</body></html>

@@ -1903,7 +1903,10 @@ function syncUniversalPujaOverlay(){
   const g=buildOffering(id),n=physicalOfferings.length;physicalOfferingGroup.add(g);
   const centerZ=(zMap[worldMode]??0),onLingam=['चंदन','सफेद चंदन','भस्म','रोली','चावल','हल्दी','गुलाल','कपूर','रुद्राक्ष माला','मौली / कलावा','जनेऊ','लाल वस्त्र','पीत वस्त्र','सफेद वस्त्र'].includes(id);
   if(onLingam){
-    if(['चंदन','सफेद चंदन','भस्म','रोली','चावल','हल्दी','गुलाल'].includes(id)){
+    if(id==='चावल'){
+      // Akshat should settle on the rounded crown, not hang in front of the lingam.
+      g.scale.setScalar(.82);g.position.set(0,5.8,centerZ);g.userData={falling:true,landY:2.91,spin:0};
+    }else if(['चंदन','सफेद चंदन','भस्म','रोली','हल्दी','गुलाल'].includes(id)){
       g.scale.setScalar(.82);g.position.set((n%3-1)*.12,5.8,centerZ+.69);g.userData={falling:true,landY:id==='भस्म'?2.12:2.28,spin:0};
     }else if(id==='रुद्राक्ष माला'){
       g.scale.setScalar(.9);g.position.set(0,5.8,centerZ+.66);g.userData={falling:true,landY:1.66,spin:0};

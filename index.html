@@ -1931,7 +1931,7 @@ function addJap(d){jap=Math.max(0,Math.min(108,jap+d));if(jap===108)mark('मं
 
 // Original pooja interactions, now with enhanced visual effects
 const flowerMaterialColor={leaf:0x34743b,flower:0xe45a48};
-document.querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>{
+document.addEventListener('click',event=>{const b=event.target.closest('.item');if(!b)return;
  activatePujaDarshan();const id=b.dataset.id;
  // The continuous Jal Dhara item is a true on/off toggle.
  if(id==='जलधारा'){
@@ -1948,7 +1948,7 @@ document.querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>{
   syncUniversalPujaOverlay();say('🚰 निरंतर जलधारा चालू है। बंद करने के लिए इसी बटन को दोबारा दबाएँ।');return;
   }
  document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
- say(b.dataset.text+' — असली आकार का 3D मॉडल ऊपर से अर्पित हो रहा है।');
+ say((b.dataset.text||id+' अर्पित किया।')+' — 3D अर्पण किया जा रहा है।');
  if(['जलाभिषेक','पंचामृत','जलधारा','गंगाजल','दूध अभिषेक','दही अभिषेक','घृत अभिषेक','मधु अभिषेक','शक्कर अभिषेक','पंचगव्य','नारियल जल अभिषेक','गन्ना रस अभिषेक','सुगंधित जल'].includes(id)){jalDharaActive=true;stream.visible=false;drop.visible=false;const abhishekColors={'पंचामृत':0xffe6bd,'दूध अभिषेक':0xfff5df,'दही अभिषेक':0xfff0dc,'घृत अभिषेक':0xffd45b,'मधु अभिषेक':0xd99a25,'शक्कर अभिषेक':0xffefc7,'पंचगव्य':0xd8e2bd,'नारियल जल अभिषेक':0xd8f7ef,'गन्ना रस अभिषेक':0xb5c94b,'सुगंधित जल':0xf0a9ce};const liquidColor=abhishekColors[id]||0x9edfff;universalStream.material.color.set(liquidColor);coatMat.color.set(liquidColor);coatMat.opacity=(id==='जलाभिषेक'||id==='जलधारा'||id==='गंगाजल')?.42:.32;mark('जलाभिषेक')}
  else if(id==='बेलपत्र'||id==='पुष्प'){addFlowers(id==='बेलपत्र'?'leaf':'flower');mark(id)}
  else if(id==='आरती'){mark(id);aartiActive=true;aartiPlate.visible=true;sound(740,.7)}
@@ -1960,7 +1960,7 @@ document.querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>{
  if(id==='अंडा लोकपरंपरा संदर्भ')say('🥚 अंडे का 3D संदर्भ मॉडल — सामान्य शिव-पूजा सामग्री नहीं।');
  if(id==='प्रतीकात्मक बलि पीठ')say('🪔 अहिंसक प्रतीकात्मक अर्पण; कोई पशु-बलि नहीं।');
  update();syncUniversalPujaOverlay();
-}));
+},true);
 const pujaOrder=['abhishek','shringar','patra','bhog','dal','deep','havan','sankalp','lok'];const materialGrid=document.querySelector('.samagriItems');if(materialGrid){const cards=[...materialGrid.querySelectorAll('.item')];cards.sort((a,b)=>pujaOrder.indexOf(a.dataset.cat)-pujaOrder.indexOf(b.dataset.cat));cards.forEach(card=>materialGrid.appendChild(card))}
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');document.querySelectorAll('.item').forEach(b=>b.style.display=t.dataset.cat==='all'||b.dataset.cat===t.dataset.cat?'':'none')}));
 document.getElementById('bell').onclick=()=>{sound(880,.8);setTimeout(()=>sound(660,.7),180);say('🔔 मंदिर की घंटी गूँज उठी — हर हर महादेव!')};document.getElementById('testBell').onclick=()=>{sound(880,.8);setTimeout(()=>sound(660,.7),180);say('🔔 घंटी की ध्वनि — हर हर महादेव!')};
@@ -2535,16 +2535,7 @@ button:active,.welcomeBtn:active,.v18Quick a:active{transform:scale(.97)!importa
  const wrap=document.getElementById('v23JyotiBtns');
  if(wrap){names.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.addEventListener('click',()=>{if(typeof window.renderJyotirlinga==='function')window.renderJyotirlinga(i);else{const card=document.querySelectorAll('#jyotirlingaGrid button')[i];if(card)card.click()}wrap.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const label=document.getElementById('pujaLingamName');if(label)label.textContent=n+' ज्योतिर्लिंग';const info=document.getElementById('jyotirlingaInfo');if(info)info.scrollIntoView({behavior:'smooth',block:'nearest'});});wrap.appendChild(b)});}
  const styleNote=document.getElementById('v23LingamNote');document.querySelectorAll('.v23LingamStyles button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.v23LingamStyles button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(typeof window.setLingamStyle==='function')window.setLingamStyle(b.dataset.style==='स्फटिक शिवलिंग'?'crystal':'black');if(styleNote)styleNote.textContent=b.dataset.style+' का एकल 3D शिवलिंग दर्शन चुना गया।'}));
- // Route the added ritual cards through the same full 3D offering handler as the main puja catalogue.
- // Previously these cards only changed their selected style and toast text; no offering was created.
- document.querySelectorAll('.v23Special .item,.v23Bhog .item').forEach(b=>b.addEventListener('click',()=>{
-  const id=b.dataset.id;
-  const original=[...document.querySelectorAll('.samagriItems .item')].find(x=>x.dataset.id===id);
-  if(original){original.click();return;}
-  document.querySelectorAll('.v23Special .item,.v23Bhog .item').forEach(x=>x.classList.remove('selected'));
-  b.classList.add('selected');
-  const t=document.getElementById('toast');if(t)t.textContent=(b.dataset.text||'पूजा सामग्री अर्पित की।')+' हर हर महादेव!';
- }));
+ // All .item cards are handled by the delegated puja click listener above.
 })();
 </script>
 

@@ -1747,7 +1747,7 @@ const universalFlames=[];for(let i=0;i<5;i++){const a=i*Math.PI*2/5;const f=new 
 function syncUniversalPujaOverlay(){
  const cfg={temple:{z:0,stream:3.55,drop:2.7,aarti:.95},jyotirlinga:{z:1.25,stream:2.35,drop:1.48,aarti:.95},pancha:{z:.4,stream:2.75,drop:2.08,aarti:.93},amarnath:{z:-1,stream:3.7,drop:3.02,aarti:.9},ganga:{z:4.15,stream:2.78,drop:2.12,aarti:.92},kailash:{z:-2.65,stream:2.35,drop:1.48,aarti:.95},avatars:{z:1.35,stream:4.15,drop:3.15,aarti:.92},rudras:{z:1.25,stream:2.35,drop:1.48,aarti:.95},shivfamily:{z:1.12,stream:3.0,drop:2.12,aarti:.92}};
  const c=cfg[worldMode];const allowed=!!c&&!(worldMode==='pancha'&&selectedPanchaIndex===4);
- universalPujaFx.visible=!!(pujaStageActive&&allowed);
+ universalPujaFx.visible=!!(allowed&&(pujaStageActive||jalDharaActive||abhishekBlanket.visible));
  if(!c)return;
  // Match the abhishek geometry to the selected Jyotirlinga silhouette instead of
  // reusing one fixed-size water shell for every linga.

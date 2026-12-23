@@ -684,7 +684,7 @@ body.stageImmersiveOpen{overflow:hidden!important}
  </div>
  <div class="shivdarshanContent" id="shivdarshanContent">
 <section class="panel" id="experience"><h2>🏛️ 3D अनुभव नियंत्रण</h2><div class="featureGrid">
- <div class="featureBox"><h3>🌍 दर्शन स्थल</h3><div class="controlRow"><button class="controlBtn active" id="templeMode">मंदिर</button><button class="controlBtn" id="kailashMode">🏔️ कैलाश</button><button class="controlBtn" id="gangaMode">🪔 गंगा आरती</button><button class="controlBtn" id="jyotirMode">✨ 12 ज्योतिर्लिंग</button><button class="controlBtn" id="panchaMode">🌍 5 तत्व</button><button class="controlBtn" id="amarnathMode">❄️ अमरनाथ</button><button class="controlBtn" id="avatarMode">🕉️ शिव अवतार</button><button class="controlBtn" id="rudraMode">⚡ 11 रुद्र</button><button class="controlBtn" id="familyMode">👨‍👩‍👧‍👦 शिव परिवार</button></div><p>मंदिर, हिमालयी कैलाश और गंगा घाट के दृश्यों के बीच जाएँ।</p></div>
+ <div class="featureBox darshanPlacesBox"><button type="button" class="darshanPlacesToggle" id="darshanPlacesToggle" aria-expanded="false" aria-controls="darshanPlacesOptions"><span>🌍 दर्शन स्थल</span><span class="darshanPlacesChevron" aria-hidden="true">＋</span></button><div class="darshanPlacesOptions" id="darshanPlacesOptions" hidden><div class="controlRow"><button class="controlBtn active" id="templeMode">मंदिर</button><button class="controlBtn" id="kailashMode">🏔️ कैलाश</button><button class="controlBtn" id="gangaMode">🪔 गंगा आरती</button><button class="controlBtn" id="jyotirMode">✨ 12 ज्योतिर्लिंग</button><button class="controlBtn" id="panchaMode">🌍 5 तत्व</button><button class="controlBtn" id="amarnathMode">❄️ अमरनाथ</button><button class="controlBtn" id="avatarMode">🕉️ शिव अवतार</button><button class="controlBtn" id="rudraMode">⚡ 11 रुद्र</button><button class="controlBtn" id="familyMode">👨‍👩‍👧‍👦 शिव परिवार</button></div><p>मंदिर, हिमालयी कैलाश और गंगा घाट के दृश्यों के बीच जाएँ।</p></div></div>
  <div class="featureBox"><h3>🏛️ गर्भगृह / मंदिर अंदर</h3><button class="controlBtn primary" id="interiorView">अंदर से दर्शन करें</button><p>शिवलिंग, नक्काशीदार स्तंभ और गर्भगृह को नज़दीक से देखें।</p></div>
  <div class="featureBox"><h3>🐂 नंदी दर्शन</h3><button class="controlBtn" id="talkNandi">नंदी के पास जाएँ</button> <button class="controlBtn" id="natureShortcut">🌿 हरित उद्यान</button><p>नंदी के 3D स्वरूप पर क्लिक करें या बटन दबाकर उनका परिचय जानें।</p></div>
  <div class="featureBox"><h3>🚶 Free Walk Mode</h3><button class="controlBtn primary" id="walkToggle">वॉक शुरू करें</button><p>कंप्यूटर पर W/A/S/D या arrow keys। मोबाइल पर स्क्रीन के तीरों का उपयोग करें।</p></div>
@@ -2484,4 +2484,19 @@ button:active,.welcomeBtn:active,.v18Quick a:active{transform:scale(.97)!importa
  addAction('avatars','avatars');addAction('rudras','rudras');addAction('family','shivfamily');addAction('experience','kailash');
 })();
 </script>
+
+<style id="darshan-places-single-toggle-style">
+.darshanPlacesToggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid #9bbdce;border-radius:11px;background:linear-gradient(135deg,#eef7fc,#eaf5ed);color:#245579;font:inherit;font-size:14px;font-weight:800;text-align:left;cursor:pointer;min-height:48px}
+.darshanPlacesToggle:focus-visible{outline:3px solid #4b91b0;outline-offset:2px}
+.darshanPlacesChevron{font-size:20px;line-height:1;color:#39785b}
+.darshanPlacesOptions{padding-top:10px}
+.darshanPlacesOptions[hidden]{display:none!important}
+.darshanPlacesOptions .controlRow{display:flex;flex-wrap:wrap;gap:7px}
+.darshanPlacesOptions .controlBtn{flex:1 1 135px;min-width:0}
+@media(max-width:760px){.darshanPlacesOptions .controlBtn{flex:1 1 calc(50% - 7px)}}
+</style>
+<script id="darshan-places-single-toggle-controller">
+(()=>{const button=document.getElementById('darshanPlacesToggle');const options=document.getElementById('darshanPlacesOptions');if(!button||!options||button.dataset.bound==='1')return;button.dataset.bound='1';button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));options.hidden=!open;const mark=button.querySelector('.darshanPlacesChevron');if(mark)mark.textContent=open?'−':'＋';});})();
+</script>
+
 </body></html>

@@ -684,7 +684,7 @@ body.stageImmersiveOpen{overflow:hidden!important}
  </div>
  <div class="shivdarshanContent" id="shivdarshanContent">
 <section class="panel" id="experience"><h2>🏛️ 3D अनुभव नियंत्रण</h2><div class="featureGrid">
- <div class="featureBox darshanPlacesBox"><button type="button" class="darshanPlacesToggle" id="darshanPlacesToggle" aria-expanded="false" aria-controls="darshanPlacesOptions"><span>🌍 दर्शन स्थल</span><span class="darshanPlacesChevron" aria-hidden="true">＋</span></button><div class="darshanPlacesOptions" id="darshanPlacesOptions" hidden><div class="controlRow"><button class="controlBtn active" id="templeMode">मंदिर</button><button class="controlBtn" id="kailashMode">🏔️ कैलाश</button><button class="controlBtn" id="gangaMode">🪔 गंगा आरती</button><button class="controlBtn" id="jyotirMode">✨ 12 ज्योतिर्लिंग</button><button class="controlBtn" id="panchaMode">🌍 5 तत्व</button><button class="controlBtn" id="amarnathMode">❄️ अमरनाथ</button><button class="controlBtn" id="avatarMode">🕉️ शिव अवतार</button><button class="controlBtn" id="rudraMode">⚡ 11 रुद्र</button><button class="controlBtn" id="familyMode">👨‍👩‍👧‍👦 शिव परिवार</button></div><p>मंदिर, हिमालयी कैलाश और गंगा घाट के दृश्यों के बीच जाएँ।</p></div></div>
+ <div class="featureBox darshanPlacesBox"><div class="darshanPlacesToggle darshanPlacesHeading"><span>🌍 सभी दर्शन स्थल — एक ही स्थान पर</span><span class="darshanPlacesHint">एक टैप में दृश्य बदलें</span></div><div class="darshanPlacesOptions" id="darshanPlacesOptions"><div class="unifiedJyotirQuick"><label for="unifiedJyotirlingaSelect">🔱 ज्योतिर्लिंग तुरंत बदलें</label><div class="unifiedJyotirControls"><button type="button" class="controlBtn" id="unifiedJyotirPrev" aria-label="पिछला ज्योतिर्लिंग">←</button><select class="select" id="unifiedJyotirlingaSelect" aria-label="ज्योतिर्लिंग चुनें"><option value="0">सोमनाथ</option></select><button type="button" class="controlBtn" id="unifiedJyotirNext" aria-label="अगला ज्योतिर्लिंग">→</button></div><small id="unifiedJyotirHint">12 ज्योतिर्लिंगों में से चुनें — 3D शिवलिंग और मंदिर दृश्य बदलेंगे।</small></div><div class="controlRow"><button class="controlBtn active" id="templeMode">मंदिर</button><button class="controlBtn" id="kailashMode">🏔️ कैलाश</button><button class="controlBtn" id="gangaMode">🪔 गंगा आरती</button><button class="controlBtn" id="jyotirMode">✨ 12 ज्योतिर्लिंग</button><button class="controlBtn" id="panchaMode">🌍 5 तत्व</button><button class="controlBtn" id="amarnathMode">❄️ अमरनाथ</button><button class="controlBtn" id="avatarMode">🕉️ शिव अवतार</button><button class="controlBtn" id="rudraMode">⚡ 11 रुद्र</button><button class="controlBtn" id="familyMode">👨‍👩‍👧‍👦 शिव परिवार</button></div><p>मंदिर, हिमालयी कैलाश और गंगा घाट के दृश्यों के बीच जाएँ।</p></div></div>
  <div class="featureBox"><h3>🏛️ गर्भगृह / मंदिर अंदर</h3><button class="controlBtn primary" id="interiorView">अंदर से दर्शन करें</button><p>शिवलिंग, नक्काशीदार स्तंभ और गर्भगृह को नज़दीक से देखें।</p></div>
  <div class="featureBox"><h3>🐂 नंदी दर्शन</h3><button class="controlBtn" id="talkNandi">नंदी के पास जाएँ</button> <button class="controlBtn" id="natureShortcut">🌿 हरित उद्यान</button><p>नंदी के 3D स्वरूप पर क्लिक करें या बटन दबाकर उनका परिचय जानें।</p></div>
  <div class="featureBox"><h3>🚶 Free Walk Mode</h3><button class="controlBtn primary" id="walkToggle">वॉक शुरू करें</button><p>कंप्यूटर पर W/A/S/D या arrow keys। मोबाइल पर स्क्रीन के तीरों का उपयोग करें।</p></div>
@@ -1891,9 +1891,14 @@ document.getElementById('focusRudraksha').onclick=()=>focusTempleSymbol('rudraks
 document.getElementById('playDamru').onclick=()=>{if(worldMode!=='temple')setWorld('temple',false);walkMode=false;setWalkUI();controls.enabled=true;camera.position.set(-1.1,4.5,6.4);controls.target.set(-3.88,3.12,.53);damaruGroup.rotation.z=.3;setTimeout(()=>damaruGroup.rotation.z=-.3,180);setTimeout(()=>damaruGroup.rotation.z=0,360);sound(230,.13);setTimeout(()=>sound(310,.12),110);setTimeout(()=>sound(190,.16),230);document.getElementById('symbolStatus').textContent='🥁 डमरू की छोटी डिजिटल ताल सुनाई गई। ऑडियो ब्राउज़र में synthesize होती है, रिकॉर्डेड वाद्य नहीं।';say('🥁 डमरू की ध्वनि — डम डम!')};
 // Research-backed selectors: canonical Dvadasha Jyotirlinga order from the stotra.
 const jyotirGrid=document.getElementById('jyotirlingaGrid');
-jyotirlingas.forEach((d,i)=>{const b=document.createElement('button');b.className='shrineCard';b.type='button';b.innerHTML='<b>'+(i+1)+'. '+d.name+'</b><small>'+d.place+'</small><small>लिंग-रूप: '+d.formLabel+'</small>';b.addEventListener('click',()=>{renderJyotirlinga(i);setWorld('jyotirlinga');say('✨ '+d.name+' का अलग प्रतीकात्मक लिंग-दर्शन।')});jyotirGrid.appendChild(b)});
-function selectJyotirlinga(index,announce=true){const i=(index+jyotirlingas.length)%jyotirlingas.length;renderJyotirlinga(i);setWorld('jyotirlinga',false);if(pujaStageActive)setPujaCamera();const label=document.getElementById('jyotirPosition');if(label)label.textContent=(i+1)+' / '+jyotirlingas.length+' · '+jyotirlingas[i].name;const active=jyotirGrid.querySelectorAll('.shrineCard')[i];if(active){active.setAttribute('aria-pressed','true');active.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}jyotirGrid.querySelectorAll('.shrineCard').forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));if(announce)say('✨ '+jyotirlingas[i].name+' का अलग 3D दर्शन।')}
+const unifiedJyotirlingaSelect=document.getElementById('unifiedJyotirlingaSelect');
+if(unifiedJyotirlingaSelect){unifiedJyotirlingaSelect.innerHTML=jyotirlingas.map((d,i)=>'<option value="'+i+'">'+(i+1)+'. '+d.name+'</option>').join('');}
+jyotirlingas.forEach((d,i)=>{const b=document.createElement('button');b.className='shrineCard';b.type='button';b.setAttribute('aria-pressed',i===selectedJyotirlingaIndex?'true':'false');b.innerHTML='<b>'+(i+1)+'. '+d.name+'</b><small>'+d.place+'</small><small>लिंग-रूप: '+d.formLabel+'</small>';b.addEventListener('click',()=>selectJyotirlinga(i));jyotirGrid.appendChild(b)});
+function selectJyotirlinga(index,announce=true){const i=(index+jyotirlingas.length)%jyotirlingas.length;renderJyotirlinga(i);setWorld('jyotirlinga',false);if(pujaStageActive)setPujaCamera();const label=document.getElementById('jyotirPosition');if(label)label.textContent=(i+1)+' / '+jyotirlingas.length+' · '+jyotirlingas[i].name;if(unifiedJyotirlingaSelect)unifiedJyotirlingaSelect.value=String(i);const hint=document.getElementById('unifiedJyotirHint');if(hint)hint.textContent=(i+1)+' / 12 · '+jyotirlingas[i].name+' — 3D शिवलिंग और मंदिर दृश्य सक्रिय';const active=jyotirGrid.querySelectorAll('.shrineCard')[i];if(active)active.setAttribute('aria-pressed','true');jyotirGrid.querySelectorAll('.shrineCard').forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));if(announce)say('✨ '+jyotirlingas[i].name+' का अलग प्रतीकात्मक 3D दर्शन।')}
 document.getElementById('jyotirPrev').addEventListener('click',()=>selectJyotirlinga(selectedJyotirlingaIndex-1));document.getElementById('jyotirNext').addEventListener('click',()=>selectJyotirlinga(selectedJyotirlingaIndex+1));
+document.getElementById('unifiedJyotirPrev')?.addEventListener('click',()=>selectJyotirlinga(selectedJyotirlingaIndex-1));
+document.getElementById('unifiedJyotirNext')?.addEventListener('click',()=>selectJyotirlinga(selectedJyotirlingaIndex+1));
+unifiedJyotirlingaSelect?.addEventListener('change',e=>selectJyotirlinga(Number(e.target.value)));
 const shivaAvatarGrid=document.getElementById('shivaAvatarGrid');
 shivaAvatars.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='avatarCard';b.innerHTML='<span class="glyph">'+d.glyph+'</span><b>'+(i+1)+'. '+d.name+'</b><small>'+d.source+'</small>';b.addEventListener('click',()=>{renderAvatar(i);setWorld('avatars');say('🕉️ '+d.name+' का प्रतीकात्मक 3D दर्शन।')});shivaAvatarGrid.appendChild(b)});
 const rudraGrid=document.getElementById('rudraGrid');
@@ -2500,10 +2505,35 @@ button:active,.welcomeBtn:active,.v18Quick a:active{transform:scale(.97)!importa
 .darshanPlacesOptions>.panel .featureGrid{min-width:0}
 </style>
 <script id="darshan-places-single-toggle-controller">
-(()=>{const button=document.getElementById('darshanPlacesToggle');const options=document.getElementById('darshanPlacesOptions');if(!button||!options||button.dataset.bound==='1')return;button.dataset.bound='1';
+(()=>{const options=document.getElementById('darshanPlacesOptions');if(!options)return;
 ['jyotirlingas','family','amarnath','avatars','rudras','ganga'].forEach(id=>{const panel=document.getElementById(id);if(panel&&!options.contains(panel))options.appendChild(panel);});
-button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));options.hidden=!open;const mark=button.querySelector('.darshanPlacesChevron');if(mark)mark.textContent=open?'−':'＋';});
+options.hidden=false;
 })();
 </script>
 
+<style id="unified-darshan-hub-style">
+.darshanPlacesBox{grid-column:1/-1!important;min-width:0}
+.darshanPlacesHeading{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:default}
+.darshanPlacesHint{font:700 11px/1.3 system-ui,sans-serif;color:#477b3b}
+.darshanPlacesOptions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:12px}
+.darshanPlacesOptions[hidden]{display:grid!important}
+.darshanPlacesOptions>.controlRow,.darshanPlacesOptions>.unifiedJyotirQuick{grid-column:1/-1}
+.darshanPlacesOptions>.controlRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.darshanPlacesOptions>.controlRow .controlBtn{width:100%;min-width:0;min-height:44px}
+.unifiedJyotirQuick{border:1px solid #8fb6c5;border-radius:12px;background:linear-gradient(135deg,#eff8fc,#edf8ef);color:#245579;padding:12px;display:grid;gap:8px}
+.unifiedJyotirQuick>label{font-weight:800;font-size:14px}
+.unifiedJyotirControls{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:8px;align-items:center}
+.unifiedJyotirControls .select{width:100%;min-width:0;margin:0}
+.unifiedJyotirQuick small{color:#477b3b;font-size:11px}
+.darshanPlacesOptions>.panel{grid-column:1/-1;min-width:0}
+#jyotirlingaGrid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+#jyotirlingaGrid .shrineCard[aria-pressed="true"]{outline:3px solid #79b9d0;border-color:#397b98;background:linear-gradient(135deg,#eaf7ff,#edf8ed)}
+@media(max-width:760px){
+ .darshanPlacesOptions{grid-template-columns:minmax(0,1fr);gap:10px}
+ .darshanPlacesOptions>.controlRow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .darshanPlacesOptions>.panel{grid-column:1}
+ .darshanPlacesHint{max-width:105px;text-align:right}
+ #jyotirlingaGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
 </body></html>

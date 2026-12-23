@@ -2623,6 +2623,52 @@ options.hidden=false;
 })();
 </script>
 
-<script id="darshan-hub-navigation">(()=>{const select=document.getElementById('darshanHubSelect');const activate=(id)=>{const target=document.getElementById(id);if(!target)return;target.click();document.getElementById('stage')?.scrollIntoView({behavior:'smooth',block:'start'});if(select)select.value=id;};select?.addEventListener('change',()=>{if(select.value)activate(select.value);});document.querySelectorAll('[data-hub-target]').forEach(btn=>btn.addEventListener('click',()=>activate(btn.dataset.hubTarget)));})();</script>
+<style id="darshan-hub-final-fix">
+/* hidden must actually hide the menu; earlier legacy rule overrode the attribute */
+#darshanPlacesOptions[hidden]{display:none!important}
+#darshanPlacesOptions:not([hidden]){display:grid!important}
+.darshanHub{position:relative;z-index:4}
+.darshanHub .hubSelect{width:100%;min-height:50px;padding:12px 42px 12px 14px;border:1.5px solid #9bbdce;border-radius:12px;background:#fff;color:#244e70;font-size:15px;font-weight:700;box-shadow:0 4px 14px #244e7010}
+.darshanHub .hubQuickGrid button{min-height:64px;border:1px solid #c5d9e8;border-radius:12px;background:linear-gradient(145deg,#fff,#edf7f1);color:#245579;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column}
+.darshanHub .hubQuickGrid button:active{transform:scale(.98);background:#e3f2e8}
+.darshanHub .hubQuickGrid button span{font-size:11px}
+.darshanAccordion[open]{box-shadow:0 5px 18px #1b4c3210}
+</style>
+<script id="darshan-hub-navigation">
+(()=> {
+ const select=document.getElementById('darshanHubSelect');
+ const outer=document.getElementById('darshanPlacesOptions');
+ const outerToggle=document.getElementById('darshanPlacesToggle');
+ if(!select||select.dataset.wired==='1')return;
+ select.dataset.wired='1';
+ const config={
+  templeMode:{panel:'experience',label:'शिव मंदिर'},
+  kailashMode:{panel:'experience',label:'कैलाश'},
+  gangaMode:{panel:'ganga',label:'गंगा आरती'},
+  jyotirMode:{panel:'jyotirlingas',label:'12 ज्योतिर्लिंग'},
+  panchaMode:{panel:'panchaDarshanDropdown',label:'पंचतत्त्व शिवलिंग'},
+  amarnathMode:{panel:'amarnath',label:'अमरनाथ'},
+  avatarMode:{panel:'avatars',label:'शिव अवतार'},
+  rudraMode:{panel:'rudras',label:'11 रुद्र'},
+  familyMode:{panel:'family',label:'शिव परिवार'}
+ };
+ function activate(id){
+  const item=config[id],modeButton=document.getElementById(id);
+  if(!item||!modeButton)return;
+  if(outer&&outer.hidden){outer.hidden=false;outerToggle?.setAttribute('aria-expanded','true');const hint=outerToggle?.querySelector('.darshanPlacesHint');if(hint)hint.textContent='विकल्प बंद करें　⌃';}
+  const panel=document.getElementById(item.panel);
+  const accordion=panel?.closest('details.darshanAccordion');
+  if(accordion)accordion.open=true;
+  modeButton.click();
+  select.value=id;
+  document.querySelectorAll('[data-hub-target]').forEach(b=>b.classList.toggle('active',b.dataset.hubTarget===id));
+  const stage=document.getElementById('stage');
+  stage?.scrollIntoView({behavior:'smooth',block:'start'});
+  if(panel&&id!=='templeMode'&&id!=='kailashMode')setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'nearest'}),220);
+ }
+ select.addEventListener('change',()=>activate(select.value));
+ document.querySelectorAll('[data-hub-target]').forEach(btn=>btn.addEventListener('click',()=>{select.value=btn.dataset.hubTarget;activate(btn.dataset.hubTarget)}));
+})();
+</script>
 
 </body></html>

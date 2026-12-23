@@ -2536,4 +2536,54 @@ options.hidden=false;
  #jyotirlingaGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
+
+<style id="darshan-accordion-dropdowns">
+.darshanAccordion{grid-column:1/-1;min-width:0;border:1px solid #b9d2df;border-radius:13px;background:linear-gradient(145deg,#f7fbff,#edf7f0);overflow:hidden}
+.darshanAccordion>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;min-height:52px;color:#245579;font-weight:800;font-size:14px;cursor:pointer;touch-action:manipulation}
+.darshanAccordion>summary::-webkit-details-marker{display:none}
+.darshanAccordion>summary:after{content:'＋';font-size:20px;color:#397b5a;line-height:1}
+.darshanAccordion[open]>summary:after{content:'−'}
+.darshanAccordion[open]>summary{background:#e6f2f6;border-bottom:1px solid #c8dce8}
+.darshanAccordion>.panel{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:12px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.darshanAccordion .featureGrid{min-width:0}
+.darshanAccordion:focus-within{outline:2px solid #76a9bf;outline-offset:2px}
+@media(max-width:760px){.darshanAccordion{grid-column:1!important}.darshanAccordion>summary{min-height:50px;padding:12px;font-size:13px}.darshanAccordion>.panel{padding:10px!important}}
+</style>
+<script id="darshan-accordion-dropdown-controller">
+(()=>{
+ const root=document.getElementById('darshanPlacesOptions');if(!root||root.dataset.accordionsReady)return;
+ root.dataset.accordionsReady='1';
+ const makeAccordion=(node,label,open=false)=>{
+  if(!node)return null;
+  const details=document.createElement('details');details.className='darshanAccordion';details.open=open;
+  const summary=document.createElement('summary');summary.textContent=label;
+  node.parentNode.insertBefore(details,node);details.append(summary,node);return details;
+ };
+ // पंचतत्त्व को अमरनाथ से अलग स्वतंत्र dropdown में रखें।
+ const amarnath=document.getElementById('amarnath');
+ if(amarnath){
+  const featureGrid=amarnath.querySelector(':scope > .featureGrid');
+  let panchaCard=null;
+  if(featureGrid){panchaCard=[...featureGrid.children].find(card=>card.querySelector('#panchaVisit'))||null;if(panchaCard)panchaCard.remove();}
+  const pancha=document.createElement('section');pancha.className='panel';pancha.id='panchaDarshanDropdown';
+  pancha.innerHTML='<h2>🌍 पंचतत्त्व शिवलिंग दर्शन</h2><p class="researchNote">पृथ्वी, जल, अग्नि, वायु और आकाश — पाँचों तत्त्वों के 3D शिवलिंग अलग-अलग चुनें।</p>';
+  if(panchaCard)pancha.appendChild(panchaCard);
+  ['panchaGrid','panchaInfo'].forEach(id=>{const el=document.getElementById(id);if(el)pancha.appendChild(el)});
+  const note=amarnath.querySelector(':scope > .muted');if(note)pancha.appendChild(note);
+  const panchaDetails=makeAccordion(pancha,'🌍 पंचतत्त्व शिवलिंग — पाँच अलग दर्शन');
+  if(panchaDetails)root.appendChild(panchaDetails);
+ }
+ // हर प्रमुख दर्शन समूह अपना अलग, बंद/खुलने वाला dropdown होगा।
+ ['jyotirlingas','family','amarnath','avatars','rudras','ganga'].forEach(id=>{
+  const panel=document.getElementById(id);if(!panel)return;
+  const heading=panel.querySelector(':scope > h2');
+  const label=heading?heading.textContent.trim():id;
+  makeAccordion(panel,label,false);
+ });
+ // पंचतत्त्व dropdown को अमरनाथ के साथ एक ही सूची में रखें।
+ const p=root.querySelector('#panchaDarshanDropdown');
+ if(p){const d=p.closest('.darshanAccordion');if(d)d.open=false;}
+})();
+</script>
+
 </body></html>

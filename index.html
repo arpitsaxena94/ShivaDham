@@ -2495,8 +2495,15 @@ button:active,.welcomeBtn:active,.v18Quick a:active{transform:scale(.97)!importa
 .darshanPlacesOptions .controlBtn{flex:1 1 135px;min-width:0}
 @media(max-width:760px){.darshanPlacesOptions .controlBtn{flex:1 1 calc(50% - 7px)}}
 </style>
+<style id="darshan-places-contained-panels">
+.darshanPlacesOptions>.panel{display:block!important;width:100%!important;max-width:100%!important;margin:12px 0 0!important;padding:12px!important;box-sizing:border-box}
+.darshanPlacesOptions>.panel .featureGrid{min-width:0}
+</style>
 <script id="darshan-places-single-toggle-controller">
-(()=>{const button=document.getElementById('darshanPlacesToggle');const options=document.getElementById('darshanPlacesOptions');if(!button||!options||button.dataset.bound==='1')return;button.dataset.bound='1';button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));options.hidden=!open;const mark=button.querySelector('.darshanPlacesChevron');if(mark)mark.textContent=open?'−':'＋';});})();
+(()=>{const button=document.getElementById('darshanPlacesToggle');const options=document.getElementById('darshanPlacesOptions');if(!button||!options||button.dataset.bound==='1')return;button.dataset.bound='1';
+['jyotirlingas','family','amarnath','avatars','rudras','ganga'].forEach(id=>{const panel=document.getElementById(id);if(panel&&!options.contains(panel))options.appendChild(panel);});
+button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));options.hidden=!open;const mark=button.querySelector('.darshanPlacesChevron');if(mark)mark.textContent=open?'−':'＋';});
+})();
 </script>
 
 </body></html>

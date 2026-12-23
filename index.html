@@ -684,7 +684,7 @@ body.stageImmersiveOpen{overflow:hidden!important}
  </div>
  <div class="shivdarshanContent" id="shivdarshanContent">
 <section class="panel" id="experience"><h2>🏛️ 3D अनुभव नियंत्रण</h2><div class="featureGrid">
- <div class="featureBox darshanPlacesBox"><div class="darshanPlacesToggle darshanPlacesHeading"><span>🌍 सभी दर्शन स्थल — एक ही स्थान पर</span><span class="darshanPlacesHint">एक टैप में दृश्य बदलें</span></div><div class="darshanPlacesOptions" id="darshanPlacesOptions"><div class="unifiedJyotirQuick"><label for="unifiedJyotirlingaSelect">🔱 ज्योतिर्लिंग तुरंत बदलें</label><div class="unifiedJyotirControls"><button type="button" class="controlBtn" id="unifiedJyotirPrev" aria-label="पिछला ज्योतिर्लिंग">←</button><select class="select" id="unifiedJyotirlingaSelect" aria-label="ज्योतिर्लिंग चुनें"><option value="0">सोमनाथ</option></select><button type="button" class="controlBtn" id="unifiedJyotirNext" aria-label="अगला ज्योतिर्लिंग">→</button></div><small id="unifiedJyotirHint">12 ज्योतिर्लिंगों में से चुनें — 3D शिवलिंग और मंदिर दृश्य बदलेंगे।</small></div><div class="controlRow"><button class="controlBtn active" id="templeMode">मंदिर</button><button class="controlBtn" id="kailashMode">🏔️ कैलाश</button><button class="controlBtn" id="gangaMode">🪔 गंगा आरती</button><button class="controlBtn" id="jyotirMode">✨ 12 ज्योतिर्लिंग</button><button class="controlBtn" id="panchaMode">🌍 5 तत्व</button><button class="controlBtn" id="amarnathMode">❄️ अमरनाथ</button><button class="controlBtn" id="avatarMode">🕉️ शिव अवतार</button><button class="controlBtn" id="rudraMode">⚡ 11 रुद्र</button><button class="controlBtn" id="familyMode">👨‍👩‍👧‍👦 शिव परिवार</button></div><p>मंदिर, हिमालयी कैलाश और गंगा घाट के दृश्यों के बीच जाएँ।</p></div></div>
+ <div class="featureBox darshanPlacesBox"><button type="button" class="darshanPlacesToggle darshanPlacesHeading" id="darshanPlacesToggle" aria-expanded="false" aria-controls="darshanPlacesOptions"><span>🌍 सभी दर्शन स्थल — एक ही स्थान पर</span><span class="darshanPlacesHint">टैप करके विकल्प खोलें　⌄</span></button><div class="darshanPlacesOptions" id="darshanPlacesOptions"><div class="unifiedJyotirQuick"><label for="unifiedJyotirlingaSelect">🔱 ज्योतिर्लिंग तुरंत बदलें</label><div class="unifiedJyotirControls"><button type="button" class="controlBtn" id="unifiedJyotirPrev" aria-label="पिछला ज्योतिर्लिंग">←</button><select class="select" id="unifiedJyotirlingaSelect" aria-label="ज्योतिर्लिंग चुनें"><option value="0">सोमनाथ</option></select><button type="button" class="controlBtn" id="unifiedJyotirNext" aria-label="अगला ज्योतिर्लिंग">→</button></div><small id="unifiedJyotirHint">12 ज्योतिर्लिंगों में से चुनें — 3D शिवलिंग और मंदिर दृश्य बदलेंगे।</small></div><div class="controlRow"><button class="controlBtn active" id="templeMode">मंदिर</button><button class="controlBtn" id="kailashMode">🏔️ कैलाश</button><button class="controlBtn" id="gangaMode">🪔 गंगा आरती</button><button class="controlBtn" id="jyotirMode">✨ 12 ज्योतिर्लिंग</button><button class="controlBtn" id="panchaMode">🌍 5 तत्व</button><button class="controlBtn" id="amarnathMode">❄️ अमरनाथ</button><button class="controlBtn" id="avatarMode">🕉️ शिव अवतार</button><button class="controlBtn" id="rudraMode">⚡ 11 रुद्र</button><button class="controlBtn" id="familyMode">👨‍👩‍👧‍👦 शिव परिवार</button></div><p>मंदिर, हिमालयी कैलाश और गंगा घाट के दृश्यों के बीच जाएँ।</p></div></div>
  <div class="featureBox"><h3>🏛️ गर्भगृह / मंदिर अंदर</h3><button class="controlBtn primary" id="interiorView">अंदर से दर्शन करें</button><p>शिवलिंग, नक्काशीदार स्तंभ और गर्भगृह को नज़दीक से देखें।</p></div>
  <div class="featureBox"><h3>🐂 नंदी दर्शन</h3><button class="controlBtn" id="talkNandi">नंदी के पास जाएँ</button> <button class="controlBtn" id="natureShortcut">🌿 हरित उद्यान</button><p>नंदी के 3D स्वरूप पर क्लिक करें या बटन दबाकर उनका परिचय जानें।</p></div>
  <div class="featureBox"><h3>🚶 Free Walk Mode</h3><button class="controlBtn primary" id="walkToggle">वॉक शुरू करें</button><p>कंप्यूटर पर W/A/S/D या arrow keys। मोबाइल पर स्क्रीन के तीरों का उपयोग करें।</p></div>
@@ -2586,4 +2586,21 @@ options.hidden=false;
 })();
 </script>
 
+
+<script id="darshan-dropdown-default-closed">
+(()=>{
+ const toggle=document.getElementById('darshanPlacesToggle');
+ const options=document.getElementById('darshanPlacesOptions');
+ if(!toggle||!options)return;
+ options.hidden=true;
+ toggle.setAttribute('aria-expanded','false');
+ toggle.addEventListener('click',()=>{
+  const opening=options.hidden;
+  options.hidden=!opening;
+  toggle.setAttribute('aria-expanded',String(opening));
+  const hint=toggle.querySelector('.darshanPlacesHint');
+  if(hint)hint.textContent=opening?'विकल्प बंद करें　⌃':'टैप करके विकल्प खोलें　⌄';
+ });
+})();
+</script>
 </body></html>

@@ -1838,9 +1838,9 @@ function syncUniversalPujaOverlay(){
  jalDharaDrops.forEach((p,i)=>{p.position.set((Math.random()-.5)*shape.radius*.16,shape.base+(i%9)/9*(shape.top-shape.base), (Math.random()-.5)*shape.radius*.16)});
  jalDharaSplash.scale.set(radiusScale,radiusScale,radiusScale);jalDharaSplash.position.set(0,shape.base+.12,.03);
  universalPujaFx.position.set(0,0,shape.z);universalAarti.position.y=c.aarti;
- // Use only the universal stream renderer; keep the legacy stream hidden to prevent duplicate dhara.
- stream.visible=false;drop.visible=false;
- universalStream.visible=jalDharaActive;universalDrop.visible=jalDharaActive;jalDharaSplash.visible=jalDharaActive;jalLingamCoat.visible=jalDharaActive;
+ // Keep the original 3D lingam water stream; disable the duplicate overlay stream.
+ stream.visible=jalDharaActive;drop.visible=jalDharaActive;
+ universalStream.visible=false;universalDrop.visible=false;jalDharaSplash.visible=jalDharaActive;jalLingamCoat.visible=jalDharaActive;
  universalLeaves.visible=completed.has('बेलपत्र');universalFlowers.visible=completed.has('पुष्प');
  universalAarti.visible=aartiActive;
  universalSmoke.forEach(p=>p.visible=completed.has('धूप'));

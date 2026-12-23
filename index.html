@@ -970,14 +970,20 @@ body.stageImmersiveOpen{overflow:hidden!important}
       let blobUrl=null;
       try{
         const THREE=await timeout(import(item.three),16000,item.label+' Three.js');
-        const response=await timeout(fetch(item.orbit,{mode:'cors',cache:'no-cache'}),12000,item.label+' OrbitControls');
-        if(!response.ok) throw new Error('OrbitControls HTTP '+response.status);
-        let source=await response.text();
-        // OrbitControls has one bare import from "three"; bind it to the exact same module URL.
-        source=source.replace(/from\s*(['\"])three\1/g, 'from '+JSON.stringify(item.three));
-        if(/from\s*(['\"])three\1/.test(source)) throw new Error('OrbitControls module dependency could not be resolved');
-        blobUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
-        const addon=await timeout(import(blobUrl),12000,item.label+' controls');
+        let addon;
+        if(item.label==='स्थानीय ऐप पैकेज'){
+          // Docker build rewrites OrbitControls' bare "three" import to the
+          // matching local module path, so load it as a normal same-origin module.
+          addon=await timeout(import(item.orbit),12000,item.label+' controls');
+        }else{
+          const response=await timeout(fetch(item.orbit,{mode:'cors',cache:'no-cache'}),12000,item.label+' OrbitControls');
+          if(!response.ok) throw new Error('OrbitControls HTTP '+response.status);
+          let source=await response.text();
+          source=source.replace(/from\s*(['\"])three\1/g, 'from '+JSON.stringify(item.three));
+          if(/from\s*(['\"])three\1/.test(source)) throw new Error('OrbitControls module dependency could not be resolved');
+          blobUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+          addon=await timeout(import(blobUrl),12000,item.label+' controls');
+        }
         if(typeof addon.OrbitControls!=='function') throw new Error('OrbitControls export missing');
         const status=document.getElementById('toast');
         if(status) status.textContent='🔱 3D दर्शन तैयार है — '+item.label+' इंजन सक्रिय।';

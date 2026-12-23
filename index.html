@@ -1830,7 +1830,7 @@ function syncUniversalPujaOverlay(){
   if(worldMode!=='temple'&&!Object.prototype.hasOwnProperty.call(zMap,worldMode))return;
   const g=buildOffering(id),n=physicalOfferings.length;physicalOfferingGroup.add(g);
 
-  const centerZ=(zMap[worldMode]??0),onLingam=['चंदन','सफेद चंदन','भस्म','रोली','चावल','हल्दी','गुलाल','कपूर','धतूरा','फूल माला','रुद्राक्ष माला','मौली / कलावा','जनेऊ','लाल वस्त्र','पीत वस्त्र','सफेद वस्त्र','बेलपत्र','शमीपत्र','पुष्प','कमल पुष्प','मसूर दाल','मूंग दाल','उड़द दाल','चना दाल','अरहर दाल','साबुत चना','गेहूँ','चावल'].includes(id);  if(onLingam){
+  const centerZ=(zMap[worldMode]??0),onLingam=['चंदन','सफेद चंदन','भस्म','रोली','चावल','हल्दी','गुलाल','धतूरा','फूल माला','रुद्राक्ष माला','मौली / कलावा','जनेऊ','लाल वस्त्र','पीत वस्त्र','सफेद वस्त्र','बेलपत्र','शमीपत्र','पुष्प','कमल पुष्प','मसूर दाल','मूंग दाल','उड़द दाल','चना दाल','अरहर दाल','साबुत चना','गेहूँ','चावल'].includes(id);  if(onLingam){
     if(id==='चावल'){
       // Akshat should settle on the rounded crown, not hang in front of the lingam.
       g.scale.setScalar(.82);g.position.set(0,5.8,centerZ);g.userData={falling:true,landY:2.91,spin:0};

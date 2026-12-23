@@ -2671,4 +2671,37 @@ options.hidden=false;
 })();
 </script>
 
+
+<style id="darshan-dropdown-hard-fix">
+#darshanPlacesOptions{display:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#darshanPlacesOptions.darshan-menu-open{display:grid!important}
+#darshanPlacesToggle{cursor:pointer!important;touch-action:manipulation!important;position:relative!important;z-index:20!important}
+</style>
+<script id="darshan-dropdown-hard-fix-controller">
+(()=> {
+ const init=()=>{
+  const button=document.getElementById('darshanPlacesToggle');
+  const menu=document.getElementById('darshanPlacesOptions');
+  if(!button||!menu||button.dataset.hardFix==='1')return;
+  button.dataset.hardFix='1';
+  button.type='button';
+  const setOpen=(open)=>{
+   menu.classList.toggle('darshan-menu-open',open);
+   menu.hidden=!open;
+   button.setAttribute('aria-expanded',String(open));
+   button.setAttribute('aria-controls','darshanPlacesOptions');
+   const hint=button.querySelector('.darshanPlacesHint');
+   if(hint)hint.textContent=open?'विकल्प बंद करें　⌃':'टैप करके विकल्प खोलें　⌄';
+  };
+  setOpen(false);
+  button.addEventListener('click',(event)=>{
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   setOpen(!menu.classList.contains('darshan-menu-open'));
+  },true);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+ else init();
+})();
+</script>
 </body></html>

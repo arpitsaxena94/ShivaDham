@@ -1773,8 +1773,8 @@ function syncUniversalPujaOverlay(){
  const blanketBase=worldMode==='temple'?.70:shape.base,blanketTop=worldMode==='temple'?2.89:shape.top,blanketHeight=blanketTop-blanketBase,bodyRadius=worldMode==='temple'?.82:shape.radius*1.38,topRadius=worldMode==='temple'?.72:shape.radius*1.28,blanketProfile=[new THREE.Vector2(0,0),new THREE.Vector2(bodyRadius,0),new THREE.Vector2(bodyRadius,blanketHeight*.06),new THREE.Vector2(topRadius,blanketHeight*.85)];for(let i=1;i<=18;i++){const a=i/18*Math.PI/2;blanketProfile.push(new THREE.Vector2(topRadius*Math.cos(a),blanketHeight*(.85+.15*Math.sin(a))))}abhishekBlanketMesh.geometry.dispose();abhishekBlanketMesh.geometry=new THREE.LatheGeometry(blanketProfile,96);abhishekBlanketMesh.position.y=blanketBase; jalDharaSplash.scale.set(radiusScale,radiusScale,radiusScale);jalDharaSplash.position.set(0,shape.base+.12,.03);
  universalPujaFx.position.set(0,0,shape.z);universalAarti.position.y=c.aarti;
  // Keep the original 3D lingam water stream; disable the duplicate overlay stream.
- stream.visible=jalDharaActive;drop.visible=jalDharaActive;
- universalStream.visible=false;universalDrop.visible=false;jalDharaSplash.visible=jalDharaActive;jalLingamCoat.visible=jalDharaActive;
+ stream.visible=false;drop.visible=false;
+ universalStream.visible=jalDharaActive;universalDrop.visible=jalDharaActive;jalDharaSplash.visible=jalDharaActive;jalLingamCoat.visible=jalDharaActive;
  universalLeaves.visible=completed.has('बेलपत्र')||completed.has('शमीपत्र');universalFlowers.visible=completed.has('पुष्प')||completed.has('कमल पुष्प');universalFlowers.children.forEach((flower,i)=>flower.material.color.setHex(completed.has('कमल पुष्प')?(i%3===0?0xffd96b:0xe58ca9):(i%2===0?0xc52e25:0xffc52f))); universalAarti.visible=aartiActive;
  universalSmoke.forEach(p=>p.visible=completed.has('धूप'));
 }
@@ -1853,7 +1853,7 @@ document.addEventListener('click',event=>{const b=event.target.closest('.item');
    syncUniversalPujaOverlay();say('💧 निरंतर जलधारा बंद कर दी गई।');return;
   }
   document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
-  jalDharaActive=true;jalDharaColorCycleActive=true;b.setAttribute('aria-pressed','true');if(label)label.textContent='जलधारा बंद करें';  stream.visible=true;drop.visible=true;universalStream.visible=false;universalDrop.visible=false;setJalDharaColor(jalDharaColorPalette[0]);coatMat.opacity=.42;requestAnimationFrame(animateJalDharaColors);  syncUniversalPujaOverlay();say('🚰 निरंतर जलधारा चालू है। बंद करने के लिए इसी बटन को दोबारा दबाएँ।');return;
+  jalDharaActive=true;jalDharaColorCycleActive=true;b.setAttribute('aria-pressed','true');if(label)label.textContent='जलधारा बंद करें';  stream.visible=false;drop.visible=false;universalStream.visible=true;universalDrop.visible=true;setJalDharaColor(jalDharaColorPalette[0]);coatMat.opacity=.42;requestAnimationFrame(animateJalDharaColors);  syncUniversalPujaOverlay();say('🚰 निरंतर जलधारा चालू है। बंद करने के लिए इसी बटन को दोबारा दबाएँ।');return;
   }
  document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
  say((b.dataset.text||id+' अर्पित किया।')+' — 3D अर्पण किया जा रहा है।');

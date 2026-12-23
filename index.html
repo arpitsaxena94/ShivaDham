@@ -2688,13 +2688,13 @@ button:active,.welcomeBtn:active,.v18Quick a:active{transform:scale(.97)!importa
   const phrases=['शिवलिंग के समीप त्रिशूल','व्यवस्थित पूजा क्रम'];
   root.querySelectorAll('*').forEach(el=>{
    if(el.children.length>8)return;
-   const ownText=(el.innerText||el.textContent||'').replace(/\\s+/g,' ').trim();
+   const ownText=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
    const match=phrases.some(p=>ownText.includes(p));
    if(!match)return;
    let card=el;
    for(let n=0;n<5 && card.parentElement && card.parentElement!==root;n++){
     const parent=card.parentElement;
-    const t=(parent.innerText||parent.textContent||'').replace(/\\s+/g,' ').trim();
+    const t=(parent.innerText||parent.textContent||'').replace(/\s+/g,' ').trim();
     if(t.length>650)break;
     card=parent;
     if(parent.classList.contains('featureBox')||parent.classList.contains('v23Darshan')||parent.classList.contains('v23Order')||parent.classList.contains('card'))break;

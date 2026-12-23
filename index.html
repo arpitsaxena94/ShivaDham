@@ -1798,9 +1798,9 @@ function setStandardWorldCamera(mode){
 const universalPujaFx=new THREE.Group();scene.add(universalPujaFx);universalPujaFx.visible=false;
 const jalLingamCoat=new THREE.Group();universalPujaFx.add(jalLingamCoat);jalLingamCoat.visible=false;
 const coatMat=new THREE.MeshPhysicalMaterial({color:0x8edcff,transparent:true,opacity:.34,roughness:.12,metalness:.12,clearcoat:1,clearcoatRoughness:.08,side:THREE.DoubleSide,depthWrite:false});
-const coatBody=new THREE.Mesh(new THREE.CylinderGeometry(.704,.79,1.86,64,1,true),coatMat);coatBody.position.y=1.64;jalLingamCoat.add(coatBody);
-const coatDome=new THREE.Mesh(new THREE.SphereGeometry(.695,64,32,0,Math.PI*2,0,Math.PI/2),coatMat);coatDome.position.y=2.55;coatDome.scale.y=.47;jalLingamCoat.add(coatDome);
-const coatRivulets=[];for(let i=0;i<34;i++){const a=i*Math.PI*2/34;const bead=new THREE.Mesh(new THREE.SphereGeometry(.025+(i%3)*.006,10,8),new THREE.MeshBasicMaterial({color:0xc9f4ff,transparent:true,opacity:.88}));bead.position.set(Math.sin(a)*.715,.78+(i%9)*.205,Math.cos(a)*.715);jalLingamCoat.add(bead);coatRivulets.push(bead)}
+const coatBody=new THREE.Mesh(new THREE.CylinderGeometry(.704,.79,1,64,1,true),coatMat);jalLingamCoat.add(coatBody);
+const coatDome=new THREE.Mesh(new THREE.SphereGeometry(.695,64,32,0,Math.PI*2,0,Math.PI/2),coatMat);jalLingamCoat.add(coatDome);
+const coatRivulets=[];for(let i=0;i<34;i++){const a=i*Math.PI*2/34;const bead=new THREE.Mesh(new THREE.SphereGeometry(.025+(i%3)*.006,10,8),new THREE.MeshBasicMaterial({color:0xc9f4ff,transparent:true,opacity:.88}));jalLingamCoat.add(bead);coatRivulets.push(bead)}
 const universalStream=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,1.8,12),new THREE.MeshStandardMaterial({color:0x9edfff,transparent:true,opacity:.72,metalness:.25,roughness:.12}));universalStream.position.y=2.95;universalPujaFx.add(universalStream);universalStream.visible=false;
 const universalDrop=new THREE.Mesh(new THREE.SphereGeometry(.075,14,12),new THREE.MeshStandardMaterial({color:0xc5edff,transparent:true,opacity:.85}));universalDrop.position.y=2.35;universalPujaFx.add(universalDrop);universalDrop.visible=false;
 const jalDharaDrops=[];for(let i=0;i<18;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.025+(i%3)*.008,8,8),new THREE.MeshBasicMaterial({color:0xa8e2ff,transparent:true,opacity:.82}));p.position.set((Math.random()-.5)*.075,1.7-Math.random()*1.8,(Math.random()-.5)*.075);universalPujaFx.add(p);jalDharaDrops.push(p)}const jalDharaSplash=new THREE.Mesh(new THREE.TorusGeometry(.34,.018,6,40),new THREE.MeshBasicMaterial({color:0xa8e2ff,transparent:true,opacity:.72}));jalDharaSplash.rotation.x=Math.PI/2;jalDharaSplash.position.set(0,2.82,.03);universalPujaFx.add(jalDharaSplash);jalDharaSplash.visible=false;let jalDharaActive=false;
@@ -1815,7 +1815,29 @@ function syncUniversalPujaOverlay(){
  const c=cfg[worldMode];const allowed=!!c&&!(worldMode==='pancha'&&selectedPanchaIndex===4);
  universalPujaFx.visible=!!(pujaStageActive&&allowed);
  if(!c)return;
- universalPujaFx.position.set(0,0,c.z);universalStream.position.y=c.stream;universalDrop.position.y=c.drop;universalDrop.userData.baseY=c.drop;universalAarti.position.y=c.aarti;
+ // Match the abhishek geometry to the selected Jyotirlinga silhouette instead of
+ // reusing one fixed-size water shell for every linga.
+ let shape={radius:.48,base:.43,top:2.33,z:c.z};
+ if(worldMode==='jyotirlinga'){
+  const form=jyotirlingas[selectedJyotirlingaIndex]?.form||'somnath';
+  if(form==='kedarnath')shape={radius:.82,base:.43,top:2.67,z:1.25};
+  else if(form==='trimbakeshwar')shape={radius:.78,base:.52,top:1.62,z:1.25};
+  else if(form==='bhimashankar')shape={radius:.43,base:.38,top:2.12,z:1.25};
+  else shape={radius:.48,base:.43,top:2.33,z:1.25};
+ }else if(worldMode==='shivfamily')shape={radius:.57,base:.12,top:2.34,z:c.z};
+ else if(worldMode==='pancha')shape={radius:.5,base:.5,top:2.57,z:c.z};
+ else if(worldMode==='temple')shape={radius:.58,base:.48,top:2.45,z:c.z};
+ const radiusScale=shape.radius/.704,coatBottom=shape.base+.18,coatTop=shape.top-.18,coatHeight=Math.max(.35,coatTop-coatBottom);
+ jalLingamCoat.position.set(0,0,0);
+ coatBody.scale.set(radiusScale,coatHeight,radiusScale);coatBody.position.y=(coatBottom+coatTop)/2;
+ coatDome.scale.set(radiusScale,radiusScale*.47,radiusScale);coatDome.position.y=shape.top-.18;
+ coatRivulets.forEach((bead,i)=>{const a=i*Math.PI*2/coatRivulets.length;bead.position.set(Math.sin(a)*shape.radius*1.015,coatBottom+(i%9)/8*coatHeight,Math.cos(a)*shape.radius*1.015)});
+ const streamTop=shape.top+.92,streamBottom=shape.top-.04,streamLength=streamTop-streamBottom;
+ universalStream.scale.y=streamLength/1.8;universalStream.position.set(0,(streamTop+streamBottom)/2,0);
+ universalDrop.position.set(0,shape.top+.16,0);universalDrop.userData.baseY=shape.top+.16;
+ jalDharaDrops.forEach((p,i)=>{p.position.set((Math.random()-.5)*shape.radius*.16,shape.base+(i%9)/9*(shape.top-shape.base), (Math.random()-.5)*shape.radius*.16)});
+ jalDharaSplash.scale.set(radiusScale,radiusScale,radiusScale);jalDharaSplash.position.set(0,shape.base+.12,.03);
+ universalPujaFx.position.set(0,0,shape.z);universalAarti.position.y=c.aarti;
  universalStream.visible=jalDharaActive||stream.visible;universalDrop.visible=jalDharaActive||drop.visible;jalDharaSplash.visible=jalDharaActive;jalLingamCoat.visible=jalDharaActive;
  universalLeaves.visible=completed.has('बेलपत्र');universalFlowers.visible=completed.has('पुष्प');
  universalAarti.visible=aartiActive;

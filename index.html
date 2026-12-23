@@ -1828,7 +1828,7 @@ function syncUniversalPujaOverlay(){
  function addPhysicalOffering(id){
   const zMap={temple:0,jyotirlinga:1.25,pancha:.4,amarnath:-1,ganga:4.15,kailash:-2.65,avatars:1.35,rudras:1.25,shivfamily:1.12};
   if(worldMode!=='temple'&&!Object.prototype.hasOwnProperty.call(zMap,worldMode))return;
-  const g=buildOffering(id),n=physicalOfferings.length;physicalOfferingGroup.add(g);
+  const g=buildOffering(id),n=physicalOfferings.length,sliceParts=g.userData.sliceParts||[];physicalOfferingGroup.add(g);
 
   const centerZ=(zMap[worldMode]??0),onLingam=['चंदन','सफेद चंदन','भस्म','रोली','चावल','हल्दी','गुलाल','धतूरा','फूल माला','रुद्राक्ष माला','मौली / कलावा','जनेऊ','लाल वस्त्र','पीत वस्त्र','सफेद वस्त्र','बेलपत्र','शमीपत्र','पुष्प','कमल पुष्प','मसूर दाल','मूंग दाल','उड़द दाल','चना दाल','अरहर दाल','साबुत चना','गेहूँ','चावल'].includes(id);  if(onLingam){
     if(id==='चावल'){
@@ -1844,7 +1844,7 @@ function syncUniversalPujaOverlay(){
     }else{
       g.scale.setScalar(.55);g.position.set(0,5.8,centerZ+.02);g.userData={falling:true,landY:2.78,spin:0};
     }
-  }else{const lane=n%15,row=Math.floor(lane/5),col=lane%5;g.position.set((col-2)*.43,5.8,centerZ+.72+row*.32);g.userData={falling:true,landY:1.05,spin:(col%2?1:-1)*.012}}if(id==='नींबू प्रतीक अर्पण'||id==='अंडा लोकपरंपरा संदर्भ'){g.userData.sliceStart=clock.getElapsedTime();g.userData.sliceParts=g.userData.sliceParts||[];}
+  }else{const lane=n%15,row=Math.floor(lane/5),col=lane%5;g.position.set((col-2)*.43,5.8,centerZ+.72+row*.32);g.userData={falling:true,landY:1.05,spin:(col%2?1:-1)*.012}}if(id==='नींबू प्रतीक अर्पण'||id==='अंडा लोकपरंपरा संदर्भ'){g.userData.sliceStart=clock.getElapsedTime();g.userData.sliceParts=sliceParts;}
   physicalOfferings.push(g);while(physicalOfferings.length>24){const old=physicalOfferings.shift();physicalOfferingGroup.remove(old)}
  }
 function say(s){document.getElementById('toast').textContent=s}

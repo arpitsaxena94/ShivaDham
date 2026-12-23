@@ -1930,7 +1930,22 @@ function addJap(d){jap=Math.max(0,Math.min(108,jap+d));if(jap===108)mark('मं
 // Original pooja interactions, now with enhanced visual effects
 const flowerMaterialColor={leaf:0x34743b,flower:0xe45a48};
 document.querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>{
- activatePujaDarshan();const id=b.dataset.id;document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+ activatePujaDarshan();const id=b.dataset.id;
+ // The continuous Jal Dhara item is a true on/off toggle.
+ if(id==='जलधारा'){
+  const label=b.querySelector('span');
+  if(jalDharaActive){
+   jalDharaActive=false;jalDharaDrops.forEach(p=>p.visible=false);jalDharaSplash.visible=false;jalLingamCoat.visible=false;
+   universalStream.visible=false;universalDrop.visible=false;stream.visible=false;drop.visible=false;
+   b.classList.remove('selected');b.setAttribute('aria-pressed','false');if(label)label.textContent='निरंतर जलधारा';
+   syncUniversalPujaOverlay();say('💧 निरंतर जलधारा बंद कर दी गई।');return;
+  }
+  document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+  jalDharaActive=true;b.setAttribute('aria-pressed','true');if(label)label.textContent='जलधारा बंद करें';
+  stream.visible=false;drop.visible=false;universalStream.material.color.set(0x9edfff);coatMat.color.set(0x9edfff);coatMat.opacity=.42;
+  syncUniversalPujaOverlay();say('🚰 निरंतर जलधारा चालू है। बंद करने के लिए इसी बटन को दोबारा दबाएँ।');return;
+  }
+ document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
  say(b.dataset.text+' — असली आकार का 3D मॉडल ऊपर से अर्पित हो रहा है।');
  if(['जलाभिषेक','पंचामृत','जलधारा','गंगाजल','दूध अभिषेक','दही अभिषेक','घृत अभिषेक','मधु अभिषेक','शक्कर अभिषेक','पंचगव्य','नारियल जल अभिषेक','गन्ना रस अभिषेक','सुगंधित जल'].includes(id)){jalDharaActive=true;stream.visible=false;drop.visible=false;const abhishekColors={'पंचामृत':0xffe6bd,'दूध अभिषेक':0xfff5df,'दही अभिषेक':0xfff0dc,'घृत अभिषेक':0xffd45b,'मधु अभिषेक':0xd99a25,'शक्कर अभिषेक':0xffefc7,'पंचगव्य':0xd8e2bd,'नारियल जल अभिषेक':0xd8f7ef,'गन्ना रस अभिषेक':0xb5c94b,'सुगंधित जल':0xf0a9ce};const liquidColor=abhishekColors[id]||0x9edfff;universalStream.material.color.set(liquidColor);coatMat.color.set(liquidColor);coatMat.opacity=(id==='जलाभिषेक'||id==='जलधारा'||id==='गंगाजल')?.42:.32;mark('जलाभिषेक')}
  else if(id==='बेलपत्र'||id==='पुष्प'){addFlowers(id==='बेलपत्र'?'leaf':'flower');mark(id)}
@@ -1948,7 +1963,7 @@ const pujaOrder=['abhishek','shringar','patra','bhog','dal','deep','havan','sank
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');document.querySelectorAll('.item').forEach(b=>b.style.display=t.dataset.cat==='all'||b.dataset.cat===t.dataset.cat?'':'none')}));
 document.getElementById('bell').onclick=()=>{sound(880,.8);setTimeout(()=>sound(660,.7),180);say('🔔 मंदिर की घंटी गूँज उठी — हर हर महादेव!')};document.getElementById('testBell').onclick=()=>{sound(880,.8);setTimeout(()=>sound(660,.7),180);say('🔔 घंटी की ध्वनि — हर हर महादेव!')};
 document.getElementById('camera').onclick=()=>{walkMode=false;setWalkUI();controls.enabled=true;if(pujaStageActive){setPujaCamera()}else if(worldMode==='temple'){camera.position.set(4.2,4.4,7.4);controls.target.set(0,2.05,0);camera.fov=38;camera.updateProjectionMatrix()}else{setStandardWorldCamera(worldMode)}say('चुने हुए शिवलिंग के सामने से स्पष्ट दर्शन।')};
-document.getElementById('reset').onclick=()=>{stopAartiSound();if('speechSynthesis'in window)window.speechSynthesis.cancel();completed.clear();jap=0;punya=0;stream.visible=false;drop.visible=false;jalDharaActive=false;jalDharaDrops.forEach(p=>p.visible=false);jalDharaSplash.visible=false;physicalOfferings.forEach(g=>physicalOfferingGroup.remove(g));physicalOfferings.length=0;clearGroup(flowers);smoke.forEach(p=>p.visible=false);aartiActive=false;aartiPlate.visible=false;syncUniversalPujaOverlay();document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));say('नई पूजा आरंभ करें। हर हर महादेव!');update()};
+document.getElementById('reset').onclick=()=>{stopAartiSound();if('speechSynthesis'in window)window.speechSynthesis.cancel();completed.clear();jap=0;punya=0;stream.visible=false;drop.visible=false;jalDharaActive=false;jalDharaDrops.forEach(p=>p.visible=false);jalDharaSplash.visible=false;const jdButton=document.querySelector('.item[data-id="जलधारा"]');if(jdButton){jdButton.setAttribute('aria-pressed','false');const jdLabel=jdButton.querySelector('span');if(jdLabel)jdLabel.textContent='निरंतर जलधारा'}physicalOfferings.forEach(g=>physicalOfferingGroup.remove(g));physicalOfferings.length=0;clearGroup(flowers);smoke.forEach(p=>p.visible=false);aartiActive=false;aartiPlate.visible=false;syncUniversalPujaOverlay();document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));say('नई पूजा आरंभ करें। हर हर महादेव!');update()};
 document.getElementById('finish').onclick=()=>{if(completed.size===9){document.getElementById('modalText').textContent='आपने सभी पूजा चरण पूरे किए और '+punya+' गेम अंक अर्जित किए। हर हर महादेव!';document.getElementById('modal').style.display='flex';sound(660,.7);setTimeout(()=>sound(880,.9),300)}else say('अभी '+(9-completed.size)+' पूजा चरण बाकी हैं। पूजा क्रम पूरा करें।')};
 document.getElementById('finishClear').onclick=()=>{stopAartiSound();physicalOfferings.forEach(g=>physicalOfferingGroup.remove(g));physicalOfferings.length=0;stream.visible=false;drop.visible=false;jalDharaActive=false;jalDharaDrops.forEach(p=>p.visible=false);jalDharaSplash.visible=false;universalStream.visible=false;universalDrop.visible=false;aartiActive=false;aartiPlate.visible=false;syncUniversalPujaOverlay();document.querySelectorAll('#puja .item').forEach(x=>x.classList.remove('selected'));say('🙏 पूजा संपन्न। शिवलिंग से डिजिटल अर्पण सामग्री हटा दी गई। हर हर महादेव!');saveProgress(false);document.getElementById('modalText').textContent='पूजा संपन्न हुई। सभी डिजिटल अर्पण सामग्री शिवलिंग और वेदी से हटा दी गई। हर हर महादेव!';document.getElementById('modal').style.display='flex';sound(660,.7);setTimeout(()=>sound(880,.9),300)};
 document.getElementById('close').onclick=()=>document.getElementById('modal').style.display='none';

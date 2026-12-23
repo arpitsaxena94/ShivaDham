@@ -4,7 +4,9 @@ WORKDIR /tmp/three-build
 RUN npm pack three@0.160.0 --silent \
  && tar -xzf three-0.160.0.tgz \
  && test -s package/build/three.module.js \
- && test -s package/examples/jsm/controls/OrbitControls.js
+ && test -s package/examples/jsm/controls/OrbitControls.js \
+ && sed -i "s|from 'three'|from '../../../build/three.module.js'|" package/examples/jsm/controls/OrbitControls.js \
+ && ! grep -q "from 'three'" package/examples/jsm/controls/OrbitControls.js
 
 # Runtime stage: static PWA served by Nginx on Render's default web-service port.
 FROM nginx:1.27-alpine

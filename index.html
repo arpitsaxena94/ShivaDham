@@ -2897,3 +2897,47 @@ main#appMain{flex:0 0 auto!important;height:auto!important;min-height:calc(100sv
 }
 </style>
 </body></html>
+<!-- V22 UX: visible scrollbars, section jump dropdown, reading progress and reliable back-to-top. -->
+<style id="v22-user-friendly-navigation">
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;scroll-behavior:smooth!important}
+body{display:flex!important;flex-direction:column!important}
+main#appMain{flex:0 0 auto!important;height:auto!important;min-height:0!important;overflow:visible!important}
+@media(min-width:761px){main#appMain{min-height:calc(100svh - 110px)!important}}
+@media(max-width:760px){main#appMain{min-height:0!important;padding-bottom:24px!important}}
+/* Make it obvious that the page and horizontal navigation can scroll. */
+html{scrollbar-width:thin;scrollbar-color:#7ba5c7 #eaf1f7}
+body,*{scrollbar-width:thin;scrollbar-color:#8aabc5 #edf3f8}
+::-webkit-scrollbar{width:10px;height:9px}
+::-webkit-scrollbar-track{background:#edf3f8;border-radius:99px}
+::-webkit-scrollbar-thumb{background:#8aabc5;border:2px solid #edf3f8;border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:#527fa4}
+.quickNav{scrollbar-width:thin!important;scrollbar-color:#8aabc5 #edf3f8!important}
+.quickNav::-webkit-scrollbar{display:block!important;height:5px!important}
+.quickNav::-webkit-scrollbar-thumb{background:#7fa4c4!important;border-radius:99px!important}
+.uxQuickJump{flex:0 0 auto!important;width:auto!important;max-width:170px!important;min-width:126px!important;min-height:38px!important;padding:7px 28px 7px 11px!important;border:1px solid var(--app-blue-200,#c8d9e8)!important;border-radius:11px!important;background:#fff!important;color:#234d70!important;font:inherit!important;font-size:12px!important}
+.uxScrollProgress{position:fixed;left:0;top:0;width:100%;height:3px;z-index:1000;background:transparent;pointer-events:none}
+.uxScrollProgress>span{display:block;width:0;height:100%;background:linear-gradient(90deg,#5c9ac7,#6cae83);transition:width .08s linear}
+#backTop{z-index:1001!important}
+@media(max-width:760px){.uxQuickJump{max-width:145px!important;min-width:112px!important;font-size:11px!important}.quickNav{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin!important;padding-bottom:7px!important}}
+</style>
+<script id="v22-user-friendly-navigation-script">
+(()=> {
+ const nav=document.getElementById('quickNav');
+ if(nav&&!document.getElementById('shivaQuickJump')){
+  const jump=document.createElement('select');jump.id='shivaQuickJump';jump.className='uxQuickJump';jump.setAttribute('aria-label','सीधे सेक्शन पर जाएँ');
+  jump.innerHTML='<option value="">सीधे जाएँ…</option><option value="stage">🔱 3D दर्शन</option><option value="darshanHub">✨ दर्शन चुनें</option><option value="puja">🙏 पूजा सामग्री</option><option value="stuti">📿 पाठ और स्तुति</option><option value="templeExperiences">🪔 आरती और साधना</option>';
+  nav.appendChild(jump);
+  jump.addEventListener('change',()=>{const target=document.getElementById(jump.value);if(target){target.scrollIntoView({behavior:'smooth',block:'start'});}jump.value='';});
+ }
+ if(!document.querySelector('.uxScrollProgress')){
+  const bar=document.createElement('div');bar.className='uxScrollProgress';bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','पेज पर आपकी स्थिति');bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');bar.innerHTML='<span></span>';document.body.appendChild(bar);
+ }
+ const progress=document.querySelector('.uxScrollProgress'),fill=progress?.firstElementChild;
+ let ticking=false;
+ const update=()=>{const root=document.documentElement;const max=Math.max(1,root.scrollHeight-window.innerHeight);const value=Math.max(0,Math.min(100,window.scrollY/max*100));if(fill)fill.style.width=value+'%';if(progress)progress.setAttribute('aria-valuenow',String(Math.round(value)));ticking=false;};
+ window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+ window.addEventListener('resize',update,{passive:true});
+ const back=document.getElementById('backTop');if(back&&!back.dataset.uxReady){back.dataset.uxReady='1';back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));}
+ update();
+})();
+</script>

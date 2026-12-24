@@ -1396,6 +1396,12 @@ function renderJyotirlinga(index){
 }
 window.renderJyotirlinga=(index)=>{renderJyotirlinga(index);setWorld('jyotirlinga',false);if(pujaStageActive)setPujaCamera();};
 window.setLingamStyle=(style)=>{selectedLingamStyle=style;renderJyotirlinga(selectedJyotirlingaIndex);setWorld('jyotirlinga',false);if(pujaStageActive)setPujaCamera();};
+if(new URLSearchParams(location.search).get('qa')==='1'){
+ window.__shivaDhamQa={
+  jyotirModelStats:()=>{let meshCount=0;jyotirModel.traverse(o=>{if(o.isMesh)meshCount++});return {childCount:jyotirModel.children.length,meshCount};},
+  cameraPosition:()=>({x:camera.position.x,y:camera.position.y,z:camera.position.z})
+ };
+}
 // Shiva Avatara gallery: narrative forms from different Shiva-Purana chapters and wider Shaiva traditions.
 // The gallery intentionally avoids claiming one universally fixed count of Shiva's avatars.
 const avatarsWorld=new THREE.Group();scene.add(avatarsWorld);avatarsWorld.visible=false;

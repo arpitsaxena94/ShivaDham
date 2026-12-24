@@ -2742,4 +2742,118 @@ options.hidden=false;
  else init();
 })();
 </script>
+
+<!-- SHIVA DHAM 3D: Aarti, Nandi, Parikrama and guided Sadhna module -->
+<style id="temple-experiences-style">
+#templeExperiences{grid-column:1/-1;background:linear-gradient(145deg,#f8fcff,#eef7f0);color:#25445b;border:1px solid #bdd5df;border-radius:16px;padding:clamp(13px,2vw,22px);margin:14px 0}
+#templeExperiences h2,#templeExperiences h3{color:#245579}
+#templeExperiences .teIntro{color:#60798a;font-size:13px;margin:-3px 0 14px}
+#templeExperiences .teTabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+#templeExperiences .teTab{border:1px solid #b9d2df;border-radius:22px;padding:9px 14px;background:#fff;color:#245579;font-weight:750;cursor:pointer}
+#templeExperiences .teTab.active{background:#477b3b;color:white;border-color:#477b3b}
+#templeExperiences .tePane{display:none}
+#templeExperiences .tePane.active{display:block}
+#templeExperiences .teGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#templeExperiences .teCard{background:#fff;border:1px solid #d1e0e8;border-radius:13px;padding:14px;min-width:0}
+#templeExperiences .teCard p{font-size:12px;color:#60798a;line-height:1.6}
+#templeExperiences .teRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:9px 0}
+#templeExperiences select,#templeExperiences input[type=number]{background:#fff;border:1px solid #b9d2df;border-radius:9px;padding:10px;color:#244e70;min-height:42px}
+#templeExperiences .teBtn{border:1px solid #a9c7d6;background:#f2f8fc;color:#245579;border-radius:10px;padding:10px 13px;min-height:43px;font-weight:750;cursor:pointer}
+#templeExperiences .teBtn.primary{background:#477b3b;color:white;border-color:#477b3b}
+#templeExperiences .teBtn:disabled{opacity:.45;cursor:not-allowed}
+#templeExperiences .teStat{font-size:clamp(24px,4vw,34px);font-weight:850;color:#245579;font-variant-numeric:tabular-nums}
+#templeExperiences .teProgress{height:9px;background:#e2edf1;border-radius:20px;overflow:hidden;margin:9px 0}
+#templeExperiences .teProgress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#477b3b,#a9d77b);transition:width .2s}
+#templeExperiences .teSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+#templeExperiences .teStep{padding:10px 7px;text-align:center;background:#f4f8fa;border:1px solid #d4e2e9;border-radius:10px;font-size:11px;color:#587184}
+#templeExperiences .teStep.done{background:#e9f5e9;border-color:#7eb27b;color:#28613c;font-weight:800}
+#templeExperiences .teNote{font-size:11px;color:#6d8290;line-height:1.55}
+#templeExperiences .teCheck{display:flex;align-items:center;gap:7px;font-size:12px;color:#496578}
+#templeExperiences .teStatus{min-height:24px;color:#39734b;font-size:12px;font-weight:700;margin-top:8px}
+@media(max-width:650px){#templeExperiences{grid-column:1;padding:12px}#templeExperiences .teGrid{grid-template-columns:1fr}#templeExperiences .teSteps{grid-template-columns:repeat(2,minmax(0,1fr))}#templeExperiences .teTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#templeExperiences .teTab{padding:10px 6px;font-size:12px}}
+</style>
+<section id="templeExperiences" aria-label="आरती, परिक्रमा और साधना अनुभव">
+ <h2>🪔 आरती · नंदी दर्शन · मंदिर परिक्रमा · साधना</h2>
+ <p class="teIntro">मंदिर के भीतर अपने क्रम से आरती, नंदी दर्शन, परिक्रमा और व्यक्तिगत साधना-session करें।</p>
+ <div class="teTabs" role="tablist" aria-label="मंदिर अनुभव">
+  <button class="teTab active" type="button" data-te-tab="aarti">🪔 आरती दर्शन</button>
+  <button class="teTab" type="button" data-te-tab="walk">🐂 नंदी एवं परिक्रमा</button>
+  <button class="teTab" type="button" data-te-tab="sadhna">📿 साधना session</button>
+ </div>
+ <div class="tePane active" id="te-aarti">
+  <div class="teGrid">
+   <div class="teCard"><h3>🪔 शिव आरती अनुभव</h3><p>आरती का समय/प्रकार चुनें। यह डिजिटल मार्गदर्शित अनुभव है; वास्तविक पूजा की विधि स्थानीय परंपरा के अनुसार रखें।</p>
+    <div class="teRow"><select id="teAartiType" aria-label="आरती का प्रकार"><option>प्रातः मंगला आरती</option><option>मध्याह्न आरती</option><option selected>सायंकालीन आरती</option><option>शयन आरती</option></select></div>
+    <div class="teRow"><label class="teCheck"><input type="checkbox" id="teBell" checked> घंटी ध्वनि/संकेत</label><label class="teCheck"><input type="checkbox" id="teMantra" checked> मंत्र उच्चारण</label></div>
+    <div class="teRow"><button class="teBtn primary" id="teAartiStart">आरती शुरू करें</button><button class="teBtn" id="teAartiNext" disabled>अगला चरण</button><button class="teBtn" id="teAartiStop" disabled>समाप्त</button></div>
+    <div class="teProgress"><span id="teAartiProgress"></span></div><div class="teStatus" id="teAartiStatus" aria-live="polite">आरती आरंभ करने के लिए बटन दबाएँ।</div>
+   </div>
+   <div class="teCard"><h3>आरती का क्रम</h3><div class="teSteps" id="teAartiSteps"><div class="teStep">1 · दीप अर्पण</div><div class="teStep">2 · मंत्र स्मरण</div><div class="teStep">3 · घंटी / शंख</div><div class="teStep">4 · प्रणाम</div></div><p class="teNote">ध्वनि विकल्प आपके ब्राउज़र की उपलब्ध सुविधाओं पर निर्भर हैं। कोई बाहरी ऑडियो अपने-आप नहीं चलेगा।</p><button class="teBtn" type="button" id="teOpenAartiText">📖 शिव आरती पाठ खोलें</button></div>
+  </div>
+ </div>
+ <div class="tePane" id="te-walk">
+  <div class="teGrid">
+   <div class="teCard"><h3>🐂 नंदी महाराज के दर्शन</h3><p>नंदी के पास जाकर शांत भाव से गर्भगृह की ओर दर्शन करें।</p><div class="teRow"><button class="teBtn primary" id="teNandiFocus">नंदी के पास जाएँ</button><button class="teBtn" id="teGarbhFocus">गर्भगृह दर्शन</button></div><div class="teStatus" id="teNandiStatus" aria-live="polite">नंदी दर्शन के लिए तैयार।</div></div>
+   <div class="teCard"><h3>🚶 मंदिर परिक्रमा</h3><p>निर्देशित डिजिटल परिक्रमा के चार पड़ाव। परिक्रमा की दिशा और विधि मंदिर/परंपरा के अनुसार अलग हो सकती है।</p><div class="teSteps" id="teWalkSteps"><div class="teStep">1 · नंदी दर्शन</div><div class="teStep">2 · गर्भगृह प्रणाम</div><div class="teStep">3 · परिक्रमा मार्ग</div><div class="teStep">4 · पुनः नंदी दर्शन</div></div><div class="teRow"><select id="teWalkRounds" aria-label="परिक्रमा चक्र"><option value="1">1 चक्र</option><option value="3">3 चक्र</option><option value="5">5 चक्र</option></select><button class="teBtn primary" id="teWalkStart">परिक्रमा शुरू करें</button><button class="teBtn" id="teWalkNext" disabled>अगला पड़ाव</button></div><div class="teStatus" id="teWalkStatus" aria-live="polite">पहले पड़ाव से शुरू करें।</div></div>
+  </div>
+ </div>
+ <div class="tePane" id="te-sadhna">
+  <div class="teGrid">
+   <div class="teCard"><h3>📿 मंत्र जाप</h3><p>मंत्र और लक्ष्य चुनें। गिनती केवल इसी डिवाइस के ब्राउज़र में सेव होती है।</p>
+    <div class="teRow"><select id="teMantraSelect"><option>ॐ नमः शिवाय</option><option>महामृत्युंजय मंत्र</option><option>ॐ शिवाय नमः</option></select><select id="teJapTarget"><option value="27">27 जाप</option><option value="54">54 जाप</option><option value="108" selected>108 जाप</option></select></div>
+    <div class="teStat"><span id="teJapCount">0</span> <small>/ <span id="teJapGoal">108</span></small></div><div class="teProgress"><span id="teJapProgress"></span></div>
+    <div class="teRow"><button class="teBtn primary" id="teJapAdd">+ 1 जाप</button><button class="teBtn" id="teJapMala">+ 1 माला</button><button class="teBtn" id="teJapReset">रीसेट</button></div><div class="teStatus" id="teJapStatus" aria-live="polite">हर जाप को मन से करें।</div>
+   </div>
+   <div class="teCard"><h3>🧘 ध्यान timer</h3><p>शांत बैठें, सहज श्वास लें और अपनी सुविधा से ध्यान करें।</p>
+    <div class="teRow"><select id="teMeditationDuration"><option value="5">5 मिनट</option><option value="10">10 मिनट</option><option value="15" selected>15 मिनट</option><option value="21">21 मिनट</option></select></div>
+    <div class="teStat" id="teMeditationClock">15:00</div><div class="teProgress"><span id="teMeditationProgress"></span></div>
+    <div class="teRow"><button class="teBtn primary" id="teMeditationStart">ध्यान शुरू करें</button><button class="teBtn" id="teMeditationPause" disabled>रोकें</button><button class="teBtn" id="teMeditationReset">रीसेट</button></div><div class="teStatus" id="teMeditationStatus" aria-live="polite">समय चुनकर ध्यान शुरू करें।</div>
+   </div>
+  </div>
+ </div>
+</section>
+<script id="temple-experiences-controller">
+(()=> {
+ const root=document.getElementById('templeExperiences');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+ const $=id=>document.getElementById(id);
+ const tabs=[...root.querySelectorAll('[data-te-tab]')];
+ tabs.forEach(btn=>btn.addEventListener('click',()=>{tabs.forEach(b=>b.classList.toggle('active',b===btn));root.querySelectorAll('.tePane').forEach(p=>p.classList.toggle('active',p.id==='te-'+btn.dataset.teTab));}));
+ const nav=document.getElementById('quickNav');
+ if(nav&&!nav.querySelector('[data-te-link]')){const a=document.createElement('a');a.href='#templeExperiences';a.dataset.teLink='1';a.textContent='🪔 मंदिर अनुभव';nav.appendChild(a);}
+ // Aarti guided steps
+ let aartiStep=-1;
+ const aartiNames=['दीप अर्पण का भाव रखें।','ॐ नमः शिवाय का स्मरण करें।','घंटी या शंख का संकेत दें।','अंत में शांत प्रणाम करें।'];
+ const paintAarti=()=>{const steps=[...$('teAartiSteps').children];steps.forEach((el,i)=>el.classList.toggle('done',i<=aartiStep));$('teAartiProgress').style.width=((aartiStep+1)/4*100)+'%';};
+ $('teAartiStart').addEventListener('click',()=>{aartiStep=0;paintAarti();$('teAartiStatus').textContent=$('teAartiType').value+' आरंभ। '+aartiNames[0];$('teAartiNext').disabled=false;$('teAartiStop').disabled=false;$('teAartiStart').disabled=true;});
+ $('teAartiNext').addEventListener('click',()=>{if(aartiStep<3){aartiStep++;paintAarti();$('teAartiStatus').textContent=aartiNames[aartiStep];if(aartiStep===1&&$('teMantra').checked&&'speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance('ॐ नमः शिवाय'));}}if(aartiStep===3){$('teAartiNext').disabled=true;$('teAartiStatus').textContent='आरती पूर्ण। हर हर महादेव!';}});
+ $('teAartiStop').addEventListener('click',()=>{aartiStep=-1;paintAarti();$('teAartiNext').disabled=true;$('teAartiStop').disabled=true;$('teAartiStart').disabled=false;$('teAartiStatus').textContent='आरती समाप्त।';if('speechSynthesis'in window)speechSynthesis.cancel();});
+ $('teOpenAartiText').addEventListener('click',()=>{const tab=document.querySelector('[data-prayer="aarti"]');if(tab){tab.click();document.getElementById('stuti')?.scrollIntoView({behavior:'smooth',block:'start'});}});
+ // Nandi / shrine focus uses existing verified app controls where available.
+ $('teNandiFocus').addEventListener('click',()=>{const b=$('talkNandi');if(b)b.click();$('teNandiStatus').textContent='नंदी दर्शन के लिए 3D दृश्य में कैमरा ले जाने का अनुरोध किया गया।';});
+ $('teGarbhFocus').addEventListener('click',()=>{const b=$('interiorView');if(b)b.click();$('teNandiStatus').textContent='गर्भगृह के 3D दृश्य पर जाएँ।';});
+ // Guided parikrama checkpoints; optional free-walk handoff.
+ let walkStep=-1,walkRound=1,walkTarget=1;
+ const walkPaint=()=>{[...$('teWalkSteps').children].forEach((el,i)=>el.classList.toggle('done',i<=walkStep));};
+ $('teWalkStart').addEventListener('click',()=>{walkTarget=Number($('teWalkRounds').value)||1;walkRound=1;walkStep=0;walkPaint();$('teWalkNext').disabled=false;$('teWalkStatus').textContent='चक्र 1/'+walkTarget+' · '+$('teWalkSteps').children[0].textContent;});
+ $('teWalkNext').addEventListener('click',()=>{if(walkStep<3){walkStep++;walkPaint();}else if(walkRound<walkTarget){walkRound++;walkStep=0;walkPaint();}else{$('teWalkNext').disabled=true;$('teWalkStatus').textContent='निर्धारित डिजिटल परिक्रमा पूरी। हर हर महादेव!';return;}$('teWalkStatus').textContent='चक्र '+walkRound+'/'+walkTarget+' · '+$('teWalkSteps').children[walkStep].textContent;});
+ // Try to hand off to the existing 3D walk controller without breaking if absent.
+ $('teWalkStart').addEventListener('dblclick',()=>{$('walkToggle')?.click();});
+ // Jaap counter persists locally; no account or server sync.
+ let jap=Number(localStorage.getItem('shivdham_te_jap')||0);
+ const japRender=()=>{const goal=Number($('teJapTarget').value);$('teJapCount').textContent=jap;$('teJapGoal').textContent=goal;$('teJapProgress').style.width=Math.min(100,jap/goal*100)+'%';};
+ $('teJapTarget').addEventListener('change',japRender);
+ const addJap=n=>{jap=Math.max(0,jap+n);localStorage.setItem('shivdham_te_jap',String(jap));japRender();$('teJapStatus').textContent=jap+' जाप दर्ज।';};
+ $('teJapAdd').addEventListener('click',()=>addJap(1));$('teJapMala').addEventListener('click',()=>addJap(108));$('teJapReset').addEventListener('click',()=>{jap=0;localStorage.setItem('shivdham_te_jap','0');japRender();$('teJapStatus').textContent='गिनती रीसेट हुई।';});japRender();
+ // Meditation countdown
+ let total=900,remaining=900,timer=null;
+ const clock=()=>{const m=Math.floor(remaining/60),sec=remaining%60;$('teMeditationClock').textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');$('teMeditationProgress').style.width=((total-remaining)/total*100)+'%';};
+ const stopTimer=()=>{if(timer){clearInterval(timer);timer=null;}};
+ $('teMeditationDuration').addEventListener('change',()=>{stopTimer();total=Number($('teMeditationDuration').value)*60;remaining=total;clock();$('teMeditationPause').disabled=true;$('teMeditationStart').disabled=false;$('teMeditationStatus').textContent='समय चुना गया।';});
+ $('teMeditationStart').addEventListener('click',()=>{if(timer)return;$('teMeditationStart').disabled=true;$('teMeditationPause').disabled=false;$('teMeditationStatus').textContent='ध्यान जारी है…';timer=setInterval(()=>{remaining=Math.max(0,remaining-1);clock();if(remaining===0){stopTimer();$('teMeditationStart').disabled=false;$('teMeditationPause').disabled=true;$('teMeditationStatus').textContent='ध्यान समय पूर्ण। शांति से आँखें खोलें।';}},1000);});
+ $('teMeditationPause').addEventListener('click',()=>{stopTimer();$('teMeditationStart').disabled=false;$('teMeditationPause').disabled=true;$('teMeditationStatus').textContent='ध्यान रोका गया। जब चाहें फिर शुरू करें।';});
+ $('teMeditationReset').addEventListener('click',()=>{stopTimer();remaining=total;clock();$('teMeditationStart').disabled=false;$('teMeditationPause').disabled=true;$('teMeditationStatus').textContent='Timer रीसेट हुआ।';});
+ clock();
+})();
+</script>
+
 </body></html>

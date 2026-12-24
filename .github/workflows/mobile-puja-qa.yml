@@ -18,9 +18,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install Playwright
+      - name: Install browser and app runtime dependencies
         run: |
-          npm install --no-save playwright
+          npm install --no-save playwright three
+          mkdir -p vendor
+          cp -R node_modules/three vendor/three
+          test -f vendor/three/build/three.module.js
+          test -f vendor/three/examples/jsm/controls/OrbitControls.js
           npx playwright install --with-deps chromium
       - name: Serve static app
         run: |

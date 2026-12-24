@@ -2219,8 +2219,9 @@ function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime()
   }
   const sadhnaPanelIds = new Set(['puja','stuti','audio','havan','mala','meditation','stories','vani','festivals']);
   const darshanPanelIds = new Set(['experience','jyotirlingas','family','amarnath','avatars','rudras','ganga']);
-  function showPanelTab(tab,targetId,updateHash=true){
-    showView('shivdarshan',updateHash);
+  function showPanelTab(tab,targetId,updateHash=true,hashAlias='shivdarshan'){
+    showView('shivdarshan',false);
+    if(updateHash)history.replaceState({view:'shivdarshan',tab},'','#'+hashAlias);
     const root=document.getElementById('shivdarshan');
     if(root)root.dataset.mainTab=tab;
     document.querySelectorAll('[data-main-tab]').forEach(el=>{
@@ -2234,6 +2235,8 @@ function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime()
     });
   }
   function routeView(id,updateHash=true){
+    if(id==='sadhna'){showPanelTab('sadhna',null,updateHash,'sadhna');return;}
+    if(id==='darshan'){showPanelTab('darshan',null,updateHash,'darshan');return;}
     if(sadhnaPanelIds.has(id)){showPanelTab('sadhna',id,updateHash);return;}
     if(darshanPanelIds.has(id)){showPanelTab('darshan',id,updateHash);return;}
     showView(id,updateHash);
@@ -2244,7 +2247,7 @@ function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime()
     // The dedicated two-tab controller owns these links; do not intercept them here.
     if(link.hasAttribute('data-main-tab')) return;
     const id = decodeURIComponent(link.getAttribute('href').slice(1));
-    if(id === 'stage' || viewIds.has(id)){
+    if(id === 'stage' || id === 'darshan' || id === 'sadhna' || viewIds.has(id)){
       event.preventDefault();event.stopImmediatePropagation();routeView(id);
     }
   }, true);
@@ -2387,8 +2390,8 @@ button:active,.welcomeBtn:active,.v18Quick a:active{transform:scale(.97)!importa
  sadhnaIds.forEach(id=>{const el=document.getElementById(id);if(el)sadhna.appendChild(el)});
  const buttons=[...root.querySelectorAll('.shivdarshanTabs [data-main-tab]')];
  function activate(tab){root.dataset.mainTab=tab;buttons.forEach(b=>{const on=b.dataset.mainTab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false')});document.querySelectorAll('[data-main-tab]').forEach(b=>b.classList.toggle('active',b.dataset.mainTab===tab));if(tab==='sadhna')window.__showPujaDarshan?.();else window.__hidePujaDarshan?.();requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
- buttons.forEach(b=>b.addEventListener('click',()=>activate(b.dataset.mainTab)));
- document.querySelectorAll('.quickNav [data-main-tab],.mobileDock [data-main-tab]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();activate(b.dataset.mainTab);const main=document.getElementById('appMain');if(main)main.dataset.view='shivdarshan';if(location.hash!=='#shivdarshan')history.replaceState({view:'shivdarshan'},'','#shivdarshan');requestAnimationFrame(()=>root.scrollIntoView({behavior:'smooth',block:'start'}));}));
+ buttons.forEach(b=>b.addEventListener('click',()=>{activate(b.dataset.mainTab);history.replaceState({view:'shivdarshan',tab:b.dataset.mainTab},'','#'+b.dataset.mainTab)}));
+ document.querySelectorAll('.quickNav [data-main-tab],.mobileDock [data-main-tab]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();activate(b.dataset.mainTab);const main=document.getElementById('appMain');if(main)main.dataset.view='shivdarshan';history.replaceState({view:'shivdarshan',tab:b.dataset.mainTab},'','#'+b.dataset.mainTab);requestAnimationFrame(()=>root.scrollIntoView({behavior:'smooth',block:'start'}));}));
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(['puja','stuti','audio','havan','mala','meditation','stories','vani','festivals','symbols'].includes(id)){activate('sadhna');document.getElementById('appMain').dataset.view='shivdarshan';history.replaceState({view:'shivdarshan'},'','#shivdarshan');}} ,true);
  activate(root.dataset.mainTab==='sadhna'?'sadhna':'darshan');
 })();

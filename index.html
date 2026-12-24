@@ -2598,10 +2598,12 @@ options.hidden=false;
  const root=document.getElementById('darshanPlacesOptions');if(!root||root.dataset.accordionsReady)return;
  root.dataset.accordionsReady='1';
  const makeAccordion=(node,label,open=false)=>{
-  if(!node)return null;
+  if(!node||!node.parentNode)return null;
   const details=document.createElement('details');details.className='darshanAccordion';details.open=open;
   const summary=document.createElement('summary');summary.textContent=label;
-  node.parentNode.insertBefore(details,node);details.append(summary,node);return details;
+  const parent=node.parentNode;
+  if(!parent)return null;
+  parent.insertBefore(details,node);details.append(summary,node);return details;
  };
  // पंचतत्त्व को अमरनाथ से अलग स्वतंत्र dropdown में रखें।
  const amarnath=document.getElementById('amarnath');

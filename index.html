@@ -766,15 +766,7 @@ h2{color:#236b8b}.profile{border-bottom-color:#d6e6e5}.avatar{background:radial-
 </section>
  </div>
 </section>
-<section class="panel" id="symbols"><h2>🔱 शिव के पवित्र प्रतीक — 3D दर्शन</h2>
- <div class="researchNote">त्रिशूल, डमरू और रुद्राक्ष को मंदिर परिसर में अलग 3D वस्तुओं के रूप में रखा गया है। ये प्रतीकात्मक कलात्मक मॉडल हैं; अलग-अलग परंपराओं में इनके रूप और व्याख्या में अंतर हो सकता है।</div>
- <div class="symbolGrid">
-  <div class="symbolCard"><h3>🔱 त्रिशूल</h3><p>धातु की बनावट, तीन नोकें, अलंकृत दण्ड और मंदिर की रोशनी में धात्विक चमक।</p><button class="controlBtn primary" id="focusTrishul">त्रिशूल दर्शन</button></div>
-  <div class="symbolCard"><h3>🥁 डमरू</h3><p>घंटीनुमा दो भाग, मध्य में डोरी और हिलते हुए गांठदार सिरों का एनिमेशन।</p><button class="controlBtn" id="playDamru">डमरू की ध्वनि</button></div>
-  <div class="symbolCard"><h3>📿 रुद्राक्ष</h3><p>प्राकृतिक भूरे रंग के मनके, अलग-अलग रेखाएँ और मेरु मनका सहित माला।</p><button class="controlBtn" id="focusRudraksha">रुद्राक्ष दर्शन</button></div>
-  <div class="symbolCard"><h3>🙏 शिव परिवार</h3><p>शिव, माता पार्वती, श्री गणेश और कार्तिकेय का अलग 3D परिवार-दर्शन।</p><button class="controlBtn primary" id="familyShortcut">परिवार दर्शन खोलें</button></div>
- </div><p class="audioStatus" id="symbolStatus">मंदिर दृश्य में त्रिशूल, डमरू और रुद्राक्ष माला साथ दिखाई देंगे।</p>
-</section>
+
 <section class="panel" id="garden" aria-labelledby="gardenTitle">
  <h2 id="gardenTitle">🌿 हरित शिव धाम — पवित्र उद्यान और कमल सरोवर</h2>
  <div class="ecoIntro"><strong>प्रकृति के साथ श्रद्धा</strong><span>स्थानीय और क्षेत्रानुकूल पौधे, परागणकर्ताओं के लिए फूल, स्वच्छ जल और जैविक कचरे का कम्पोस्ट — यही इस डिजिटल Eco Mandir का आधार है।</span></div>
@@ -1007,7 +999,7 @@ h2{color:#236b8b}.profile{border-bottom-color:#d6e6e5}.avatar{background:radial-
 </div>
 <div id="modal"><div class="box"><h2>🙏 पूजा संपन्न</h2><p id="modalText">हर हर महादेव!</p><button id="close">वापस मंदिर में</button></div></div>
 <div id="storyModal"><div class="box"><h2 id="storyTitle">शिव कथा</h2><p id="storyText"></p><button id="storyClose">कथा पूरी हुई</button></div></div>
-<div id="guideModal"><div class="box"><h2 id="guideTitle">मंदिर मार्गदर्शन</h2><p class="dialogCopy" id="guideText"></p><button id="guideClose">समझ गया</button></div></div>
+</div>
 <script type="module">
 (async function bootShivDham(){
   // Load both modules from the local vendor package. The import map above
@@ -2761,46 +2753,7 @@ options.hidden=false;
 #templeExperiences .teStatus{min-height:24px;color:#39734b;font-size:12px;font-weight:700;margin-top:8px}
 @media(max-width:650px){#templeExperiences{grid-column:1;padding:12px}#templeExperiences .teGrid{grid-template-columns:1fr}#templeExperiences .teSteps{grid-template-columns:repeat(2,minmax(0,1fr))}#templeExperiences .teTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#templeExperiences .teTab{padding:10px 6px;font-size:12px}}
 </style>
-<section id="templeExperiences" aria-label="आरती, परिक्रमा और साधना अनुभव">
- <h2>🪔 आरती · नंदी दर्शन · मंदिर परिक्रमा · साधना</h2>
- <p class="teIntro">मंदिर के भीतर अपने क्रम से आरती, नंदी दर्शन, परिक्रमा और व्यक्तिगत साधना-session करें।</p>
- <div class="teTabs" role="tablist" aria-label="मंदिर अनुभव">
-  <button class="teTab active" type="button" data-te-tab="aarti">🪔 आरती दर्शन</button>
-  <button class="teTab" type="button" data-te-tab="walk">🐂 नंदी एवं परिक्रमा</button>
-  <button class="teTab" type="button" data-te-tab="sadhna">📿 साधना session</button>
- </div>
- <div class="tePane active" id="te-aarti">
-  <div class="teGrid">
-   <div class="teCard"><h3>🪔 शिव आरती अनुभव</h3><p>आरती का समय/प्रकार चुनें। यह डिजिटल मार्गदर्शित अनुभव है; वास्तविक पूजा की विधि स्थानीय परंपरा के अनुसार रखें।</p>
-    <div class="teRow"><select id="teAartiType" aria-label="आरती का प्रकार"><option>प्रातः मंगला आरती</option><option>मध्याह्न आरती</option><option selected>सायंकालीन आरती</option><option>शयन आरती</option></select></div>
-    <div class="teRow"><label class="teCheck"><input type="checkbox" id="teBell" checked> घंटी ध्वनि/संकेत</label><label class="teCheck"><input type="checkbox" id="teMantra" checked> मंत्र उच्चारण</label></div>
-    <div class="teRow"><button class="teBtn primary" id="teAartiStart">आरती शुरू करें</button><button class="teBtn" id="teAartiNext" disabled>अगला चरण</button><button class="teBtn" id="teAartiStop" disabled>समाप्त</button></div>
-    <div class="teProgress"><span id="teAartiProgress"></span></div><div class="teStatus" id="teAartiStatus" aria-live="polite">आरती आरंभ करने के लिए बटन दबाएँ।</div>
-   </div>
-   <div class="teCard"><h3>आरती का क्रम</h3><div class="teSteps" id="teAartiSteps"><div class="teStep">1 · दीप अर्पण</div><div class="teStep">2 · मंत्र स्मरण</div><div class="teStep">3 · घंटी / शंख</div><div class="teStep">4 · प्रणाम</div></div><p class="teNote">ध्वनि विकल्प आपके ब्राउज़र की उपलब्ध सुविधाओं पर निर्भर हैं। कोई बाहरी ऑडियो अपने-आप नहीं चलेगा।</p><button class="teBtn" type="button" id="teOpenAartiText">📖 शिव आरती पाठ खोलें</button></div>
-  </div>
- </div>
- <div class="tePane" id="te-walk">
-  <div class="teGrid">
-   <div class="teCard"><h3>🐂 नंदी महाराज के दर्शन</h3><p>नंदी के पास जाकर शांत भाव से गर्भगृह की ओर दर्शन करें।</p><div class="teRow"><button class="teBtn primary" id="teNandiFocus">नंदी के पास जाएँ</button><button class="teBtn" id="teGarbhFocus">गर्भगृह दर्शन</button></div><div class="teStatus" id="teNandiStatus" aria-live="polite">नंदी दर्शन के लिए तैयार।</div></div>
-   <div class="teCard"><h3>🚶 मंदिर परिक्रमा</h3><p>निर्देशित डिजिटल परिक्रमा के चार पड़ाव। परिक्रमा की दिशा और विधि मंदिर/परंपरा के अनुसार अलग हो सकती है।</p><div class="teSteps" id="teWalkSteps"><div class="teStep">1 · नंदी दर्शन</div><div class="teStep">2 · गर्भगृह प्रणाम</div><div class="teStep">3 · परिक्रमा मार्ग</div><div class="teStep">4 · पुनः नंदी दर्शन</div></div><div class="teRow"><select id="teWalkRounds" aria-label="परिक्रमा चक्र"><option value="1">1 चक्र</option><option value="3">3 चक्र</option><option value="5">5 चक्र</option></select><button class="teBtn primary" id="teWalkStart">परिक्रमा शुरू करें</button><button class="teBtn" id="teFreeWalk">3D वॉक मोड</button><button class="teBtn" id="teWalkNext" disabled>अगला पड़ाव</button></div><div class="teStatus" id="teWalkStatus" aria-live="polite">पहले पड़ाव से शुरू करें।</div></div>
-  </div>
- </div>
- <div class="tePane" id="te-sadhna">
-  <div class="teGrid">
-   <div class="teCard"><h3>📿 मंत्र जाप</h3><p>मंत्र और लक्ष्य चुनें। गिनती केवल इसी डिवाइस के ब्राउज़र में सेव होती है।</p>
-    <div class="teRow"><select id="teMantraSelect"><option>ॐ नमः शिवाय</option><option>महामृत्युंजय मंत्र</option><option>ॐ शिवाय नमः</option></select><select id="teJapTarget"><option value="27">27 जाप</option><option value="54">54 जाप</option><option value="108" selected>108 जाप</option></select></div>
-    <div class="teStat"><span id="teJapCount">0</span> <small>/ <span id="teJapGoal">108</span></small></div><div class="teProgress"><span id="teJapProgress"></span></div>
-    <div class="teRow"><button class="teBtn primary" id="teJapAdd">+ 1 जाप</button><button class="teBtn" id="teJapMala">+ 1 माला</button><button class="teBtn" id="teJapReset">रीसेट</button></div><div class="teStatus" id="teJapStatus" aria-live="polite">हर जाप को मन से करें।</div>
-   </div>
-   <div class="teCard"><h3>🧘 ध्यान timer</h3><p>शांत बैठें, सहज श्वास लें और अपनी सुविधा से ध्यान करें।</p>
-    <div class="teRow"><select id="teMeditationDuration"><option value="5">5 मिनट</option><option value="10">10 मिनट</option><option value="15" selected>15 मिनट</option><option value="21">21 मिनट</option></select></div>
-    <div class="teStat" id="teMeditationClock">15:00</div><div class="teProgress"><span id="teMeditationProgress"></span></div>
-    <div class="teRow"><button class="teBtn primary" id="teMeditationStart">ध्यान शुरू करें</button><button class="teBtn" id="teMeditationPause" disabled>रोकें</button><button class="teBtn" id="teMeditationReset">रीसेट</button></div><div class="teStatus" id="teMeditationStatus" aria-live="polite">समय चुनकर ध्यान शुरू करें।</div>
-   </div>
-  </div>
- </div>
-</section>
+
 <script id="temple-experiences-controller">
 (()=> {
  const root=document.getElementById('templeExperiences');if(!root||root.dataset.ready)return;root.dataset.ready='1';
@@ -3135,30 +3088,5 @@ a[href="#profile"],a[href="#green"],a[href="#garden"],
 #quickNav #shivaQuickJump { display:none!important; }
 </style>
 
-
-<style id="v33-remove-symbols-temple-experience-guide">
-/* Hide the requested optional 3D-symbol and temple-experience panels. */
-#symbols,
-#templeExperiences,
-#guideModal { display:none!important; }
-</style>
-
-
-<style id="v34-hard-remove-requested-panels">
-#symbols,#templeExperiences,#guideModal{display:none!important;visibility:hidden!important;max-height:0!important;overflow:hidden!important}
-</style>
-<script id="v34-remove-requested-panels">
-(function(){
- const selectors=['#symbols','#templeExperiences','#guideModal'];
- function removeRequestedPanels(){
-  selectors.forEach(selector=>document.querySelectorAll(selector).forEach(node=>node.remove()));
- }
- removeRequestedPanels();
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeRequestedPanels,{once:true});
- const observer=new MutationObserver(removeRequestedPanels);
- if(document.documentElement)observer.observe(document.documentElement,{childList:true,subtree:true});
- setTimeout(()=>observer.disconnect(),10000);
-})();
-</script>
 
 </body></html>

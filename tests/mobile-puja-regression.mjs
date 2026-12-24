@@ -1,6 +1,6 @@
 import { chromium, devices } from 'playwright';
 
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
 const context = await browser.newContext({
   ...devices['iPhone 13'],
   viewport: { width: 390, height: 844 },
@@ -8,13 +8,14 @@ const context = await browser.newContext({
 });
 const page = await context.newPage();
 const failures = [];
-page.on('pageerror', error => failures.push(error.message));
+page.on('pageerror', error => failures.push({ message: error.message, stack: error.stack }));
+page.on('console', message => { if (message.type() === 'error') failures.push({ console: message.text() }); });
 
 try {
   const response = await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded', timeout: 30000 });
   if (!response?.ok()) throw new Error('App did not return HTTP 200');
   await page.waitForSelector('#stage', { timeout: 15000 });
-  await page.waitForFunction(() => !!document.querySelector('#stage canvas'), { timeout: 45000 });
+  await page.waitForFunction(() => !!document.querySelector('#stage canvas'), { timeout: 60000 });
 
   const initial = await page.evaluate(() => ({
     viewport: { width: innerWidth, height: innerHeight },

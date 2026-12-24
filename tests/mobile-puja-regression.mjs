@@ -102,9 +102,6 @@ try {
   // The Jyotirlinga selector belongs to Darshan; verify scene meshes are rebuilt, not accumulated.
   await page.locator('#shivdarshan .shivdarshanTabs [data-main-tab="darshan"]').click();
   await page.waitForFunction(() => document.querySelector('#shivdarshan')?.dataset.mainTab === 'darshan');
-  const experienceAccordion = page.locator('#experience').locator('xpath=..');
-  const experienceSummary = experienceAccordion.locator(':scope > summary');
-  if (!(await experienceAccordion.evaluate(el => el.open))) await experienceSummary.click();
   await page.locator('#darshanPlacesToggle').click();
   const selector = page.locator('#unifiedJyotirlingaSelect');
   await selector.waitFor({ state: 'visible', timeout: 10000 });

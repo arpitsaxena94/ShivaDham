@@ -2794,7 +2794,7 @@ options.hidden=false;
  <div class="tePane" id="te-walk">
   <div class="teGrid">
    <div class="teCard"><h3>🐂 नंदी महाराज के दर्शन</h3><p>नंदी के पास जाकर शांत भाव से गर्भगृह की ओर दर्शन करें।</p><div class="teRow"><button class="teBtn primary" id="teNandiFocus">नंदी के पास जाएँ</button><button class="teBtn" id="teGarbhFocus">गर्भगृह दर्शन</button></div><div class="teStatus" id="teNandiStatus" aria-live="polite">नंदी दर्शन के लिए तैयार।</div></div>
-   <div class="teCard"><h3>🚶 मंदिर परिक्रमा</h3><p>निर्देशित डिजिटल परिक्रमा के चार पड़ाव। परिक्रमा की दिशा और विधि मंदिर/परंपरा के अनुसार अलग हो सकती है।</p><div class="teSteps" id="teWalkSteps"><div class="teStep">1 · नंदी दर्शन</div><div class="teStep">2 · गर्भगृह प्रणाम</div><div class="teStep">3 · परिक्रमा मार्ग</div><div class="teStep">4 · पुनः नंदी दर्शन</div></div><div class="teRow"><select id="teWalkRounds" aria-label="परिक्रमा चक्र"><option value="1">1 चक्र</option><option value="3">3 चक्र</option><option value="5">5 चक्र</option></select><button class="teBtn primary" id="teWalkStart">परिक्रमा शुरू करें</button><button class="teBtn" id="teWalkNext" disabled>अगला पड़ाव</button></div><div class="teStatus" id="teWalkStatus" aria-live="polite">पहले पड़ाव से शुरू करें।</div></div>
+   <div class="teCard"><h3>🚶 मंदिर परिक्रमा</h3><p>निर्देशित डिजिटल परिक्रमा के चार पड़ाव। परिक्रमा की दिशा और विधि मंदिर/परंपरा के अनुसार अलग हो सकती है।</p><div class="teSteps" id="teWalkSteps"><div class="teStep">1 · नंदी दर्शन</div><div class="teStep">2 · गर्भगृह प्रणाम</div><div class="teStep">3 · परिक्रमा मार्ग</div><div class="teStep">4 · पुनः नंदी दर्शन</div></div><div class="teRow"><select id="teWalkRounds" aria-label="परिक्रमा चक्र"><option value="1">1 चक्र</option><option value="3">3 चक्र</option><option value="5">5 चक्र</option></select><button class="teBtn primary" id="teWalkStart">परिक्रमा शुरू करें</button><button class="teBtn" id="teFreeWalk">3D वॉक मोड</button><button class="teBtn" id="teWalkNext" disabled>अगला पड़ाव</button></div><div class="teStatus" id="teWalkStatus" aria-live="polite">पहले पड़ाव से शुरू करें।</div></div>
   </div>
  </div>
  <div class="tePane" id="te-sadhna">
@@ -2837,7 +2837,7 @@ options.hidden=false;
  $('teWalkStart').addEventListener('click',()=>{walkTarget=Number($('teWalkRounds').value)||1;walkRound=1;walkStep=0;walkPaint();$('teWalkNext').disabled=false;$('teWalkStatus').textContent='चक्र 1/'+walkTarget+' · '+$('teWalkSteps').children[0].textContent;});
  $('teWalkNext').addEventListener('click',()=>{if(walkStep<3){walkStep++;walkPaint();}else if(walkRound<walkTarget){walkRound++;walkStep=0;walkPaint();}else{$('teWalkNext').disabled=true;$('teWalkStatus').textContent='निर्धारित डिजिटल परिक्रमा पूरी। हर हर महादेव!';return;}$('teWalkStatus').textContent='चक्र '+walkRound+'/'+walkTarget+' · '+$('teWalkSteps').children[walkStep].textContent;});
  // Try to hand off to the existing 3D walk controller without breaking if absent.
- $('teWalkStart').addEventListener('dblclick',()=>{$('walkToggle')?.click();});
+ $('teFreeWalk').addEventListener('click',()=>{$('walkToggle')?.click();$('teWalkStatus').textContent='3D वॉक मोड चालू/बंद किया गया। स्क्रीन के तीर या WASD से चलें।';});
  // Jaap counter persists locally; no account or server sync.
  let jap=Number(localStorage.getItem('shivdham_te_jap')||0);
  const japRender=()=>{const goal=Number($('teJapTarget').value);$('teJapCount').textContent=jap;$('teJapGoal').textContent=goal;$('teJapProgress').style.width=Math.min(100,jap/goal*100)+'%';};

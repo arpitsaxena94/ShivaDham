@@ -3199,3 +3199,19 @@ body.sadhna-view .darshanHub{display:none!important}
  #shivdarshan[data-main-tab="sadhna"]{padding-top:164px!important}
 }
 </style>
+
+<style id="v36-mobile-puja-stage-cascade-fix">
+/* V36: override the higher-specificity V30 normal-page-flow rule only while Puja pins the stage. */
+@media screen and (max-width:760px){
+ main#appMain[data-view="shivdarshan"]>#stage.pujaFloating{
+  position:fixed!important;top:108px!important;left:8px!important;right:8px!important;bottom:auto!important;
+  width:auto!important;height:154px!important;min-height:154px!important;max-height:154px!important;
+  margin:0!important;z-index:95!important;overflow:hidden!important;
+ }
+ main#appMain[data-view="shivdarshan"]>#shivdarshan[data-main-tab="sadhna"]{padding-top:172px!important}
+}
+@media screen and (max-width:390px){
+ main#appMain[data-view="shivdarshan"]>#stage.pujaFloating{top:104px!important;height:146px!important;min-height:146px!important;max-height:146px!important}
+ main#appMain[data-view="shivdarshan"]>#shivdarshan[data-main-tab="sadhna"]{padding-top:164px!important}
+}
+</style>

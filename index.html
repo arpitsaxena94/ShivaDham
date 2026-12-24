@@ -3065,4 +3065,59 @@ body,*{scrollbar-width:thin;scrollbar-color:#8aabc5 #edf3f8}
 })();
 </script>
 
+
+<style id="v30-real-mobile-page-scroll">
+/* V30: restore normal page scrolling on phones; keep Darshan as the first section. */
+@media screen and (max-width:760px) and (orientation:portrait){
+ html,body{height:auto!important;min-height:100%!important;min-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important}
+ body{display:block!important;padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
+ header{position:sticky!important;top:0!important;z-index:80!important}
+ .quickNav{display:flex!important;position:sticky!important;top:48px!important;z-index:79!important;overflow-x:auto!important}
+ main#appMain,main#appMain[data-view="shivdarshan"]{
+  display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;padding:8px 8px 20px!important
+ }
+ main#appMain>#stage,main#appMain>#stage.pujaFloating{
+  display:block!important;position:relative!important;inset:auto!important;right:auto!important;bottom:auto!important;
+  width:100%!important;height:38svh!important;min-height:230px!important;max-height:360px!important;
+  margin:0 0 10px!important;z-index:1!important
+ }
+ main#appMain[data-view="shivdarshan"]>#shivdarshan{
+  display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;padding:10px!important;margin:0 0 12px!important
+ }
+ #shivdarshan .shivdarshanTabs{position:sticky!important;top:94px!important;z-index:35!important;background:#fff!important;padding:7px 0!important}
+ #shivdarshan .v25Group{height:auto!important;max-height:none!important;overflow:visible!important}
+ #shivdarshan .v25Group>.panel{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important}
+ .mobileDock{position:sticky!important;left:auto!important;right:auto!important;bottom:0!important;z-index:90!important;
+  width:100%!important;margin-top:8px!important}
+ #stage.pujaFloating{box-shadow:0 8px 24px #0002!important}
+}
+@media screen and (max-width:760px) and (orientation:portrait){
+ body{scrollbar-width:thin;scrollbar-color:#3478a8 #e7eef4}
+ body::-webkit-scrollbar{width:7px}
+ body::-webkit-scrollbar-thumb{background:#3478a8;border-radius:9px}
+}
+</style>
+<script id="v30-puja-shortcut">
+(()=>{
+ const root=document.getElementById('shivdarshan');
+ const group=document.getElementById('v25DarshanGroup');
+ const puja=document.getElementById('puja');
+ if(!root||!group||!puja||group.querySelector('.v30PujaShortcut'))return;
+ const btn=document.createElement('button');
+ btn.type='button';btn.className='v30PujaShortcut';
+ btn.textContent='🙏 पूजा सामग्री और विधि तक जाएँ ↓';
+ btn.style.cssText='display:block;width:100%;min-height:50px;margin:8px 0 14px;padding:12px;border:1px solid #9bc5df;border-radius:12px;background:#eaf5ff;color:#175985;font:700 15px system-ui;cursor:pointer';
+ btn.addEventListener('click',()=>{
+  root.dataset.mainTab='sadhna';
+  root.querySelectorAll('.shivdarshanTabs [data-main-tab]').forEach(b=>{
+   const on=b.dataset.mainTab==='sadhna';b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');
+  });
+  document.querySelectorAll('[data-main-tab]').forEach(b=>{if(b.dataset.mainTab)b.classList.toggle('active',b.dataset.mainTab==='sadhna')});
+  setTimeout(()=>puja.scrollIntoView({behavior:'smooth',block:'start'}),80);
+ });
+ group.insertBefore(btn,group.firstChild);
+})();
+</script>
 </body></html>

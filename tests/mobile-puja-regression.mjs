@@ -108,9 +108,9 @@ try {
   await page.locator('#darshanPlacesToggle').click();
   const selector = page.locator('#unifiedJyotirlingaSelect');
   await selector.waitFor({ state: 'visible', timeout: 10000 });
+  let meshChecks = [];
   if (await selector.count() && await selector.isVisible()) {
     const options = await selector.locator('option').evaluateAll(opts => opts.map(o => o.value).filter(v => v !== ''));
-    const meshChecks = [];
     for (const value of options.slice(0, 12)) {
       await selector.selectOption(value);
       await page.waitForTimeout(80);

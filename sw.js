@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shiv-dham-v22';
+const CACHE_NAME = 'shiv-dham-v23';
 const CORE_ASSETS = [
   '/', '/index.html', '/manifest.webmanifest', '/offline.html',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'

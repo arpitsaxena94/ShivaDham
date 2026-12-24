@@ -696,7 +696,7 @@ h2{color:#236b8b}.profile{border-bottom-color:#d6e6e5}.avatar{background:radial-
 })();
 </script>
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+{"imports":{"three":"/vendor/three/build/three.module.js"}}
 </script>
 </head>
 <body>
@@ -1010,18 +1010,19 @@ h2{color:#236b8b}.profile{border-bottom-color:#d6e6e5}.avatar{background:radial-
 <div id="guideModal"><div class="box"><h2 id="guideTitle">मंदिर मार्गदर्शन</h2><p class="dialogCopy" id="guideText"></p><button id="guideClose">समझ गया</button></div></div>
 <script type="module">
 (async function bootShivDham(){
-  // Native ES module loading avoids fragile fetch/blob URL rewriting of OrbitControls.
+  // Load both modules from the local vendor package. The import map above
+  // resolves OrbitControls' bare "three" specifier to this exact local build.
   async function loadThreeEngine(){
     const timeout=(promise,ms,label)=>new Promise((resolve,reject)=>{
       const timer=setTimeout(()=>reject(new Error(label+' timeout')),ms);
       Promise.resolve(promise).then(value=>{clearTimeout(timer);resolve(value)},error=>{clearTimeout(timer);reject(error)});
     });
-    const THREE=await timeout(import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'),20000,'Three.js');
-    const addon=await timeout(import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js'),15000,'OrbitControls');
+    const THREE=await timeout(import('/vendor/three/build/three.module.js'),16000,'स्थानीय Three.js');
+    const addon=await timeout(import('/vendor/three/examples/jsm/controls/OrbitControls.js'),12000,'स्थानीय OrbitControls');
     if(typeof addon.OrbitControls!=='function') throw new Error('OrbitControls export missing');
     const status=document.getElementById('toast');
-    if(status) status.textContent='🔱 3D दर्शन तैयार है — Three.js इंजन सक्रिय।';
-    window.__shivDhamEngineSource='jsDelivr ES modules';
+    if(status) status.textContent='🔱 3D दर्शन तैयार है — स्थानीय Three.js इंजन सक्रिय।';
+    window.__shivDhamEngineSource='local vendor/three';
     return {THREE,OrbitControls:addon.OrbitControls};
   }
   const {THREE,OrbitControls}=await loadThreeEngine();

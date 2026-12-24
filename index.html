@@ -695,6 +695,9 @@ h2{color:#236b8b}.profile{border-bottom-color:#d6e6e5}.avatar{background:radial-
   document.addEventListener('click',function(ev){var el=ev.target&&ev.target.closest&&ev.target.closest('button,.tab,.item,.controlBtn,.storyCard,.avatarCard,.rudraCard');if(!el||!window.posthog||!window.posthog.capture)return;var label=(el.getAttribute('aria-label')||el.id||el.className||el.textContent||'control').toString().replace(/\\s+/g,' ').trim().slice(0,70);window.posthog.capture('shivadham_interaction',{control:label,section:(el.closest('section,[data-section],.panel')?.id||el.closest('.panel')?.querySelector('h2')?.textContent||'main').toString().slice(0,50)});},{capture:true});
 })();
 </script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
 </head>
 <body>
 <header><div class="brand"><div class="om">ॐ</div><div><b>SHIV DHAM 3D · Blue & Green Edition</b><small>दर्शन • पूजा • साधना • शिव धाम</small></div></div><button class="installAppBtn" id="installPwa" type="button" hidden>⬇ ऐप इंस्टॉल करें</button><div class="pill">🔱 हर हर महादेव</div></header>
@@ -1007,43 +1010,19 @@ h2{color:#236b8b}.profile{border-bottom-color:#d6e6e5}.avatar{background:radial-
 <div id="guideModal"><div class="box"><h2 id="guideTitle">मंदिर मार्गदर्शन</h2><p class="dialogCopy" id="guideText"></p><button id="guideClose">समझ गया</button></div></div>
 <script type="module">
 (async function bootShivDham(){
-  // Render's Docker image vendors Three.js locally. CDN fallbacks support non-Docker previews.
+  // Native ES module loading avoids fragile fetch/blob URL rewriting of OrbitControls.
   async function loadThreeEngine(){
-    const localRoot = new URL('vendor/three/', document.baseURI);
-    const candidates = [
-      {label:'स्थानीय ऐप पैकेज', three:new URL('build/three.module.js',localRoot).href, orbit:new URL('examples/jsm/controls/OrbitControls.js',localRoot).href},
-      {label:'jsDelivr', three:'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js', orbit:'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js'},
-      {label:'unpkg', three:'https://unpkg.com/three@0.160.0/build/three.module.js', orbit:'https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js'}
-    ];
-    const timeout = (promise, ms, label) => new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error(label+' timeout')),ms);Promise.resolve(promise).then(value=>{clearTimeout(timer);resolve(value)},error=>{clearTimeout(timer);reject(error)})});
-    const failures=[];
-    for(const item of candidates){
-      let blobUrl=null;
-      try{
-        const THREE=await timeout(import(item.three),16000,item.label+' Three.js');
-        let addon;
-        if(item.label==='स्थानीय ऐप पैकेज'){
-          // Docker build rewrites OrbitControls' bare "three" import to the
-          // matching local module path, so load it as a normal same-origin module.
-          addon=await timeout(import(item.orbit),12000,item.label+' controls');
-        }else{
-          const response=await timeout(fetch(item.orbit,{mode:'cors',cache:'no-cache'}),12000,item.label+' OrbitControls');
-          if(!response.ok) throw new Error('OrbitControls HTTP '+response.status);
-          let source=await response.text();
-          source=source.replace(/from\s*(['\"])three\1/g, 'from '+JSON.stringify(item.three));
-          if(/from\s*(['\"])three\1/.test(source)) throw new Error('OrbitControls module dependency could not be resolved');
-          blobUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
-          addon=await timeout(import(blobUrl),12000,item.label+' controls');
-        }
-        if(typeof addon.OrbitControls!=='function') throw new Error('OrbitControls export missing');
-        const status=document.getElementById('toast');
-        if(status) status.textContent='🔱 3D दर्शन तैयार है — '+item.label+' इंजन सक्रिय।';
-        window.__shivDhamEngineSource=item.label;
-        return {THREE,OrbitControls:addon.OrbitControls};
-      }catch(error){failures.push(item.label+': '+(error?.message||error));}
-      finally{if(blobUrl)URL.revokeObjectURL(blobUrl)}
-    }
-    throw new Error('Three.js इंजन लोड नहीं हुआ। '+failures.join(' | '));
+    const timeout=(promise,ms,label)=>new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(new Error(label+' timeout')),ms);
+      Promise.resolve(promise).then(value=>{clearTimeout(timer);resolve(value)},error=>{clearTimeout(timer);reject(error)});
+    });
+    const THREE=await timeout(import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'),20000,'Three.js');
+    const addon=await timeout(import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js'),15000,'OrbitControls');
+    if(typeof addon.OrbitControls!=='function') throw new Error('OrbitControls export missing');
+    const status=document.getElementById('toast');
+    if(status) status.textContent='🔱 3D दर्शन तैयार है — Three.js इंजन सक्रिय।';
+    window.__shivDhamEngineSource='jsDelivr ES modules';
+    return {THREE,OrbitControls:addon.OrbitControls};
   }
   const {THREE,OrbitControls}=await loadThreeEngine();
   const host=document.getElementById('stage');
@@ -2856,4 +2835,19 @@ options.hidden=false;
 })();
 </script>
 
+<!-- SHIVA DHAM responsive layout hotfix: desktop two-column, mobile stacked. -->
+<style id="responsive-layout-hotfix">
+@media (min-width:761px){
+  main#appMain{display:grid!important;width:min(100%,1600px)!important;max-width:1600px!important;margin:0 auto!important;padding:14px!important;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr)!important;grid-template-rows:minmax(520px,calc(100vh - 112px))!important;gap:14px!important;align-items:stretch!important;overflow:visible!important}
+  main#appMain>#stage{grid-column:1!important;grid-row:1!important;width:100%!important;height:100%!important;min-height:520px!important}
+  main#appMain[data-view="home"]>.side{display:block!important;grid-column:2!important;grid-row:1!important;width:100%!important;height:100%!important;max-height:100%!important;overflow:auto!important}
+  main#appMain>section.panel{grid-column:2!important;grid-row:1!important;width:100%!important;height:100%!important;max-height:100%!important;overflow:auto!important}
+}
+@media (max-width:760px){
+  main#appMain{display:grid!important;width:100%!important;max-width:100%!important;margin:0!important;padding:8px!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:10px!important;overflow:visible!important}
+  main#appMain>#stage{grid-column:1!important;grid-row:1!important;width:100%!important;height:clamp(320px,55svh,560px)!important;min-height:320px!important}
+  main#appMain[data-view="home"]>.side{display:block!important;grid-column:1!important;grid-row:2!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+  main#appMain>section.panel{grid-column:1!important;grid-row:2!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+}
+</style>
 </body></html>

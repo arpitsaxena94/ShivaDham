@@ -1899,12 +1899,7 @@ document.getElementById('templeMode').onclick=()=>setWorld('temple');document.ge
 document.querySelectorAll('.familyQuick').forEach(btn=>btn.addEventListener('click',()=>{openFamilyView(btn.dataset.family)}));
 document.getElementById('familyView').onclick=()=>openFamilyView('all');
 document.getElementById('familyReset').onclick=()=>openFamilyView('all');
-document.getElementById('familyShortcut').onclick=()=>{openFamilyView('all');document.getElementById('familyInfo').scrollIntoView({behavior:'smooth',block:'nearest'})};
-// Focus views for the three sacred symbols, keeping the rest of the temple model intact.
-function focusTempleSymbol(which){if(worldMode!=='temple')setWorld('temple',false);walkMode=false;setWalkUI();controls.enabled=true;if(which==='trishul'){camera.position.set(-1.2,4.2,6.6);controls.target.set(-4.15,2.3,.45);document.getElementById('symbolStatus').textContent='🔱 त्रिशूल का नज़दीकी 3D दृश्य — तीन नोकों और धातु के अलंकरण पर ध्यान दें।';say('🔱 त्रिशूल दर्शन।')}else if(which==='rudraksha'){camera.position.set(7.2,3.4,5.6);controls.target.set(3.45,1.42,.8);document.getElementById('symbolStatus').textContent='📿 रुद्राक्ष माला का नज़दीकी दृश्य — 54 दृश्य मनके और मेरु मनका।';say('📿 रुद्राक्ष माला दर्शन।')}}
-document.getElementById('focusTrishul').onclick=()=>focusTempleSymbol('trishul');
-document.getElementById('focusRudraksha').onclick=()=>focusTempleSymbol('rudraksha');
-document.getElementById('playDamru').onclick=()=>{if(worldMode!=='temple')setWorld('temple',false);walkMode=false;setWalkUI();controls.enabled=true;camera.position.set(-1.1,4.5,6.4);controls.target.set(-3.88,3.12,.53);damaruGroup.rotation.z=.3;setTimeout(()=>damaruGroup.rotation.z=-.3,180);setTimeout(()=>damaruGroup.rotation.z=0,360);sound(230,.13);setTimeout(()=>sound(310,.12),110);setTimeout(()=>sound(190,.16),230);document.getElementById('symbolStatus').textContent='🥁 डमरू की छोटी डिजिटल ताल सुनाई गई। ऑडियो ब्राउज़र में synthesize होती है, रिकॉर्डेड वाद्य नहीं।';say('🥁 डमरू की ध्वनि — डम डम!')};
+// Removed controls are no longer part of the UI; stale event bindings were removed to keep 3D startup safe.
 // Research-backed selectors: canonical Dvadasha Jyotirlinga order from the stotra.
 const jyotirGrid=document.getElementById('jyotirlingaGrid');
 const unifiedJyotirlingaSelect=document.getElementById('unifiedJyotirlingaSelect');
@@ -2369,7 +2364,7 @@ button:active,.welcomeBtn:active,.v18Quick a:active{transform:scale(.97)!importa
  const buttons=[...root.querySelectorAll('.shivdarshanTabs [data-main-tab]')];
  function activate(tab){root.dataset.mainTab=tab;buttons.forEach(b=>{const on=b.dataset.mainTab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false')});document.querySelectorAll('[data-main-tab]').forEach(b=>b.classList.toggle('active',b.dataset.mainTab===tab));if(tab==='sadhna')window.__showPujaDarshan?.();else window.__hidePujaDarshan?.();requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
  buttons.forEach(b=>b.addEventListener('click',()=>activate(b.dataset.mainTab)));
- document.querySelectorAll('.quickNav [data-main-tab],.mobileDock [data-main-tab]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();activate(b.dataset.mainTab);if(location.hash!=='#shivdarshan')history.replaceState({view:'shivdarshan'},'','#shivdarshan');document.getElementById('appMain').dataset.view='shivdarshan';}));
+ document.querySelectorAll('.quickNav [data-main-tab],.mobileDock [data-main-tab]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();activate(b.dataset.mainTab);const main=document.getElementById('appMain');if(main)main.dataset.view='shivdarshan';if(location.hash!=='#shivdarshan')history.replaceState({view:'shivdarshan'},'','#shivdarshan');requestAnimationFrame(()=>root.scrollIntoView({behavior:'smooth',block:'start'}));}));
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(['puja','stuti','audio','havan','mala','meditation','stories','vani','festivals','symbols'].includes(id)){activate('sadhna');document.getElementById('appMain').dataset.view='shivdarshan';history.replaceState({view:'shivdarshan'},'','#shivdarshan');}} ,true);
  activate('darshan');
 })();
@@ -3072,3 +3067,27 @@ a[href="#profile"],a[href="#green"],a[href="#garden"],
 
 
 </body></html>
+
+<!-- V32: final layout pass — compact entry area, clear tab destination, stable desktop split and natural mobile flow. -->
+<style id="v32-layout-flow-optimization">
+.welcomeStrip{max-width:1600px!important;margin:8px auto 0!important;padding:10px 14px!important}
+.darshanHub{max-width:1600px!important;margin:8px auto 0!important;padding:12px 14px!important}
+#shivdarshan{scroll-margin-top:118px!important;min-width:0!important}
+#shivdarshan .v25Group,#shivdarshan .v25Group>.panel{min-width:0!important}
+@media(min-width:761px){
+ main#appMain[data-view="shivdarshan"]{grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr)!important;grid-template-rows:minmax(520px,calc(100svh - 260px))!important;gap:14px!important;align-items:stretch!important}
+ main#appMain[data-view="shivdarshan"]>#stage{grid-column:1!important;grid-row:1!important;width:100%!important;height:100%!important;min-height:520px!important}
+ main#appMain[data-view="shivdarshan"]>#shivdarshan{grid-column:2!important;grid-row:1!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;scrollbar-width:thin!important}
+}
+@media(max-width:760px){
+ main#appMain[data-view="shivdarshan"]{display:flex!important;flex-direction:column!important;gap:10px!important;min-height:0!important;height:auto!important;overflow:visible!important}
+ main#appMain[data-view="shivdarshan"]>#stage{order:0!important;width:100%!important;height:clamp(240px,40svh,360px)!important;min-height:240px!important;max-height:360px!important}
+ main#appMain[data-view="shivdarshan"]>#shivdarshan{order:1!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+ #shivdarshan .shivdarshanTabs{top:102px!important}
+}
+@media(max-width:390px){
+ .welcomeStrip{align-items:flex-start!important;flex-direction:column!important}
+ .welcomeActions{justify-content:flex-start!important}
+ .darshanHub{padding:10px!important}
+}
+</style>

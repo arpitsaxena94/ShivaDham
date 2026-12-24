@@ -57,8 +57,12 @@ try {
   if (scrolled.stageRect.bottom > scrolled.listRect.top + 2) throw new Error('Pinned stage overlaps Puja Samagri list');
   if (scrolled.stageCount !== 1 || scrolled.canvasCount !== 1) throw new Error('Duplicate stage/canvas detected after scrolling');
 
+  await page.locator('#shivdarshan .shivdarshanTabs [data-main-tab="darshan"]').click();
+  await page.waitForFunction(() => document.querySelector('#shivdarshan')?.dataset.mainTab === 'darshan');
+
+  // The Jyotirlinga selector belongs to Darshan; it is intentionally hidden in Sadhna.
   const selector = page.locator('#unifiedJyotirlingaSelect');
-  if (await selector.count()) {
+  if (await selector.count() && await selector.isVisible()) {
     const options = await selector.locator('option').evaluateAll(opts => opts.map(o => o.value).filter(v => v !== ''));
     for (const value of options.slice(0, 12)) {
       await selector.selectOption(value);
@@ -66,8 +70,6 @@ try {
     }
   }
 
-  await page.locator('#shivdarshan .shivdarshanTabs [data-main-tab="darshan"]').click();
-  await page.waitForFunction(() => document.querySelector('#shivdarshan')?.dataset.mainTab === 'darshan');
   await page.locator('#shivdarshan .shivdarshanTabs [data-main-tab="sadhna"]').click();
   await page.waitForFunction(() => document.querySelector('#shivdarshan')?.dataset.mainTab === 'sadhna');
 

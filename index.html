@@ -3120,4 +3120,12 @@ body,*{scrollbar-width:thin;scrollbar-color:#8aabc5 #edf3f8}
  group.insertBefore(btn,group.firstChild);
 })();
 </script>
+
+<style id="v31-remove-unwanted-sections">
+/* Remove the requested profile/achievement, green pledge/learning and sacred garden panels from the user interface. */
+#profile,#green,#garden{display:none!important}
+a[href="#profile"],a[href="#green"],a[href="#garden"],
+[data-view="profile"],[data-view="green"],[data-view="garden"],
+[data-target="profile"],[data-target="green"],[data-target="garden"]{display:none!important}
+</style>
 </body></html>

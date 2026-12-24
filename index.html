@@ -3121,3 +3121,33 @@ body.sadhna-view .darshanHub{display:none!important}
  .darshanHub{padding:10px!important}
 }
 </style>
+
+<script id="v33-final-tab-state-sync">
+(()=>{
+ const root=document.getElementById('shivdarshan');
+ if(!root)return;
+ const sync=(tab)=>{
+  const activeTab=tab==='sadhna'?'sadhna':'darshan';
+  root.dataset.mainTab=activeTab;
+  document.body.classList.toggle('sadhna-view',activeTab==='sadhna');
+  document.querySelectorAll('[data-main-tab]').forEach(el=>{
+   const active=el.dataset.mainTab===activeTab;
+   el.classList.toggle('active',active);
+   if(el.hasAttribute('aria-selected'))el.setAttribute('aria-selected',active?'true':'false');
+  });
+ };
+ const fromHash=()=>sync(location.hash==='#sadhna'?'sadhna':location.hash==='#darshan'?'darshan':root.dataset.mainTab||'darshan');
+ document.addEventListener('click',event=>{
+  const tab=event.target.closest?.('[data-main-tab]');
+  if(!tab)return;
+  const value=tab.dataset.mainTab;
+  if(value!=='darshan'&&value!=='sadhna')return;
+  requestAnimationFrame(()=>sync(value));
+ },true);
+ window.addEventListener('hashchange',fromHash);
+ window.addEventListener('popstate',fromHash);
+ fromHash();
+ requestAnimationFrame(fromHash);
+ setTimeout(fromHash,120);
+})();
+</script>

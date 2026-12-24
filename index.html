@@ -2860,4 +2860,11 @@ options.hidden=false;
   main#appMain>section.panel{grid-column:1!important;grid-row:2!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
 }
 </style>
+<!-- Mobile single-navigation fix: keep the top Darshan/Sadhna tabs and remove their duplicate bottom copy. -->
+<style id="mobile-single-nav-fix">
+@media (max-width:760px){
+  #mobileDock{display:none!important;visibility:hidden!important;pointer-events:none!important}
+  .quickNav{display:flex!important;position:sticky!important;top:48px!important;z-index:25!important}
+}
+</style>
 </body></html>

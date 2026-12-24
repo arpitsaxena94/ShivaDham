@@ -427,7 +427,6 @@ main#appMain[data-view="home"]>.side{display:block!important}
 main#appMain>section.panel{display:none!important;grid-column:2!important;grid-row:1!important;width:100%!important;height:100%!important;max-height:100%!important;min-height:0!important;overflow:auto!important;overscroll-behavior:contain!important;padding:13px!important;margin:0!important;border-radius:15px!important;scroll-margin:0!important}
 main#appMain[data-view="shivdarshan"]>#shivdarshan{display:block!important}
 main#appMain[data-view="symbols"]>#symbols{display:block!important}
-main#appMain[data-view="garden"]>#garden{display:block!important}
 main#appMain[data-view="stuti"]>#stuti{display:block!important}
 main#appMain[data-view="avatars"]>#avatars{display:block!important}
 main#appMain[data-view="rudras"]>#rudras{display:block!important}
@@ -767,19 +766,7 @@ h2{color:#236b8b}.profile{border-bottom-color:#d6e6e5}.avatar{background:radial-
  </div>
 </section>
 
-<section class="panel" id="garden" aria-labelledby="gardenTitle">
- <h2 id="gardenTitle">🌿 हरित शिव धाम — पवित्र उद्यान और कमल सरोवर</h2>
- <div class="ecoIntro"><strong>प्रकृति के साथ श्रद्धा</strong><span>स्थानीय और क्षेत्रानुकूल पौधे, परागणकर्ताओं के लिए फूल, स्वच्छ जल और जैविक कचरे का कम्पोस्ट — यही इस डिजिटल Eco Mandir का आधार है।</span></div>
- <div class="featureGrid ecoGrid">
-  <div class="featureBox ecoFeature"><h3>🪷 जीवंत Sacred Garden</h3><p class="gardenHint">बेल, नीम, तुलसी, फूलों की क्यारियाँ, कमल सरोवर और घुमावदार हरित पथ।</p><button class="controlBtn primary" id="gardenView">🌳 उद्यान में जाएँ</button></div>
-  <div class="featureBox ecoFeature"><h3>🦚 पशु-पक्षी और तितलियाँ</h3><p class="gardenHint">मोर, हिरण, खरगोश, छोटी चिड़ियाँ और तितलियों के कलात्मक 3D मॉडल। वास्तविक जीव-जंतुओं को परेशान न करने का संदेश।</p><button class="controlBtn" id="ecoNatureView">🦋 प्रकृति पर ध्यान दें</button></div>
-  <div class="featureBox ecoFeature"><h3>♻️ फूलों से कम्पोस्ट</h3><p class="gardenHint">स्वच्छ फूल-पत्तियों को अलग इकट्ठा कर कम्पोस्ट बनाया जा सकता है। प्लास्टिक और धागे पहले अलग करें; पूजा-अवशेष जलस्रोत में न डालें।</p></div>
-  <div class="featureBox ecoFeature"><h3>💧 जल और जीवन</h3><p class="gardenHint">वर्षाजल संचयन, रिसाव-मुक्त जल उपयोग, पक्षियों के लिए साफ़ जल-पात्र और सरोवर की स्वच्छता।</p></div>
- </div>
- <div class="ecoPlantList"><b>🌱 उद्यान की वनस्पति</b><span>बेल वृक्ष · नीम · तुलसी · गुड़हल · मौसमी फूल · कमल · सुगंधित और परागणकर्ता-अनुकूल पौधे</span></div>
- <div class="actions"><button class="controlBtn primary" id="gardenPledge">🌿 उद्यान सेवा संकल्प</button><span class="ecoPledgeNote" id="ecoPledgeStatus">पानी बचाएँ · प्लास्टिक घटाएँ · फूलों का सही निपटान करें</span></div>
- <p class="muted ecoFine">यह 3D उद्यान शैक्षिक और प्रतीकात्मक है। वास्तविक पौधे चुनते समय स्थानीय वनस्पति विशेषज्ञ या नर्सरी से क्षेत्रानुकूल प्रजातियों की पुष्टि करें।</p>
-</section>
+
 <section class="panel" id="stuti"><h2>📿 शिव पाठ एवं स्तुति संग्रह</h2>
  <div class="stotraTools" role="tablist" aria-label="शिव पाठ चुनें">
   <button class="controlBtn primary prayerTab active" data-prayer="chalisa" role="tab" aria-selected="true">📖 शिव चालीसा</button>
@@ -957,7 +944,7 @@ h2{color:#236b8b}.profile{border-bottom-color:#d6e6e5}.avatar{background:radial-
 <section class="panel" id="mala"><h2>📿 रुद्राक्ष माला जाप</h2><div class="malaWrap"><div class="malaVisual"><div class="malaOrbit"></div><div id="malaBeads"></div><div class="malaCenter"><strong id="malaCount">0</strong><span>मनके / 108</span></div></div><div class="malaControls"><label class="muted" for="malaMantra">मंत्र चुनें</label><select class="select" id="malaMantra"><option value="ॐ नमः शिवाय">ॐ नमः शिवाय</option><option value="ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात्">महामृत्युंजय मंत्र</option><option value="ॐ तत्पुरुषाय विद्महे महादेवाय धीमहि तन्नो रुद्रः प्रचोदयात्">रुद्र गायत्री मंत्र</option></select><p id="malaRounds">पूर्ण माला: 0 · कुल जाप: 0</p><button class="controlBtn primary" id="malaNext">📿 अगला मनका</button><div class="controlRow"><button class="controlBtn" id="malaSpeak">मंत्र सुनें</button><button class="controlBtn" id="malaReset">इस माला को रीसेट</button></div><p>27 मनकों का दृश्य चक्र दिखाया गया है। 4 चक्र पूरे होने पर 108 जाप की एक माला पूरी होगी।</p></div></div></section>
 <section class="panel" id="meditation"><h2>🧘 ध्यान और योग साधना</h2><div class="featureGrid"><div class="featureBox" style="grid-column:span 2"><div class="breathWrap"><div class="breathOrb" id="breathOrb"><span id="breathLabel">शांत श्वास</span></div><div style="flex:1;min-width:190px"><h3>सहज श्वास अभ्यास</h3><div class="timerDisplay" id="medTimer">05:00</div><p class="gardenHint" id="medStatus">आराम से बैठें। सहज गति से साँस लें; असुविधा हो तो सामान्य श्वास पर लौटें।</p><div class="controlRow"><select class="select" id="medDuration" style="max-width:130px"><option value="5">5 मिनट</option><option value="10">10 मिनट</option><option value="15">15 मिनट</option></select><button class="controlBtn primary" id="medStart">सत्र शुरू करें</button><button class="controlBtn" id="medReset">रीसेट</button></div></div></div></div><div class="featureBox"><h3>🌿 योग स्मरण</h3><p>सुखासन में बैठें, कंधे ढीले रखें और श्वास को सहज रहने दें। किसी भी आसन को दर्द या ज़ोर लगाकर न करें।</p><p id="medCompleted">पूर्ण ध्यान सत्र: 0 मिनट</p></div></div></section>
 <section class="panel" id="festivals"><h2>🗓️ शिव उत्सव कैलेंडर</h2><div class="festivalList"><div class="festival"><b>🌙 महाशिवरात्रि</b><small>फाल्गुन कृष्ण चतुर्दशी · रात्रि जागरण और शिव-स्मरण की परंपरा</small></div><div class="festival"><b>🌧️ श्रावण सोमवार</b><small>श्रावण मास के सोमवार · जलाभिषेक और शिव आराधना</small></div><div class="festival"><b>🪔 प्रदोष व्रत</b><small>त्रयोदशी तिथि · संध्या समय शिव-पूजन की परंपरा</small></div><div class="festival"><b>🪷 कार्तिक पूर्णिमा</b><small>कार्तिक पूर्णिमा · दीपदान और पवित्र स्नान की परंपराएँ</small></div></div><p class="muted" style="margin-top:9px">पर्वों की वास्तविक तारीखें चंद्र पंचांग और क्षेत्रीय परंपरा के अनुसार बदलती हैं। स्थानीय पंचांग से तिथि की पुष्टि करें।</p></section>
-<section class="panel" id="profile"><h2>👤 भक्त प्रोफाइल और उपलब्धियाँ</h2><div class="profileEditor"><input id="profileName" maxlength="28" placeholder="अपना नाम लिखें" aria-label="भक्त का नाम"><button class="controlBtn primary" id="saveProfile">प्रोफाइल सेव करें</button></div><p class="muted" id="profileGreeting">आपका स्वागत है, शिव भक्त।</p><div class="achievementTitle"><h3 style="margin:12px 0 8px;color:#d6efb4;font-size:14px">🏅 साधना उपलब्धियाँ</h3><span class="muted" id="achievementCount">0 / 6 unlocked</span></div><div class="achievementGrid"><div class="achievement" id="achPuja"><b>🙏 संपूर्ण पूजा</b><small>नौ पूजा चरण पूरे करें।</small></div><div class="achievement" id="achJapa"><b>📿 108 मंत्र जाप</b><small>रुद्राक्ष माला का एक चक्र पूरा करें।</small></div><div class="achievement" id="achMeditation"><b>🧘 शांत साधक</b><small>कुल पाँच मिनट ध्यान पूरा करें।</small></div><div class="achievement" id="achExplore"><b>🏔️ धाम यात्री</b><small>मंदिर, कैलाश और गंगा—तीनों दर्शन करें।</small></div><div class="achievement" id="achGarden"><b>🌿 उद्यान सेवक</b><small>पवित्र उद्यान का संकल्प लें।</small></div><div class="achievement" id="achNandi"><b>🐂 नंदी मित्र</b><small>नंदी से संवाद करें।</small></div></div></section>
+
 <section class="panel" id="stories"><h2>📖 शिव कथाएँ</h2><p class="muted" style="margin:0 0 12px">महादेव की भक्ति, करुणा, तप और ज्ञान से जुड़ी 12 लोकप्रिय पौराणिक कथाएँ। किसी कथा को पढ़ने के लिए उसके कार्ड पर स्पर्श करें।</p><div class="storyCards">
  <button class="storyCard" data-story="neelkanth"><b>🔵 नीलकंठ महादेव</b><span>समुद्र मंथन और विष को धारण करने की कथा।</span></button>
  <button class="storyCard" data-story="ganga"><b>🌊 गंगा अवतरण</b><span>भगीरथ की तपस्या और गंगा का धरती पर आना।</span></button>
@@ -972,7 +959,7 @@ h2{color:#236b8b}.profile{border-bottom-color:#d6e6e5}.avatar{background:radial-
  <button class="storyCard" data-story="nandi"><b>🐂 नंदी की भक्ति</b><span>नंदी का समर्पण और शिव के गणों में स्थान।</span></button>
  <button class="storyCard" data-story="kirti"><b>🌿 उपमन्यु की तपस्या</b><span>बालक उपमन्यु की निष्ठा और महादेव का आशीर्वाद।</span></button>
  </div></section>
-<section class="panel" id="green"><h2>🌱 हरित मंदिर संकल्प</h2><div class="learnGrid"><div class="learn"><b>💧 जल संरक्षण</b><p>पूजा में जल का आदर करें और पानी व्यर्थ न बहाएँ।</p></div><div class="learn"><b>🌿 प्राकृतिक अर्पण</b><p>जहाँ संभव हो, स्थानीय और प्राकृतिक पूजा सामग्री चुनें।</p></div><div class="learn"><b>🪴 पौधारोपण</b><p>बेल, तुलसी या स्थानीय पौधों की देखभाल का संकल्प लें।</p></div><div class="learn"><b>♻️ स्वच्छ मंदिर</b><p>फूल-पत्तियों का उचित निपटान करें और प्लास्टिक कम रखें।</p></div></div><h2 style="margin-top:18px">पूजा के बारे में जानें</h2><div class="learnGrid"><div class="learn"><b>💧 अभिषेक</b><p>शिवलिंग पर जल अर्पण शिव-पूजा की प्रचलित विधियों में से एक है।</p></div><div class="learn"><b>🌿 बेलपत्र</b><p>बेलपत्र भगवान शिव को अर्पित किए जाने वाले पारंपरिक पत्रों में प्रमुख है।</p></div><div class="learn"><b>🪔 दीप और धूप</b><p>दीप प्रज्वलन और धूप अर्पण पूजा के वातावरण को भक्तिमय बनाते हैं।</p></div><div class="learn"><b>📿 मंत्र स्मरण</b><p>ॐ नमः शिवाय का जप ध्यान और एकाग्रता के लिए किया जाता है।</p></div></div><p class="muted" style="margin-top:10px">पूजा-विधि परिवार, परंपरा और क्षेत्र के अनुसार अलग हो सकती है। अपने घर या मंदिर की रीति का सम्मान करें। यह डिजिटल भक्ति-अनुभव वास्तविक पूजा या मंदिर-दर्शन का विकल्प नहीं है।</p></section>
+
 </main>
 <div class="note">SHIV DHAM 3D · Blue & Green Edition · PWA · हरित मंदिर · आपकी प्रोग्रेस इस डिवाइस के ब्राउज़र में सेव होती है।</div>
 <nav aria-label="मोबाइल नेविगेशन" class="mobileDock" id="mobileDock">
@@ -2381,14 +2368,14 @@ button:active,.welcomeBtn:active,.v18Quick a:active{transform:scale(.97)!importa
  const sadhna=document.createElement('div');sadhna.className='v25Group v25SadhnaGroup';sadhna.id='v25SadhnaGroup';
  content.append(darshan,sadhna);
  const darshanIds=['experience','jyotirlingas','family','amarnath','avatars','rudras','ganga'];
- const sadhnaIds=['puja','stuti','audio','havan','mala','meditation','stories','vani','festivals','profile','green','garden','symbols'];
+ const sadhnaIds=['puja','stuti','audio','havan','mala','meditation','stories','vani','festivals','symbols'];
  darshanIds.forEach(id=>{const el=document.getElementById(id);if(el)darshan.appendChild(el)});
  sadhnaIds.forEach(id=>{const el=document.getElementById(id);if(el)sadhna.appendChild(el)});
  const buttons=[...root.querySelectorAll('.shivdarshanTabs [data-main-tab]')];
  function activate(tab){root.dataset.mainTab=tab;buttons.forEach(b=>{const on=b.dataset.mainTab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false')});document.querySelectorAll('[data-main-tab]').forEach(b=>b.classList.toggle('active',b.dataset.mainTab===tab));if(tab==='sadhna')window.__showPujaDarshan?.();else window.__hidePujaDarshan?.();requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
  buttons.forEach(b=>b.addEventListener('click',()=>activate(b.dataset.mainTab)));
  document.querySelectorAll('.quickNav [data-main-tab],.mobileDock [data-main-tab]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();activate(b.dataset.mainTab);if(location.hash!=='#shivdarshan')history.replaceState({view:'shivdarshan'},'','#shivdarshan');document.getElementById('appMain').dataset.view='shivdarshan';}));
- document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(['puja','stuti','audio','havan','mala','meditation','stories','vani','festivals','profile','green','garden','symbols'].includes(id)){activate('sadhna');document.getElementById('appMain').dataset.view='shivdarshan';history.replaceState({view:'shivdarshan'},'','#shivdarshan');}} ,true);
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(['puja','stuti','audio','havan','mala','meditation','stories','vani','festivals','symbols'].includes(id)){activate('sadhna');document.getElementById('appMain').dataset.view='shivdarshan';history.replaceState({view:'shivdarshan'},'','#shivdarshan');}} ,true);
  activate('darshan');
 })();
 </script>

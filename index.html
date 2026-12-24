@@ -1396,6 +1396,12 @@ function renderJyotirlinga(index){
 }
 window.renderJyotirlinga=(index)=>{renderJyotirlinga(index);setWorld('jyotirlinga',false);if(pujaStageActive)setPujaCamera();};
 window.setLingamStyle=(style)=>{selectedLingamStyle=style;renderJyotirlinga(selectedJyotirlingaIndex);setWorld('jyotirlinga',false);if(pujaStageActive)setPujaCamera();};
+if(new URLSearchParams(location.search).get('qa')==='1'){
+ window.__shivaDhamQa={
+  jyotirModelStats:()=>{let meshCount=0;jyotirModel.traverse(o=>{if(o.isMesh)meshCount++});return {childCount:jyotirModel.children.length,meshCount};},
+  cameraPosition:()=>({x:camera.position.x,y:camera.position.y,z:camera.position.z})
+ };
+}
 // Shiva Avatara gallery: narrative forms from different Shiva-Purana chapters and wider Shaiva traditions.
 // The gallery intentionally avoids claiming one universally fixed count of Shiva's avatars.
 const avatarsWorld=new THREE.Group();scene.add(avatarsWorld);avatarsWorld.visible=false;
@@ -2598,10 +2604,12 @@ options.hidden=false;
  const root=document.getElementById('darshanPlacesOptions');if(!root||root.dataset.accordionsReady)return;
  root.dataset.accordionsReady='1';
  const makeAccordion=(node,label,open=false)=>{
-  if(!node)return null;
+  if(!node||!node.parentNode)return null;
   const details=document.createElement('details');details.className='darshanAccordion';details.open=open;
   const summary=document.createElement('summary');summary.textContent=label;
-  node.parentNode.insertBefore(details,node);details.append(summary,node);return details;
+  const parent=node.parentNode;
+  if(!parent)return null;
+  parent.insertBefore(details,node);details.append(summary,node);return details;
  };
  // पंचतत्त्व को अमरनाथ से अलग स्वतंत्र dropdown में रखें।
  const amarnath=document.getElementById('amarnath');
@@ -2614,6 +2622,8 @@ options.hidden=false;
   if(panchaCard)pancha.appendChild(panchaCard);
   ['panchaGrid','panchaInfo'].forEach(id=>{const el=document.getElementById(id);if(el)pancha.appendChild(el)});
   const note=amarnath.querySelector(':scope > .muted');if(note)pancha.appendChild(note);
+  // Attach first: makeAccordion inserts its wrapper before the panel in its current parent.
+  root.appendChild(pancha);
   const panchaDetails=makeAccordion(pancha,'🌍 पंचतत्त्व शिवलिंग — पाँच अलग दर्शन');
   if(panchaDetails)root.appendChild(panchaDetails);
  }
@@ -3197,5 +3207,21 @@ body.sadhna-view .darshanHub{display:none!important}
 @media(max-width:390px){
  #stage.pujaFloating{top:104px!important;height:146px!important;min-height:146px!important;max-height:146px!important}
  #shivdarshan[data-main-tab="sadhna"]{padding-top:164px!important}
+}
+</style>
+
+<style id="v36-mobile-puja-stage-cascade-fix">
+/* V36: override the higher-specificity V30 normal-page-flow rule only while Puja pins the stage. */
+@media screen and (max-width:760px){
+ main#appMain[data-view="shivdarshan"]>#stage.pujaFloating{
+  position:fixed!important;top:108px!important;left:8px!important;right:8px!important;bottom:auto!important;
+  width:auto!important;height:154px!important;min-height:154px!important;max-height:154px!important;
+  margin:0!important;z-index:95!important;overflow:hidden!important;
+ }
+ main#appMain[data-view="shivdarshan"]>#shivdarshan[data-main-tab="sadhna"]{padding-top:172px!important}
+}
+@media screen and (max-width:390px){
+ main#appMain[data-view="shivdarshan"]>#stage.pujaFloating{top:104px!important;height:146px!important;min-height:146px!important;max-height:146px!important}
+ main#appMain[data-view="shivdarshan"]>#shivdarshan[data-main-tab="sadhna"]{padding-top:164px!important}
 }
 </style>

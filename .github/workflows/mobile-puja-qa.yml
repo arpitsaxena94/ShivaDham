@@ -1,0 +1,62 @@
+name: ShivaDham mobile browser QA
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [fix/mobile-puja-stage-cascade]
+  workflow_dispatch:
+
+jobs:
+  mobile-chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install browser and app runtime dependencies
+        run: |
+          npm install --no-save playwright three
+          mkdir -p vendor
+          cp -R node_modules/three vendor/three
+          test -s vendor/three/build/three.module.js
+          test -s vendor/three/examples/jsm/controls/OrbitControls.js
+          npx playwright install --with-deps chromium
+      - name: Serve static app
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/shivadham-http.log 2>&1 &
+          echo $! > /tmp/shivadham-http.pid
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/shivadham-http.log
+          exit 1
+      - name: Run mobile viewport regression
+        run: node tests/mobile-puja-regression.mjs
+      - name: Verify live production Three.js assets
+        env:
+          PRODUCTION_URL: https://shivadham.onrender.com
+        run: |
+          set -eu
+          for path in /vendor/three/build/three.module.js /vendor/three/examples/jsm/controls/OrbitControls.js; do
+            ok=0
+            for attempt in $(seq 1 18); do
+              code=$(curl -L -sS -o /tmp/shivadham-asset -w '%{http_code}' --max-time 20 "${PRODUCTION_URL}${path}" || true)
+              if [ "$code" = "200" ] && [ -s /tmp/shivadham-asset ]; then
+                echo "PASS ${path}: HTTP 200, non-empty"
+                ok=1
+                break
+              fi
+              echo "Attempt $attempt: ${path} returned HTTP ${code}; retrying"
+              sleep 10
+            done
+            if [ "$ok" -ne 1 ]; then
+              echo "FAIL ${path}: production asset unavailable"
+              exit 1
+            fi
+          done

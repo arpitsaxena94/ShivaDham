@@ -102,7 +102,9 @@ try {
   // The Jyotirlinga selector belongs to Darshan; verify scene meshes are rebuilt, not accumulated.
   await page.locator('#shivdarshan .shivdarshanTabs [data-main-tab="darshan"]').click();
   await page.waitForFunction(() => document.querySelector('#shivdarshan')?.dataset.mainTab === 'darshan');
+  await page.locator('#darshanPlacesToggle').click();
   const selector = page.locator('#unifiedJyotirlingaSelect');
+  await selector.waitFor({ state: 'visible', timeout: 10000 });
   if (await selector.count() && await selector.isVisible()) {
     const options = await selector.locator('option').evaluateAll(opts => opts.map(o => o.value).filter(v => v !== ''));
     const meshChecks = [];
@@ -124,7 +126,6 @@ try {
   }
 
   // Open every existing Darshan accordion and test content against its own clipping box.
-  await page.locator('#darshanPlacesToggle').click();
   const accordionSummaries = page.locator('#darshanPlacesOptions .darshanAccordion > summary');
   const accordionCount = await accordionSummaries.count();
   for (let i=0;i<accordionCount;i++) {

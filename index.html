@@ -3143,4 +3143,22 @@ a[href="#profile"],a[href="#green"],a[href="#garden"],
 #guideModal { display:none!important; }
 </style>
 
+
+<style id="v34-hard-remove-requested-panels">
+#symbols,#templeExperiences,#guideModal{display:none!important;visibility:hidden!important;max-height:0!important;overflow:hidden!important}
+</style>
+<script id="v34-remove-requested-panels">
+(function(){
+ const selectors=['#symbols','#templeExperiences','#guideModal'];
+ function removeRequestedPanels(){
+  selectors.forEach(selector=>document.querySelectorAll(selector).forEach(node=>node.remove()));
+ }
+ removeRequestedPanels();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeRequestedPanels,{once:true});
+ const observer=new MutationObserver(removeRequestedPanels);
+ if(document.documentElement)observer.observe(document.documentElement,{childList:true,subtree:true});
+ setTimeout(()=>observer.disconnect(),10000);
+})();
+</script>
+
 </body></html>

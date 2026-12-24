@@ -2616,6 +2616,8 @@ options.hidden=false;
   if(panchaCard)pancha.appendChild(panchaCard);
   ['panchaGrid','panchaInfo'].forEach(id=>{const el=document.getElementById(id);if(el)pancha.appendChild(el)});
   const note=amarnath.querySelector(':scope > .muted');if(note)pancha.appendChild(note);
+  // Attach first: makeAccordion inserts its wrapper before the panel in its current parent.
+  root.appendChild(pancha);
   const panchaDetails=makeAccordion(pancha,'🌍 पंचतत्त्व शिवलिंग — पाँच अलग दर्शन');
   if(panchaDetails)root.appendChild(panchaDetails);
  }

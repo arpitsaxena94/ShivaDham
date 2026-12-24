@@ -2040,6 +2040,7 @@ function activatePujaDarshan(){
  if(!pujaWorlds.includes(worldMode)||(worldMode==='pancha'&&selectedPanchaIndex===4))setWorld('temple',false);
  walkMode=false;setWalkUI();controls.enabled=true;controls.enableRotate=false;controls.enablePan=false;controls.enableZoom=true;pujaStageActive=true;
  host.classList.remove('pujaFloating','pujaFloatingLarge');
+ if(window.matchMedia('(max-width:760px)').matches)host.classList.add('pujaFloating');
  document.getElementById('modeTag').textContent='🙏 पूजा दर्शन';
  setPujaCamera();resize();syncUniversalPujaOverlay();
 }
@@ -3177,5 +3178,24 @@ body.sadhna-view .darshanHub{display:none!important}
   min-height:150px!important;
   max-height:150px!important;
  }
+}
+</style>
+
+
+<style id="v35-mobile-puja-pinned-stage">
+/* Keep the 3D stage pinned independently of the Puja panel's inner scrolling. */
+@media screen and (max-width:760px){
+ #stage.pujaFloating{
+  position:fixed!important;top:108px!important;left:8px!important;right:8px!important;bottom:auto!important;
+  width:auto!important;height:154px!important;min-height:154px!important;max-height:154px!important;
+  z-index:95!important;border-radius:13px!important;overflow:hidden!important;
+ }
+ #stage.pujaFloating .hint,#stage.pujaFloating .modeTag{display:none!important}
+ #stage.pujaFloating .pujaStageBar{display:flex!important}
+ #shivdarshan[data-main-tab="sadhna"]{padding-top:172px!important}
+}
+@media(max-width:390px){
+ #stage.pujaFloating{top:104px!important;height:146px!important;min-height:146px!important;max-height:146px!important}
+ #shivdarshan[data-main-tab="sadhna"]{padding-top:164px!important}
 }
 </style>

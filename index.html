@@ -2100,7 +2100,7 @@ function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime()
   if(stage){
     let panel=document.getElementById('engineErrorPanel');
     if(!panel){panel=document.createElement('div');panel.id='engineErrorPanel';panel.style.cssText='position:absolute;inset:48px 14px 52px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;border:1px solid #d5a05c;border-radius:14px;background:rgba(255,255,255,.94);color:#5b4324;font:600 14px/1.6 system-ui;z-index:3';stage.appendChild(panel)}
-    panel.textContent='3D दृश्य लोड नहीं हो पाया। कारण: '+String(error?.message||error||'अज्ञात त्रुटि')+'. पेज Reload करें।';
+    panel.textContent='3D दृश्य लोड नहीं हो पाया। कारण: '+String(error?.stack||error?.message||error||'अज्ञात त्रुटि');
   }
   window.__shivDhamBootError=String(error?.stack||error);
 });

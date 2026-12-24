@@ -1952,7 +1952,7 @@ if(!panchaInfo){
 }
 if(panchaGrid)panchaData.forEach((d,i)=>{const b=document.createElement('button');b.className='elementCard';b.type='button';b.innerHTML='<b>'+['🪨','💧','🔥','🌬️','✨'][i]+' '+d.name+'</b><small>'+d.temple+'</small>';b.addEventListener('click',()=>selectPancha(i));panchaGrid.appendChild(b)});
 function selectPancha(index){selectedPanchaIndex=index;panchaShrines.forEach((g,i)=>g.visible=i===index);document.querySelectorAll('.elementCard').forEach((b,i)=>b.classList.toggle('active',i===index));document.getElementById('panchaInfo').innerHTML='<strong>'+panchaData[index].name+' तत्त्व — '+panchaData[index].temple+'</strong>'+panchaData[index].desc;setWorld('pancha');updatePujaDarshanLabel();say('🌍 '+panchaData[index].name+' तत्त्व का स्वतंत्र 3D दर्शन।')}
-document.getElementById('amarnathVisit').onclick=()=>setWorld('amarnath');document.getElementById('panchaVisit').onclick=()=>selectPancha(0);
+const amarnathVisitButton=document.getElementById('amarnathVisit');if(amarnathVisitButton)amarnathVisitButton.onclick=()=>setWorld('amarnath');const panchaVisitButton=document.getElementById('panchaVisit');if(panchaVisitButton)panchaVisitButton.onclick=()=>selectPancha(0);
 // Initial 3D selection renders a shrine even before the first card tap.
 renderJyotirlinga(0);renderAvatar(0);selectRudra(0);document.querySelectorAll('.elementCard').forEach((b,i)=>b.classList.toggle('active',i===0));document.getElementById('panchaInfo').innerHTML='<strong>'+panchaData[0].name+' तत्त्व — '+panchaData[0].temple+'</strong>'+panchaData[0].desc;
 // Voice support: prefer a Hindi voice whose name commonly identifies a feminine voice, then fall back to any Hindi voice.

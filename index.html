@@ -3151,3 +3151,31 @@ body.sadhna-view .darshanHub{display:none!important}
  setTimeout(fromHash,120);
 })();
 </script>
+
+
+<style id="v34-sticky-shivling-darshan">
+/* V34: keep the Shiva Lingam visible while scrolling through Puja Samagri on mobile. */
+@media screen and (max-width:760px) and (orientation:portrait){
+ main#appMain[data-view="shivdarshan"]>#stage{
+  position:sticky!important;
+  top:112px!important;
+  align-self:stretch!important;
+  z-index:42!important;
+  height:clamp(150px,22svh,190px)!important;
+  min-height:150px!important;
+  max-height:190px!important;
+  margin:0 0 10px!important;
+  border-radius:13px!important;
+  box-shadow:0 7px 22px #0004!important;
+ }
+ main#appMain[data-view="shivdarshan"]>#shivdarshan{position:relative!important;z-index:1!important}
+}
+@media screen and (max-width:390px) and (orientation:portrait){
+ main#appMain[data-view="shivdarshan"]>#stage{
+  top:108px!important;
+  height:150px!important;
+  min-height:150px!important;
+  max-height:150px!important;
+ }
+}
+</style>

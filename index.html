@@ -2896,7 +2896,7 @@ main#appMain{flex:0 0 auto!important;height:auto!important;min-height:calc(100sv
   main#appMain>.side,main#appMain>section.panel{padding:10px!important}
 }
 </style>
-</body></html>
+
 <!-- V22 UX: visible scrollbars, section jump dropdown, reading progress and reliable back-to-top. -->
 <style id="v22-user-friendly-navigation">
 html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;scroll-behavior:smooth!important}
@@ -3027,3 +3027,42 @@ body,*{scrollbar-width:thin;scrollbar-color:#8aabc5 #edf3f8}
 })();
 </script>
 
+
+<!-- V24: persistent, touch-friendly scrollbar for the puja samagri list -->
+<style id="v24-samagri-scrollbar">
+#puja .samagriScrollWrap{position:relative;margin:8px 0 14px;padding-right:18px;border:1px solid #c8d9e5;border-radius:13px;background:#f7fbff}
+#puja .samagriItems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-height:470px!important;overflow-y:auto!important;overflow-x:hidden!important;padding:10px 8px 10px 10px;overscroll-behavior:contain;scrollbar-width:thin!important;scrollbar-color:#397fa8 #dce9f1!important;-webkit-overflow-scrolling:touch}
+#puja .samagriItems::-webkit-scrollbar{width:9px!important;display:block!important}
+#puja .samagriItems::-webkit-scrollbar-track{background:#dce9f1!important;border-radius:10px!important}
+#puja .samagriItems::-webkit-scrollbar-thumb{background:#397fa8!important;border:2px solid #dce9f1!important;border-radius:10px!important}
+#puja .samagriScrollRail{position:absolute;right:5px;top:10px;bottom:10px;width:8px;border-radius:99px;background:#dce9f1;touch-action:none;cursor:pointer}
+#puja .samagriScrollThumb{position:absolute;left:0;top:0;width:8px;min-height:30px;border-radius:99px;background:#397fa8;box-shadow:0 0 0 2px #f7fbff;touch-action:none}
+#puja .samagriScrollHint{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 11px 8px;color:#365f78;font-size:11px}
+#puja .samagriScrollHint strong{color:#245f83}
+@media(max-width:760px){#puja .samagriItems{grid-template-columns:repeat(2,minmax(0,1fr));max-height:54svh!important;min-height:230px;padding:9px 7px 9px 9px}.pujaSteps{scroll-margin-top:105px}}
+@media(max-width:360px){#puja .samagriItems{grid-template-columns:1fr}}
+</style>
+<script id="v24-samagri-scrollbar-script">
+(()=> {
+ const root=document.getElementById('puja');if(!root||root.dataset.v24ScrollReady)return;root.dataset.v24ScrollReady='1';
+ const grid=root.querySelector('.samagriItems');if(!grid)return;
+ const wrap=document.createElement('div');wrap.className='samagriScrollWrap';
+ grid.parentNode.insertBefore(wrap,grid);wrap.appendChild(grid);
+ const rail=document.createElement('div');rail.className='samagriScrollRail';rail.setAttribute('role','scrollbar');rail.setAttribute('aria-label','पूजा सामग्री सूची स्क्रॉल करें');rail.setAttribute('aria-controls','pujaSamagriList');rail.setAttribute('aria-valuemin','0');rail.setAttribute('aria-valuemax','100');
+ grid.id='pujaSamagriList';
+ const thumb=document.createElement('div');thumb.className='samagriScrollThumb';rail.appendChild(thumb);wrap.appendChild(rail);
+ const hint=document.createElement('div');hint.className='samagriScrollHint';hint.innerHTML='<span>☝ सामग्री सूची को यहाँ स्क्रॉल करें</span><strong>ऊपर / नीचे</strong>';wrap.appendChild(hint);
+ let dragging=false,startY=0,startScroll=0;
+ function sync(){const max=grid.scrollHeight-grid.clientHeight,railH=rail.clientHeight;const ratio=grid.clientHeight/Math.max(1,grid.scrollHeight);const h=Math.max(30,railH*Math.min(1,ratio));thumb.style.height=h+'px';thumb.style.top=(max>0?(grid.scrollTop/max)*(railH-h):0)+'px';rail.style.opacity=max>0?'1':'.35';rail.setAttribute('aria-valuenow',String(max>0?Math.round(grid.scrollTop/max*100):0));}
+ function moveThumb(y){const r=rail.getBoundingClientRect(),max=grid.scrollHeight-grid.clientHeight,travel=rail.clientHeight-thumb.offsetHeight;grid.scrollTop=startScroll+((y-startY)/Math.max(1,travel))*max;}
+ rail.addEventListener('pointerdown',e=>{e.preventDefault();dragging=true;startY=e.clientY;startScroll=grid.scrollTop;rail.setPointerCapture?.(e.pointerId);if(e.target===rail){const r=rail.getBoundingClientRect();grid.scrollTop=((e.clientY-r.top)/r.height)*grid.scrollHeight;}sync();});
+ rail.addEventListener('pointermove',e=>{if(!dragging)return;moveThumb(e.clientY);sync();});
+ const stop=()=>{dragging=false;};rail.addEventListener('pointerup',stop);rail.addEventListener('pointercancel',stop);
+ grid.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync,{passive:true});
+ if('ResizeObserver' in window){new ResizeObserver(sync).observe(grid);}
+ const observer=new MutationObserver(sync);observer.observe(grid,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
+ sync();setTimeout(sync,300);
+})();
+</script>
+
+</body></html>

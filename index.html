@@ -2941,3 +2941,89 @@ body,*{scrollbar-width:thin;scrollbar-color:#8aabc5 #edf3f8}
  update();
 })();
 </script>
+
+
+<!-- V23: guided samagri workflow, mobile-friendly browsing and offline puja assistant -->
+<style id="v23-guided-puja-workflow">
+#puja{scroll-margin-top:112px;overflow:visible!important;max-height:none!important}
+#puja .samagriTabs{position:sticky;top:50px;z-index:30;display:flex;overflow-x:auto;flex-wrap:nowrap;padding:8px 4px;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:1px solid #d5e5e0;border-radius:13px;scrollbar-width:thin}
+#puja .samagriTabs .tab{white-space:nowrap;flex:0 0 auto;min-height:40px}
+#puja .samagriItems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;overflow:visible!important;max-height:none!important}
+#puja .samagriItems .item{min-width:0;min-height:88px;white-space:normal;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 7px}
+#puja .samagriItems .item span{line-height:1.35;text-align:center}
+.pujaFlowTools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;margin:12px 0}
+.pujaSearchWrap{position:relative;min-width:0}
+.pujaSearchWrap input{width:100%;min-height:44px;border:1px solid #c7ddd5;border-radius:12px;padding:10px 13px 10px 38px;background:#fff;color:#17364a;font:inherit;font-size:14px;outline:none}
+.pujaSearchWrap input:focus{border-color:#4d967e;box-shadow:0 0 0 3px #4d967e22}
+.pujaSearchWrap:before{content:'⌕';position:absolute;left:13px;top:6px;font-size:24px;color:#5d8276}
+.pujaSelectedCount{border:1px solid #c7ddd5;border-radius:12px;background:#f1f8f5;padding:10px 12px;min-height:44px;display:flex;align-items:center;white-space:nowrap;color:#245e4b;font-size:12px;font-weight:700}
+.pujaSteps{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:12px 0}
+.pujaStep{min-width:0;border:1px solid #d4e4de;border-radius:10px;background:#f7fbf9;color:#4a6870;padding:8px 3px;cursor:pointer;font:inherit;font-size:10px;line-height:1.25}
+.pujaStep b{display:grid;place-items:center;width:22px;height:22px;margin:0 auto 5px;border-radius:50%;background:#e4efea;color:#245e4b;font-size:11px}
+.pujaStep.active{background:#e7f3ed;border-color:#4e9275;color:#1c5a43;box-shadow:0 0 0 2px #4e927522}
+.pujaStep.done b{background:#397b5d;color:white}
+.pujaGuide{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:11px;align-items:center;margin:12px 0;padding:13px;border:1px solid #c8dfd4;border-radius:14px;background:linear-gradient(110deg,#f0f8f3,#f4f8fc);color:#244d45}
+.pujaGuideIcon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#dceee3;font-size:23px}
+.pujaGuide strong{display:block;font-size:14px;color:#194f3d}
+.pujaGuide p{margin:4px 0 0;font-size:12px;line-height:1.55;color:#526f68}
+.pujaGuide small{display:block;margin-top:5px;color:#638178;font-size:10px}
+.pujaGuide button{border:1px solid #6b9b83;border-radius:10px;background:#fff;color:#245e4b;padding:9px 11px;white-space:nowrap;font:inherit;font-size:11px;cursor:pointer}
+.pujaFlowProgress{height:6px;border-radius:99px;background:#e5eee9;overflow:hidden;margin:7px 0 12px}
+.pujaFlowProgress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#4f9879,#75ad8c);transition:width .25s}
+#puja .samagriFootnote{color:#607a70;background:#f4f8f5;border-left-color:#77a78b}
+#puja .item:focus-visible,#puja button:focus-visible{outline:3px solid #78a9ce;outline-offset:2px}
+@media(max-width:760px){
+ #puja{padding:12px!important;overflow:visible!important;max-height:none!important}
+ #puja .samagriTabs{top:46px;margin-left:-2px;margin-right:-2px}
+ #puja .samagriItems{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #puja .samagriItems .item{min-height:76px;padding:9px 6px}
+ .pujaSteps{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .pujaStep{min-height:57px;font-size:9px}
+ .pujaGuide{grid-template-columns:auto minmax(0,1fr);gap:9px}
+ .pujaGuide button{grid-column:1/-1;width:100%;min-height:42px}
+ .pujaFlowTools{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .pujaSelectedCount{padding:8px;font-size:11px}
+}
+@media(max-width:360px){#puja .samagriItems{grid-template-columns:1fr}.pujaSteps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<script id="v23-guided-puja-workflow-script">
+(()=> {
+ const root=document.getElementById('puja'); if(!root||root.dataset.v23Ready)return;root.dataset.v23Ready='1';
+ const tabs=root.querySelector('.samagriTabs'),grid=root.querySelector('.samagriItems');if(!tabs||!grid)return;
+ const steps=[
+  {name:'संकल्प',short:'संकल्प',icon:'🙏',cat:'sankalp',pick:'संकल्प',help:'मन को शांत करें और श्रद्धा से पूजा का संकल्प लें।'},
+  {name:'जलाभिषेक',short:'जल',icon:'💧',cat:'abhishek',pick:'जलाभिषेक',help:'स्वच्छ जल या गंगाजल से शिवलिंग का अभिषेक करें।'},
+  {name:'पंचामृत',short:'पंचामृत',icon:'🥣',cat:'abhishek',pick:'पंचामृत',help:'परंपरा अनुसार पंचामृत अर्पित करें; चाहें तो केवल जलाभिषेक भी पर्याप्त है।'},
+  {name:'बेलपत्र',short:'बेलपत्र',icon:'🌿',cat:'patra',pick:'बेलपत्र',help:'बेलपत्र श्रद्धा से अर्पित करें। उपलब्ध न हो तो इस चरण को छोड़ सकते हैं।'},
+  {name:'पुष्प',short:'पुष्प',icon:'🌺',cat:'patra',pick:'पुष्प',help:'पुष्प अर्पित करें और मन में प्रार्थना करें।'},
+  {name:'चंदन-भस्म',short:'शृंगार',icon:'🔱',cat:'shringar',pick:'चंदन',help:'चंदन या भस्म से प्रतीकात्मक शृंगार करें।'},
+  {name:'धूप-दीप',short:'दीप',icon:'🪔',cat:'deep',pick:'धूप',help:'धूप या दीप अर्पित करें। अग्नि का प्रयोग वास्तविक पूजा में सावधानी से करें।'},
+  {name:'मंत्र जाप',short:'जाप',icon:'📿',cat:'all',pick:'',help:'ॐ नमः शिवाय का शांत भाव से जाप करें। 108 बार करना वैकल्पिक है।'},
+  {name:'आरती',short:'आरती',icon:'✨',cat:'deep',pick:'आरती',help:'आरती के साथ पूजा पूर्ण करें। हर हर महादेव!'}
+ ];
+ let activeStep=0,searchText='';
+ const toolbar=document.createElement('div');toolbar.className='pujaFlowTools';
+ toolbar.innerHTML='<label class="pujaSearchWrap"><input id="pujaSamagriSearch" type="search" placeholder="सामग्री खोजें… जैसे बेलपत्र, दूध" autocomplete="off" aria-label="पूजा सामग्री खोजें"></label><div class="pujaSelectedCount" id="pujaSelectedCount">0 चुनी</div>';
+ tabs.parentNode.insertBefore(toolbar,tabs);
+ const stepper=document.createElement('div');stepper.className='pujaSteps';stepper.setAttribute('aria-label','पूजा के नौ चरण');
+ steps.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='pujaStep'+(i===0?' active':'');b.dataset.step=String(i);b.innerHTML='<b>'+(i+1)+'</b>'+s.short;b.addEventListener('click',()=>setStep(i,true));stepper.appendChild(b)});
+ tabs.parentNode.insertBefore(stepper,tabs);
+ const progress=document.createElement('div');progress.className='pujaFlowProgress';progress.innerHTML='<span></span>';stepper.after(progress);
+ const guide=document.createElement('section');guide.className='pujaGuide';guide.setAttribute('aria-live','polite');
+ guide.innerHTML='<div class="pujaGuideIcon">🪷</div><div><strong>स्मार्ट पूजा सहायक</strong><p></p><small>ऑफलाइन मार्गदर्शन · कोई सामग्री अनिवार्य नहीं</small></div><button type="button">इस चरण की सामग्री दिखाएँ</button>';
+ progress.after(guide);
+ const guideText=guide.querySelector('p'),guideButton=guide.querySelector('button'),guideIcon=guide.querySelector('.pujaGuideIcon');
+ function visibleCards(){return [...grid.querySelectorAll('.item')].filter(x=>x.style.display!=='none')}
+ function refreshCount(){const n=root.querySelectorAll('.item.selected').length;const el=root.querySelector('#pujaSelectedCount');if(el)el.textContent=n+' चुनी';}
+ function applySearch(){const active=tabs.querySelector('.tab.active')?.dataset.cat||'all';grid.querySelectorAll('.item').forEach(card=>{const label=(card.dataset.id+' '+(card.querySelector('span')?.textContent||'')).toLocaleLowerCase('hi');const catOK=active==='all'||card.dataset.cat===active;const searchOK=!searchText||label.includes(searchText);card.style.display=catOK&&searchOK?'':'none'});}
+ function setStep(i,filter){activeStep=Math.max(0,Math.min(steps.length-1,i));const s=steps[activeStep];stepper.querySelectorAll('.pujaStep').forEach((b,n)=>{b.classList.toggle('active',n===activeStep);b.classList.toggle('done',n<activeStep)});progress.firstElementChild.style.width=((activeStep+1)/steps.length*100)+'%';guideIcon.textContent=s.icon;guideText.textContent=s.help;guide.querySelector('strong').textContent='चरण '+(activeStep+1)+' / 9 · '+s.name;guideButton.textContent=s.pick?'इस चरण की सामग्री दिखाएँ':'मंत्र जाप शुरू करें';if(filter&&s.cat!=='all'){const t=tabs.querySelector('[data-cat="'+s.cat+'"]');if(t)t.click();}else if(filter&&s.cat==='all'){const t=tabs.querySelector('[data-cat="all"]');if(t)t.click();}if(filter){searchText='';const inp=root.querySelector('#pujaSamagriSearch');if(inp)inp.value='';applySearch();}}
+ guideButton.addEventListener('click',()=>{const s=steps[activeStep];if(s.pick){const card=[...grid.querySelectorAll('.item')].find(x=>x.dataset.id===s.pick);if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.focus({preventScroll:true});card.click();}}else{const japButton=document.getElementById('addJap')||document.getElementById('japPlus')||document.querySelector('[data-action="jap-plus"]');if(japButton)japButton.click();else{const mantra=document.querySelector('.mantra');if(mantra)mantra.scrollIntoView({behavior:'smooth',block:'center'});}}});
+ const search=root.querySelector('#pujaSamagriSearch');search.addEventListener('input',()=>{searchText=search.value.trim().toLocaleLowerCase('hi');applySearch();});
+ tabs.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){setTimeout(applySearch,0)}});
+ root.addEventListener('click',e=>{const card=e.target.closest('.item');if(!card)return;refreshCount();const id=card.dataset.id;const matched=steps.findIndex(s=>s.pick===id);if(matched>=0){setStep(Math.min(8,matched+1),false);guideText.textContent=(card.dataset.text||id+' अर्पित किया।')+' अगला चरण: '+steps[activeStep].name+'.';}},{capture:true});
+ const jump=document.getElementById('shivaQuickJump');if(jump&&!jump.querySelector('option[value="puja"]')){const o=document.createElement('option');o.value='puja';o.textContent='🙏 पूजा सामग्री';jump.appendChild(o)}
+ if(location.hash==='#puja'){setTimeout(()=>root.scrollIntoView({behavior:'smooth',block:'start'}),350)}
+ setStep(0,false);applySearch();refreshCount();
+})();
+</script>
+

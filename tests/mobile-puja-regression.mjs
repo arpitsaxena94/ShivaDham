@@ -165,7 +165,7 @@ try {
   }
   if (failures.length) throw new Error('Browser runtime errors: ' + failures.join(' | '));
 
-  console.log(JSON.stringify({ result: 'PASS', viewport: initial.viewport, initial, touch: { cameraBefore, cameraAfter, touchCameraMoved }, scrolled, categoryResults, tabReachability, samagriBounds, meshChecks, accordionCount, accordionBounds, finalCounts, runtimeErrors: failures }, null, 2));
+  console.log(JSON.stringify({ result: 'PASS', viewport: initial.viewport, initial, touch: { cameraBefore, cameraAfter, touchCameraMoved }, scrolled, categoryResults, tabReachability, samagriBounds, meshChecks, pujaRounds, materialCount, materialResults, sceneModeResults, avatarResults, rudraResults, panchaResults, prayerResults, havanChoiceCount, accordionCount, accordionBounds, finalCounts, runtimeErrors: failures }, null, 2));
 } catch (error) {
   console.error(JSON.stringify({ result: 'FAIL', message: error.message, runtimeErrors: failures }, null, 2));
   process.exitCode = 1;
@@ -289,13 +289,12 @@ try {
       await page.waitForTimeout(30);
     }
   }
-  const japPlus = page.locator('#addJap, #japPlus, [data-action="jap-plus"]').first();
-  if (await japPlus.count()) {
-    await japPlus.click();
-    await japPlus.click();
-  }
-  const malaStatus = await page.locator('#puja').innerText();
-  if (!malaStatus.includes('जाप') && !malaStatus.includes('108')) throw new Error('Mala/jap counter UI is missing after interaction');
+  await page.locator('#malaNext').click();
+  await page.locator('#malaNext').click();
+  if ((await page.locator('#malaCount').innerText()).trim() !== '2') throw new Error('Mala counter did not increment twice');
+  await page.locator('#malaMantra').selectOption({ index: 1 });
+  await page.locator('#malaReset').click();
+  if ((await page.locator('#malaCount').innerText()).trim() !== '0') throw new Error('Mala reset did not clear the counter');
 
   // Test Havan item selection, ignition, one ahuti, and safe stop.
   const havanChoices = page.locator('[data-havan-item]');

@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [fix/mobile-puja-stage-cascade]
+    branches: [main, fix/mobile-puja-stage-cascade]
   workflow_dispatch:
 
 jobs:

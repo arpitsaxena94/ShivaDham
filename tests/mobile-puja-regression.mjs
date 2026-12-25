@@ -159,6 +159,8 @@ try {
     const id = await item.getAttribute('data-id');
     await item.scrollIntoViewIfNeeded();
     await item.click();
+    // Jaladhara is a true on/off control; if the first click turns it off, click once more to test the active state.
+    if (id === 'जलधारा' && !(await item.evaluate(el => el.classList.contains('selected')))) await item.click();
     if (!(await item.evaluate(el => el.classList.contains('selected')))) throw new Error('Puja material did not become selected: ' + id);
     materialResults.push(id);
   }

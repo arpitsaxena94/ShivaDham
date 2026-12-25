@@ -134,6 +134,7 @@ try {
     await page.waitForTimeout(100);
     await page.locator('#shivdarshan .shivdarshanTabs [data-main-tab="sadhna"]').click();
     await page.waitForFunction(() => document.querySelector('#shivdarshan')?.dataset.mainTab === 'sadhna');
+    await page.locator('#puja .samagriTabs [data-cat="all"]').click();
     for (const id of coreOfferings) {
       // data-id is the stable key; check each ritual offering exists and works.
       const exact = page.locator('#puja .item[data-id="' + id + '"]');

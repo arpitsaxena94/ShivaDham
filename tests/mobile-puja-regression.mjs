@@ -256,7 +256,9 @@ try {
   if (!(await page.locator('#havanCount').innerText()).includes('1')) throw new Error('Havan ahuti counter did not increment');
   await page.locator('#havanStop').click();
 
-  // Environment, walk, camera, bell, Ganga Aarti and voice controls.
+  // Environment, walk, camera, bell and Ganga Aarti controls live in Darshan.
+  await page.locator('#shivdarshan .shivdarshanTabs [data-main-tab="darshan"]').click();
+  await page.waitForFunction(() => document.querySelector('#shivdarshan')?.dataset.mainTab === 'darshan');
   await page.locator('#weather').selectOption('rain');
   await page.locator('#weather').selectOption('snow');
   await page.locator('#weather').selectOption('petals');
@@ -272,6 +274,8 @@ try {
   await page.locator('#gangaAartiVisual').click();
   await page.locator('#gangaAartiSound').click();
   await page.locator('#gangaAartiStop').click();
+  await page.locator('#shivdarshan .shivdarshanTabs [data-main-tab="sadhna"]').click();
+  await page.waitForFunction(() => document.querySelector('#shivdarshan')?.dataset.mainTab === 'sadhna');
   await page.locator('#playAmritVani').click();
   await page.locator('#stopAmritVani').click();
 

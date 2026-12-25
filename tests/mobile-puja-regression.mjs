@@ -128,7 +128,8 @@ try {
   // Simulate a complete digital puja on each of the 12 Jyotirlinga models.
   const pujaRounds = [];
   const coreOfferings = ['संकल्प','जलाभिषेक','बेलपत्र','पुष्प','चंदन','धूप','आरती'];
-  for (const value of options.slice(0, 12)) {
+  const pujaJyotirValues = await selector.locator('option').evaluateAll(opts => opts.map(o => o.value).filter(v => v !== ''));
+  for (const value of pujaJyotirValues.slice(0, 12)) {
     await selector.selectOption(value);
     await page.waitForTimeout(100);
     await page.locator('#shivdarshan .shivdarshanTabs [data-main-tab="sadhna"]').click();

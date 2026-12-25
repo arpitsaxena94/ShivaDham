@@ -3105,6 +3105,29 @@ a[href="#profile"],a[href="#green"],a[href="#garden"],
 </style>
 
 
+
+<style id="v37-expanded-3d-darshan-screen">
+/* Larger 3D darshan viewport on desktop and mobile. */
+main#appMain{max-width:1480px}
+main#appMain>#stage:not(.pujaFloating){
+  height:clamp(640px,78vh,920px);
+  min-height:640px;
+}
+@media(max-width:760px){
+  main#appMain>#stage:not(.pujaFloating){
+    height:68svh;
+    min-height:470px;
+    max-height:760px;
+  }
+}
+@media(max-width:420px){
+  main#appMain>#stage:not(.pujaFloating){
+    height:66svh;
+    min-height:450px;
+  }
+}
+</style>
+
 </body></html>
 
 <!-- V32: final layout pass — compact entry area, clear tab destination, stable desktop split and natural mobile flow. -->
